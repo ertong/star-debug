@@ -52,10 +52,10 @@ RUN set -o xtrace \
 
 # Keep FLUTTER_VERSION in step with star.debug/.tool-versions.
 ARG FLUTTER_VERSION=3.50.1
+# One platform and Build Tools release suffice: star.debug/android/build.gradle compiles every
+# plugin against the app's SDK. Without that override, Gradle downloads each plugin's own platform.
 ARG ANDROID_PACKAGES="\
-    platforms;android-30 platforms;android-33 platforms;android-34 platforms;android-35 \
-    platforms;android-36 platforms;android-37.0 \
-    build-tools;34.0.0 build-tools;35.0.0 build-tools;36.0.0 ndk;28.2.13676358 cmake;3.22.1"
+    platforms;android-37.0 build-tools;36.0.0 ndk;28.2.13676358 cmake;3.22.1"
 
 RUN yes | sdkmanager $ANDROID_PACKAGES
 
