@@ -1,4 +1,4 @@
-# Pinned by digest; bump together with UBUNTU_SNAPSHOT.
+# Pin the Ubuntu base image by digest.
 FROM ubuntu:26.04@sha256:d66b366dac61b575bee2aef07e9c26e8070096fbe84a3d4d3eb0da069b5d76db
 #android tools from https://github.com/cirruslabs/docker-images-android/blob/master/sdk/tools/Dockerfile
 
@@ -21,15 +21,9 @@ ENV ANDROID_SDK_TOOLS_VERSION 11076708
 
 # The versions below are named in the CI_IMAGE tag in .gitlab-ci.yml; change the tag with them.
 ARG JDK_PACKAGE=openjdk-25-jdk
-# Ubuntu archive state to install from (https://snapshot.ubuntu.com). The snapshot is served over
-# HTTPS, so ca-certificates comes from the regular archive first; every other package is pinned.
-ARG UBUNTU_SNAPSHOT=20261124T000000Z
 
 RUN set -o xtrace \
     && cd /opt \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates \
-    && echo "APT::Snapshot \"$UBUNTU_SNAPSHOT\";" > /etc/apt/apt.conf.d/50snapshot \
     && apt-get update \
     && apt-get install -y locales locales-all \
     && apt-get install -y $JDK_PACKAGE \
