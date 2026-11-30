@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:drift/native.dart';
 import 'package:drift/isolate.dart';
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:star_debug/utils/log_utils.dart';
 
@@ -91,9 +92,58 @@ class DatabaseHolder {
     return (await receivePort.first as DriftIsolate?);
   }
 
+  static const List<int> _sqliteHeader = [
+    0x53, 0x51, 0x4c, 0x69, 0x74, 0x65, 0x20, 0x66, // "SQLite f"
+    0x6f, 0x72, 0x6d, 0x61, 0x74, 0x20, 0x33, 0x00, // "ormat 3\0"
+  ];
+
+  /// Moves a non-empty file without the SQLite header aside, together with its
+  /// journal files. Opening such a file fails every query with
+  /// SQLITE_NOTADB (26) and the app could not recover on its own.
+  /// Keeps one copy as `<path>.corrupt`.
+  @visibleForTesting
+  static bool moveAsideIfNotDatabase(String path) {
+    final file = File(path);
+    if (!file.existsSync())
+      return false;
+    final length = file.lengthSync();
+    if (length == 0)
+      return false; // SQLite initializes an empty file.
+
+    final raf = file.openSync();
+    List<int> header;
+    try {
+      header = raf.readSync(_sqliteHeader.length);
+    } finally {
+      raf.closeSync();
+    }
+    var valid = header.length == _sqliteHeader.length;
+    for (var i = 0; valid && i < header.length; i++)
+      valid = header[i] == _sqliteHeader[i];
+    if (valid)
+      return false;
+
+    LogUtils.e(_TAG, "Database file is not SQLite ($length bytes), moving it aside: $path");
+    final backup = File("$path.corrupt");
+    if (backup.existsSync())
+      backup.deleteSync();
+    file.renameSync(backup.path);
+    for (final suffix in ["-wal", "-shm", "-journal"]) {
+      final f = File("$path$suffix");
+      if (f.existsSync())
+        f.deleteSync();
+    }
+    return true;
+  }
+
   static void _startBackground(_IsolateStartRequest request) {
     // this is the entrypoint from the background isolate! Let's create
     // the database from the path we received
+    try {
+      moveAsideIfNotDatabase(request.targetPath);
+    } catch (e, s) {
+      LogUtils.ers(_TAG, "Checking database file", e, s);
+    }
     final executor = NativeDatabase(File(request.targetPath));
     // we're using MoorIsolate.inCurrent here as this method already runs on a
     // background isolate. If we used MoorIsolate.spawn, a third isolate would be
