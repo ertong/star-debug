@@ -18,7 +18,7 @@ class SpaceParser{
   Map<String, dynamic>? jsonRouter;
   Map<String, dynamic>? jsonApp;
 
-  /// seconds
+  /// seconds; see [_legacyTimestampSeconds]
   int? dishTs;
   // Optional StarDebug timing uses milliseconds here; dishTs remains source seconds.
   bool _hasCaptureTiming = false;
@@ -47,6 +47,20 @@ class SpaceParser{
     if (!millis.isFinite || millis > 8640000000000000) return null;
     final rounded = millis.round();
     return rounded > 0 ? rounded : null;
+  }
+
+  // Legacy dish and router `timestamp` values are documented as seconds, but
+  // some producers write milliseconds. A seconds value this large would be
+  // after the year 5000; a milliseconds value this large is after March 1973.
+  static const int _legacyMillisThreshold = 100000000000;
+  // 9999-12-31T23:59:59Z, the last second the UI can convert to local time.
+  static const int _maxLegacyTimestampSeconds = 253402300799;
+
+  static int? _legacyTimestampSeconds(dynamic value) {
+    if (value is! num || !value.isFinite) return null;
+    var seconds = value.toInt();
+    if (seconds >= _legacyMillisThreshold) seconds ~/= 1000;
+    return seconds <= _maxLegacyTimestampSeconds ? seconds : null;
   }
 
   // API metadata must fit the native integer/SQLite representation. Reject
@@ -147,7 +161,7 @@ class SpaceParser{
       }
 
       if (p.jsonDish?["timestamp"]!=null)
-        p.dishTs = (p.jsonDish?["timestamp"] ?? 0).toInt();
+        p.dishTs = _legacyTimestampSeconds(p.jsonDish?["timestamp"]);
 
       // v2
       if (p.jsonDish?["apiVersion"]!=null)
@@ -157,7 +171,7 @@ class SpaceParser{
       if (json["dish"]?["apiVersion"] != null )
         p.dishApi = (json["dish"]?["apiVersion"] ?? 0).toInt();
       if (json["dish"]?["timestamp"] != null )
-        p.dishTs = (json["dish"]?["timestamp"] ?? 0).toInt();
+        p.dishTs = _legacyTimestampSeconds(json["dish"]?["timestamp"]);
     }
 
     if (p.jsonRouter?["deviceInfo"]!=null) {
@@ -177,7 +191,7 @@ class SpaceParser{
       }
 
       if (p.jsonRouter?["timestamp"]!=null)
-        p.routerTs = (p.jsonRouter?["timestamp"] ?? 0).toInt();
+        p.routerTs = _legacyTimestampSeconds(p.jsonRouter?["timestamp"]);
 
       // v2
       if (p.jsonRouter?["apiVersion"]!=null)
@@ -187,7 +201,7 @@ class SpaceParser{
       if (json["router"]?["apiVersion"] != null )
         p.routerApi = (json["router"]?["apiVersion"] ?? 0).toInt();
       if (json["router"]?["timestamp"] != null )
-        p.routerTs = (json["router"]?["timestamp"] ?? 0).toInt();
+        p.routerTs = _legacyTimestampSeconds(json["router"]?["timestamp"]);
     }
 
     return p;

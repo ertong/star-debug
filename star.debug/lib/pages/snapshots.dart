@@ -14,7 +14,6 @@ import 'package:star_debug/widgets/load_more.dart';
 import 'package:star_debug/widgets/load_more_styled.dart';
 import 'package:star_debug/widgets/app_surface.dart';
 import 'package:star_debug/widgets/app_drawer_pop_scope.dart';
-import 'package:time_machine2/time_machine2.dart';
 
 // ignore: unused_element
 const String _TAG = "SnapshotsPage";
@@ -121,9 +120,7 @@ class _SnapshotsPageState extends State<SnapshotsPage>
   Widget buildRow(DishLogRow log) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    String? ts = Instant.fromEpochMilliseconds(
-      log.row.timestamp,
-    ).inLocalZone().toString("yyyy-MM-dd HH:mm:ss");
+    String? ts = Format.localTime(log.row.timestamp, "yyyy-MM-dd HH:mm:ss") ?? "";
     {
       var ago = Format.ago(log.row.timestamp);
       if (ago != null) ts = "$ts ($ago)";

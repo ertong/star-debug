@@ -1,6 +1,7 @@
 
 import 'package:protobuf/protobuf.dart';
 import 'package:star_debug/messages/i18n.dart';
+import 'package:time_machine2/time_machine2.dart';
 
 class Format {
   static String bytesPerSec(double b){
@@ -55,6 +56,16 @@ class Format {
       return sec(t.toInt());
   }
 
+
+  /// Formats epoch milliseconds in the local zone, or returns null when the
+  /// value is outside the range time_machine2 can convert (years 9999+ become
+  /// a sentinel instant that throws in `inLocalZone()`).
+  static String? localTime(int t, String pattern){
+    var instant = Instant.fromEpochMilliseconds(t);
+    if (!instant.isValid)
+      return null;
+    return instant.inLocalZone().toString(pattern);
+  }
 
   static String? ago(int t){
     int now = DateTime.now().millisecondsSinceEpoch;

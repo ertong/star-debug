@@ -145,7 +145,10 @@ optional online results. Runtime timestamps use epoch milliseconds.
 [`SpaceParser`](../star.debug/lib/space/space_parser.dart) accepts multiple observed Starlink
 debug-data layouts, including nested `status`, the `rawStatus` layout introduced in 2024, and older
 top-level device data. Source JSON timestamps are seconds and are converted to milliseconds when
-building a `Snapshot`.
+building a `Snapshot`. Some producers write milliseconds in the dish and router `timestamp`, so
+values of 10^11 or more (seconds after the year 5000, milliseconds after March 1973) are read as
+milliseconds and truncated to seconds. Values after 9999-12-31, the last time the UI can convert
+to local time, and non-numeric values become unknown.
 
 Dish and router protobuf messages are reconstructed in two ways:
 
