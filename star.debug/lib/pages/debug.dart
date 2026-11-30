@@ -115,6 +115,7 @@ class _DebugPageState extends State<DebugPage> with TickerProviderStateMixin {
               if (resp != null)
                 img = Image.memory(await generateObstructionImgFromMap(resp));
 
+              if (!mounted) return;
               setState(() {});
             },
             child: Text("GetObstructionMap"),
@@ -343,6 +344,7 @@ class _DebugPageState extends State<DebugPage> with TickerProviderStateMixin {
     return OutlinedButton(
       onPressed: () async {
         text = await withConnectedHandleJson(reqBuilder(), router: router);
+        if (!mounted) return;
         img = null;
         setState(() {});
       },
@@ -415,6 +417,7 @@ class _DebugPageState extends State<DebugPage> with TickerProviderStateMixin {
         );
         log("Starlink GPS location: ${jsonEncode(res1.toProto3Json())}");
 
+        if (!mounted) return null;
         setState(() {
           text =
               "${jsonEncode(res.toProto3Json())}\n\n ${jsonEncode(res1.toProto3Json())}";
@@ -422,6 +425,7 @@ class _DebugPageState extends State<DebugPage> with TickerProviderStateMixin {
         return null;
       }, router: false);
     } catch (e, s) {
+      if (!mounted) return;
       setState(() {
         text = "$e $s";
       });

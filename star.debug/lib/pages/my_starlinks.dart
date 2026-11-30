@@ -16,7 +16,6 @@ import 'package:star_debug/widgets/load_more.dart';
 import 'package:star_debug/widgets/load_more_styled.dart';
 import 'package:star_debug/widgets/app_surface.dart';
 import 'package:star_debug/widgets/app_drawer_pop_scope.dart';
-import 'package:time_machine2/time_machine2.dart';
 
 // ignore: unused_element
 const String _TAG = "MyStarlinksPage";
@@ -127,9 +126,7 @@ class _MyStarlinksPageState extends State<MyStarlinksPage>
     final colors = theme.colorScheme;
     String? ts;
     if (dish.row.timestamp != null) {
-      ts = Instant.fromEpochMilliseconds(
-        dish.row.timestamp!,
-      ).inLocalZone().toString("yyyy-MM-dd HH:mm:ss");
+      ts = Format.localTime(dish.row.timestamp!, "yyyy-MM-dd HH:mm:ss");
       var ago = Format.ago(dish.row.timestamp!);
       if (ago != null) ts = "$ts ($ago)";
     }

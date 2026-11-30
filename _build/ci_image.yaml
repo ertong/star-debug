@@ -9,5 +9,10 @@ ci_image:
   before_script:
     - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
   script:
+    - |
+      if docker manifest inspect "$CI_IMAGE" > /dev/null 2>&1; then
+        echo "$CI_IMAGE already exists"
+        exit 0
+      fi
     - docker build --pull -t "$CI_IMAGE" _build/docker
     - docker push "$CI_IMAGE"

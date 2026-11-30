@@ -22,7 +22,7 @@ A version often appears in more than one place. When one changes, check the rest
 | AGP, Gradle, Kotlin | `android/settings.gradle` plugins (AGP, Kotlin, google-services, Crashlytics); `distributionUrl` in the Gradle wrapper; the Kotlin BOM in `android/app/build.gradle`; migration flags in `android/gradle.properties` |
 | Android SDK | `compileSdkVersion`/`compileSdkMinor`, `buildToolsVersion`, `ndkVersion`, and `targetSdkVersion` in `android/app/build.gradle`; the subproject override in `android/build.gradle`; `ANDROID_PACKAGES` in the Dockerfile |
 | JDK | `JDK_PACKAGE` in the Dockerfile; the Java range in `docs/development.md` |
-| CI image | Dockerfile base image digest, `UBUNTU_SNAPSHOT`, and `ANDROID_SDK_TOOLS_VERSION`; the `CI_IMAGE` tag in `.gitlab-ci.yml` |
+| CI image | Dockerfile base image digest and `ANDROID_SDK_TOOLS_VERSION`; the `CI_IMAGE` tag in `.gitlab-ci.yml` |
 | iOS | both `Package.resolved` files; `ios/Gemfile.lock`; `IPHONEOS_DEPLOYMENT_TARGET`; Xcode and asdf on the Mac runner |
 | Windows | `windows/CMakeLists.txt`; runtime DLLs in `windows/dll/`; `_build/ci_win32.yaml` |
 | Starlink protocol | `_misc/*.proto` and generated `lib/grpc/starlink/`; `protoc_plugin` and the unpinned `requirements.txt` tools |
@@ -75,14 +75,15 @@ reason in the commit message.
 
 ### Android CI image
 
-Android jobs run in `$CI_REGISTRY_IMAGE/flutter:<flutter>-api<api>-jdk<jdk>`. The `ci_image` job
-builds it from `_build/docker/Dockerfile` and pushes it to the project registry only when the tag is
+Android jobs run in `$CI_REGISTRY_IMAGE/flutter:<flutter>-api<api>-jdk<jdk>[-<revision>]`.
+The `ci_image` job builds it from `_build/docker/Dockerfile` and pushes it to the project registry only when the tag is
 missing.
 
 1. Edit the Dockerfile `ARG` defaults for Flutter, JDK, and Android SDK packages.
-2. When refreshing system packages, update the base image digest
-   (`docker buildx imagetools inspect ubuntu:<release>`) and `UBUNTU_SNAPSHOT` (a UTC timestamp,
-   `YYYYMMDDTHHMMSSZ`) together. Moving to a new Ubuntu release also means checking package names.
+2. Keep the Ubuntu base image pinned by digest. To refresh the base, look up its digest with
+   `docker buildx imagetools inspect ubuntu:<release>`. Use `apt-get update` followed by targeted
+   package installs from the standard Ubuntu archive. A new Ubuntu release may require checking
+   package names.
 3. Change the `CI_IMAGE` tag in the same commit as any change under `_build/docker`. Use the new
    versions, or a suffix such as `-r2` when the versions stay the same. An existing tag is never
    rebuilt, so a Dockerfile change under an old tag has no effect.

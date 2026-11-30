@@ -188,14 +188,13 @@ uses Java 25, the newest version in Flutter 3.50.1's Java and Gradle compatibili
 
 Android CI runs in an image built from [`_build/docker/Dockerfile`](../_build/docker/Dockerfile).
 The Dockerfile sets its Flutter version, JDK, and Android SDK packages. The `CI_IMAGE` tag in
-`.gitlab-ci.yml`, `$CI_REGISTRY_IMAGE/flutter:<flutter>-api<api>-jdk<jdk>`, names those versions
-and must change with them. The `ci_image` job in
+`.gitlab-ci.yml`, `$CI_REGISTRY_IMAGE/flutter:<flutter>-api<api>-jdk<jdk>[-<revision>]`, names those
+versions. The `ci_image` job in
 [`_build/ci_image.yaml`](../_build/ci_image.yaml) builds and pushes that tag to the project's
 container registry only when it is missing, so an existing tag is never rebuilt: change a version,
 or add a suffix to the tag, whenever the Dockerfile or package list changes. The Dockerfile pins
-the Ubuntu base image by digest and installs Ubuntu packages from a fixed `UBUNTU_SNAPSHOT` of
-the archive, so a rebuild resolves the same JDK and system packages; only `ca-certificates`,
-needed to reach the snapshot server, and `platform-tools` come in at their current versions.
+the Ubuntu base image by digest, refreshes package indexes with `apt-get update`, and installs the
+listed packages from the standard Ubuntu archive. Those package versions can change between builds.
 Keep the Dockerfile's `FLUTTER_VERSION` in step with `star.debug/.tool-versions`.
 The job uses `docker:dind` and
 needs a runner that allows privileged containers. iOS CI runs on macOS runners with asdf; Windows
