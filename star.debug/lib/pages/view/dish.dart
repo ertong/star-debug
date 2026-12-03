@@ -183,6 +183,7 @@ class _DishWidgetState extends State<DishWidget> with TickerProviderStateMixin {
       key: Key('dish-obstruction-source'),
       map: widget.snap.dishGetObstructionMap,
       receivedTime: widget.snap.obstructionMapTs,
+      apiVersion: widget.snap.obstructionMapApiVersion,
       timestamp: widget.snap.timestamp,
       stats: status != null && status.hasObstructionStats() ? status.obstructionStats : null,
       status: status,

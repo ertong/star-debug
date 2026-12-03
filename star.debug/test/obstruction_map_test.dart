@@ -77,22 +77,11 @@ int _whiteExtent(Uint8List pixels, {bool vertical = false}) {
   return extent;
 }
 
-DishGetStatusResponse _utStatus(double elevation, {double bearing = 90}) {
-  // A level panel rotated toward the supplied bearing, then tilted around X.
-  // Its +Z normal has exactly the requested geographic bearing/elevation.
-  final yaw = (bearing - 90) * math.pi / 180 / 2;
-  final tilt = (90 - elevation) * math.pi / 180 / 2;
-  return DishGetStatusResponse(
-    boresightAzimuthDeg: bearing,
-    boresightElevationDeg: elevation,
-    ned2dishQuaternion: Quaternion(
-      qScalar: -math.sin(yaw) * math.sin(tilt),
-      qX: -math.sin(yaw) * math.cos(tilt),
-      qY: math.cos(yaw) * math.cos(tilt),
-      qZ: math.cos(yaw) * math.sin(tilt),
-    ),
-  );
-}
+DishGetStatusResponse _utStatus(double elevation, {double bearing = 90}) =>
+    DishGetStatusResponse(
+      boresightAzimuthDeg: bearing,
+      boresightElevationDeg: elevation,
+    );
 
 class _TextCenterCanvas extends TestRecordingCanvas {
   final centers = <Offset>[];
@@ -317,29 +306,29 @@ void main() {
       expect(sectors.sectors[0].blockedFraction, 1);
       expect(sectors.sectors.skip(1).every((s) => s.observed == 0), isTrue);
 
-      // In a tilted UT panel, equal geographic bearing steps are not equal
-      // screen angles. Use the full projected basis, including its magnitudes.
+      // A UT grid is referenced by boresight azimuth: its source bottom
+      // faces the azimuth and its right column faces azimuth + 90 degrees.
       signal.fillRange(0, signal.length, -1);
-      signal[1 * 7] = 0; // Raw offset (-3, -2); geographic N=3, E=4.
-      final tilted = ObstructionMapData.fromResponse(
+      signal[1 * 7 + 6] = 0; // Source offset (3, -2): 213.7 degrees at 90.
+      final dish = ObstructionMapData.fromResponse(
         response
           ..mapReferenceFrame = ObstructionMapReferenceFrame.FRAME_UT
           ..snr.setAll(0, signal),
       )!;
-      final tilt = DishOrientation.fromStatus(_utStatus(30));
+      final east = DishOrientation.fromStatus(_utStatus(30));
       final projected = ObstructionSectorOverlay.fromMap(
-        tilted,
-        ObstructionMapGeometry(tilted.frame, tilt),
+        dish,
+        ObstructionMapGeometry(dish.frame, east),
       )!;
-      expect(projected.sectors[1].blocked, 1); // Bearing 53.1 degrees.
+      expect(projected.sectors[4].blocked, 1);
       expect(projected.sectors[0].observed, 0);
       expect(
         projected.sectors.map((s) => s.observed).reduce((a, b) => a + b),
         1,
       );
       expect(
-        ObstructionMapGeometry(tilted.frame, tilt).northRotation,
-        closeTo(math.pi / 2, 1e-12),
+        ObstructionMapGeometry(dish.frame, east).northRotation,
+        closeTo(-math.pi / 2, 1e-12),
       );
     },
   );
@@ -373,16 +362,16 @@ void main() {
         mapReferenceFrame: ObstructionMapReferenceFrame.FRAME_UT,
       );
       final map = ObstructionMapData.fromResponse(response)!;
-      final up = DishOrientation.fromStatus(_utStatus(90));
+      final up = DishOrientation.fromStatus(_utStatus(60, bearing: 100));
       final sectors = ObstructionSectorOverlay.fromMap(
         map,
         ObstructionMapGeometry(map.frame, up),
       )!.sectors;
-      expect(sectors[6].blocked, 1); // Raw bottom is west, not south.
+      expect(sectors[2].blocked, 1); // Source bottom faces the azimuth.
       expect(sectors[4].observed, 0);
       expect(
         ObstructionMapGeometry(map.frame, up).northRotation,
-        closeTo(math.pi / 2, 1e-12),
+        closeTo(-80 * math.pi / 180, 1e-12),
       );
       expect(
         ObstructionSectorOverlay.fromMap(
@@ -403,7 +392,9 @@ void main() {
           map,
           ObstructionMapGeometry(
             map.frame,
-            DishOrientation.fromStatus(_utStatus(0)),
+            DishOrientation.fromStatus(
+              DishGetStatusResponse(boresightElevationDeg: 60),
+            ),
           ),
         ),
         isNull,
@@ -654,43 +645,30 @@ void main() {
   });
 
   test(
-    'UT heading projection preserves angle scaling and horizontal limit',
+    'UT heading projection points at the grid bottom, scaled by elevation',
     () {
       final map = ObstructionMapData.fromResponse(
         _map()..mapReferenceFrame = ObstructionMapReferenceFrame.FRAME_UT,
       )!;
       for (final elevation in [0.0, 60.0, 90.0, -60.0, -90.0]) {
         final orientation = DishOrientation.fromStatus(_utStatus(elevation));
-        final projection = ObstructionMapGeometry(
-          map.frame,
-          orientation,
-        ).actualHeadingProjection(orientation.azimuth, orientation.elevation)!;
+        final geometry = ObstructionMapGeometry(map.frame, orientation);
+        final projection = geometry.actualHeadingProjection(
+          orientation.azimuth,
+          orientation.elevation,
+        )!;
         final fraction = DishOrientation.horizontalFraction(elevation)!;
         expect(projection.dx, closeTo(0, 1e-12));
-        expect(
-          projection.dy,
-          closeTo(elevation < 0 ? fraction : -fraction, 1e-12),
-        );
-        expect(projection.distance, closeTo(fraction, 1e-12));
+        expect(projection.dy, closeTo(fraction, 1e-12));
+        // North-up display turns the arrow toward its bearing (east).
+        expect(geometry.rotate(projection).dx, closeTo(fraction, 1e-12));
         if (elevation.abs() == 90) {
           expect(
-            ObstructionMapGeometry(
-              map.frame,
-              orientation,
-            ).actualHeadingProjection(null, elevation),
+            geometry.actualHeadingProjection(null, elevation),
             Offset.zero,
           );
         }
       }
-      // The exact horizontal case agrees with the limit from above the horizon.
-      final almostHorizontal = DishOrientation.fromStatus(_utStatus(0.0000001));
-      expect(
-        ObstructionMapGeometry(
-          map.frame,
-          almostHorizontal,
-        ).actualHeadingProjection(90, almostHorizontal.elevation)!.dy,
-        closeTo(-1, 1e-12),
-      );
     },
   );
 
@@ -787,7 +765,6 @@ void main() {
       final extents = <int>[];
       for (final elevation in [0.0, 60.0, 90.0, -60.0]) {
         final status = _utStatus(elevation);
-        if (elevation == 90) status.clearBoresightAzimuthDeg();
         await tester.pumpWidget(
           _page(ObstructionMapWidget(map: map, timestamp: 1, status: status)),
         );
@@ -799,8 +776,8 @@ void main() {
         expect(find.byKey(const Key('dish-orientation-compass')), findsNothing);
         if (elevation < 0) {
           expect(find.text(M.obstructions.looking_downward), findsOneWidget);
-          // Below-horizon east projects left after aligning north upward.
-          final tip = (54 * 108 + 46) * 4;
+          // The arrow keeps its bearing (east) below the horizon.
+          final tip = (54 * 108 + 62) * 4;
           expect(pixels.sublist(tip, tip + 3), [255, 255, 255]);
         }
         await tester.tap(find.text(M.obstructions.title));
@@ -857,264 +834,89 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('singular UT target hides its arrow and retains desired angles', (
-    tester,
-  ) async {
-    final map = DishGetObstructionMapResponse(
-      numRows: 5,
-      numCols: 5,
-      snr: List.filled(25, 1.0),
-      mapReferenceFrame: ObstructionMapReferenceFrame.FRAME_UT,
-    );
-    for (final elevation in [0.001, 0.0, -0.001]) {
-      final status = _utStatus(elevation)
-        ..alignmentStats = AlignmentStats(
-          desiredBoresightAzimuthDeg: 270,
-          desiredBoresightElevationDeg: 40,
-        );
-      await tester.pumpWidget(
-        _page(ObstructionMapWidget(map: map, timestamp: 1, status: status)),
-      );
-      if (elevation == 0.001) {
-        await tester.tap(find.text(M.obstructions.title));
-      }
-      await tester.pumpAndSettle();
-      expect(find.text(M.obstructions.target_bearing), findsOneWidget);
-      expect(find.text(M.obstructions.target_elevation), findsOneWidget);
-      expect(find.text('270.0°'), findsOneWidget);
-      final targetElevation = find
-          .ancestor(
-            of: find.text(M.obstructions.target_elevation),
-            matching: find.byType(Column),
-          )
-          .first;
-      expect(
-        find.descendant(of: targetElevation, matching: find.text('40.0°')),
-        findsOneWidget,
-      );
-      final painter = tester
-          .widget<CustomPaint>(find.byKey(const Key('dish-obstruction-map')))
-          .painter!;
-      final canvas = TestRecordingCanvas();
-      painter.paint(canvas, const Size(310, 310));
-      final colors = canvas.invocations
-          .where((entry) => entry.invocation.memberName == #drawLine)
-          .map(
-            (entry) => (entry.invocation.positionalArguments[2] as Paint).color
-                .toARGB32(),
-          );
-      expect(
-        colors.contains(0xfff4d165),
-        elevation != 0,
-        reason: 'panel elevation $elevation',
-      );
-      expect(colors.contains(0xffffffff), isTrue);
-      expect(tester.takeException(), isNull);
-    }
-  });
-
-  test('UT direction references use full attitude, including handedness', () {
+  test('UT direction references follow the boresight azimuth alone', () {
     final map = ObstructionMapData.fromResponse(
       _map()..mapReferenceFrame = ObstructionMapReferenceFrame.FRAME_UT,
     )!;
-    final up = DishOrientation.fromStatus(
-      DishGetStatusResponse(
-        ned2dishQuaternion: Quaternion(qScalar: 0, qX: 0, qY: 1, qZ: 0),
-      ),
-    );
-    expect(
-      ObstructionMapGeometry(map.frame, up).horizontalDirection(0),
-      const Offset(-1, 0),
-    );
-    expect(
-      ObstructionMapGeometry(map.frame, up).horizontalDirection(90)!.dx,
-      closeTo(0, 1e-12),
-    );
-    expect(
-      ObstructionMapGeometry(map.frame, up).horizontalDirection(90)!.dy,
-      closeTo(-1, 1e-12),
-    );
-    // Panel +X faces east, +Y north, and +Z up. Its front view must have
-    // north above the center and east to the right, without modifying cells.
-    final northAligned = DishOrientation.fromStatus(
-      DishGetStatusResponse(
-        ned2dishQuaternion: Quaternion(
-          qScalar: 0,
-          qX: math.sqrt(0.5),
-          qY: math.sqrt(0.5),
-          qZ: 0,
-        ),
-      ),
-    );
-    expect(
-      ObstructionMapGeometry(
-        map.frame,
-        northAligned,
-      ).horizontalDirection(0)!.dy,
-      closeTo(-1, 1e-12),
-    );
-    expect(
-      ObstructionMapGeometry(
-        map.frame,
-        northAligned,
-      ).horizontalDirection(90)!.dx,
-      closeTo(1, 1e-12),
-    );
-    expect(
-      ObstructionMapGeometry(
-        map.frame,
-        northAligned,
-      ).horizontalDirection(180)!.dy,
-      closeTo(1, 1e-12),
-    );
-    expect(
-      ObstructionMapGeometry(
-        map.frame,
-        northAligned,
-      ).horizontalDirection(270)!.dx,
-      closeTo(-1, 1e-12),
-    );
-    final down = DishOrientation.fromStatus(
-      DishGetStatusResponse(
-        ned2dishQuaternion: Quaternion(qScalar: 1, qX: 0, qY: 0, qZ: 0),
-      ),
-    );
-    expect(
-      ObstructionMapGeometry(map.frame, down).horizontalDirection(0),
-      const Offset(1, 0),
-    );
-    expect(
-      ObstructionMapGeometry(map.frame, down).horizontalDirection(90)!.dy,
-      closeTo(-1, 1e-12),
-    );
-
-    // Rotation of 90 degrees about Y makes north perpendicular to the panel.
-    final vertical = DishOrientation.fromStatus(
-      DishGetStatusResponse(
-        ned2dishQuaternion: Quaternion(
-          qScalar: math.sqrt(0.5),
-          qX: 0,
-          qY: math.sqrt(0.5),
-          qZ: 0,
-        ),
-      ),
-    );
-    expect(
-      ObstructionMapGeometry(map.frame, vertical).horizontalDirection(0),
-      isNull,
-    );
-    expect(
-      ObstructionMapGeometry(map.frame, vertical).horizontalDirection(180),
-      isNull,
-    );
-    expect(
-      ObstructionMapGeometry(map.frame, vertical).horizontalDirection(90)!.dy,
-      closeTo(-1, 1e-12),
-    );
-  });
-
-  test(
-    'UT tilt changes cardinal spacing instead of applying a 2D rotation',
-    () {
-      // A 60-degree pitch followed by a 45-degree yaw. For geographic north,
-      // the projected body vector is (cos(60)*cos(45), -sin(45));
-      // its Y coordinate is reversed when converting to canvas coordinates.
-      final attitude = DishAttitude.fromQuaternion(
-        Quaternion(
-          qScalar: math.cos(math.pi / 8) * math.cos(math.pi / 6),
-          qX: -math.sin(math.pi / 8) * math.sin(math.pi / 6),
-          qY: math.cos(math.pi / 8) * math.sin(math.pi / 6),
-          qZ: math.sin(math.pi / 8) * math.cos(math.pi / 6),
-        ),
-      )!;
-      final north = attitude.horizontalDirection(0)!;
-      final east = attitude.horizontalDirection(90)!;
-      expect(north.dx, closeTo(1 / math.sqrt(5), 1e-12));
-      expect(north.dy, closeTo(2 / math.sqrt(5), 1e-12));
-      expect(east.dx, closeTo(1 / math.sqrt(5), 1e-12));
-      expect(east.dy, closeTo(-2 / math.sqrt(5), 1e-12));
-      expect(north.dx * east.dx + north.dy * east.dy, closeTo(-0.6, 1e-12));
-    },
-  );
-
-  test('captured attitude references are independent of boresight bearing', () {
-    // Orientation only; no device identifiers or personal data from the capture.
-    const values = [
-      -0.005305043421685696,
-      0.04815489798784256,
-      0.9987706542015076,
-      0.01049418281763792,
-    ];
-    Offset? reference;
-    for (final sign in [1.0, -1.0]) {
-      for (final bearing in [0.0, 90.0, 180.0, 270.0]) {
-        final orientation = DishOrientation.fromStatus(
-          DishGetStatusResponse(
-            boresightAzimuthDeg: bearing,
-            boresightElevationDeg: 90,
-            ned2dishQuaternion: Quaternion(
-              qScalar: values[0] * sign,
-              qX: values[1] * sign,
-              qY: values[2] * sign,
-              qZ: values[3] * sign,
-            ),
+    for (final azimuth in [0.0, 82.6, 180.0, 270.0]) {
+      for (final elevation in [20.0, 80.2]) {
+        final geometry = ObstructionMapGeometry(
+          map.frame,
+          DishOrientation.fromStatus(
+            // The quaternion (here a rolled, tilted panel) is not used.
+            _utStatus(elevation, bearing: azimuth)
+              ..ned2dishQuaternion = Quaternion(
+                qScalar: 0.5,
+                qX: 0.5,
+                qY: 0.5,
+                qZ: 0.5,
+              ),
           ),
         );
-        final north = orientation.attitude!.horizontalDirection(0)!;
-        expect(north.dx, closeTo(-0.99535, 0.00001));
-        expect(north.dy, closeTo(-0.096307, 0.00001));
-        // The known west-side building is below the clear patch in the raw
-        // capture. West must point down, east up, with the grid unchanged.
-        final west = orientation.attitude!.horizontalDirection(270)!;
-        final east = orientation.attitude!.horizontalDirection(90)!;
-        expect(west.dy, greaterThan(0.99));
-        expect(east.dy, lessThan(-0.99));
-        if (reference != null) expect(north, reference);
-        reference = north;
+        // Displayed grid: the azimuth at the bottom, azimuth + 90 on the
+        // left (the reversed source right column), without foreshortening.
+        for (final (offset, expected) in [
+          (0.0, const Offset(0, 1)),
+          (90.0, const Offset(-1, 0)),
+          (180.0, const Offset(0, -1)),
+          (270.0, const Offset(1, 0)),
+        ]) {
+          final direction = geometry.horizontalDirection(azimuth + offset)!;
+          expect(direction.dx, closeTo(expected.dx, 1e-12));
+          expect(direction.dy, closeTo(expected.dy, 1e-12));
+        }
+        // North-up display is a map view: north up, east right.
+        final north = geometry.rotate(geometry.horizontalDirection(0)!);
+        final east = geometry.rotate(geometry.horizontalDirection(90)!);
+        expect(north.dx, closeTo(0, 1e-12));
+        expect(north.dy, closeTo(-1, 1e-12));
+        expect(east.dx, closeTo(1, 1e-12));
+        expect(east.dy, closeTo(0, 1e-12));
       }
     }
   });
 
-  test('invalid attitude cannot be replaced by bearing or target bearing', () {
-    for (final quaternion in [
-      Quaternion(),
-      Quaternion(qScalar: 1),
-      Quaternion(qScalar: 0, qX: 0, qY: 0, qZ: 0),
-      Quaternion(qScalar: 2, qX: 0, qY: 0, qZ: 0),
-      Quaternion(qScalar: double.nan, qX: 0, qY: 0, qZ: 0),
-      Quaternion(qScalar: double.infinity, qX: 0, qY: 0, qZ: 0),
-    ]) {
-      final orientation = DishOrientation.fromStatus(
-        DishGetStatusResponse(
-          ned2dishQuaternion: quaternion,
-          boresightAzimuthDeg: 30,
-          boresightElevationDeg: 60,
-          alignmentStats: AlignmentStats(
-            desiredBoresightAzimuthDeg: 45,
-            desiredBoresightElevationDeg: 70,
-          ),
+  test('UT references need a finite boresight azimuth', () {
+    final map = ObstructionMapData.fromResponse(
+      _map()..mapReferenceFrame = ObstructionMapReferenceFrame.FRAME_UT,
+    )!;
+    for (final azimuth in [null, double.nan, double.infinity]) {
+      // Neither the target bearing nor the quaternion is a substitute.
+      final status = DishGetStatusResponse(
+        ned2dishQuaternion: Quaternion(qScalar: 0, qX: 0, qY: 1, qZ: 0),
+        boresightElevationDeg: 60,
+        alignmentStats: AlignmentStats(
+          desiredBoresightAzimuthDeg: 45,
+          desiredBoresightElevationDeg: 70,
         ),
       );
-      final map = ObstructionMapData.fromResponse(
-        _map()..mapReferenceFrame = ObstructionMapReferenceFrame.FRAME_UT,
-      )!;
+      if (azimuth != null) status.boresightAzimuthDeg = azimuth;
+      final orientation = DishOrientation.fromStatus(status);
       expect(orientation.attitude, isNull);
       expect(
         ObstructionMapGeometry(map.frame, orientation).horizontalDirection(0),
         isNull,
       );
     }
+    // Alignment statistics take precedence over the status field.
+    final preferred = DishOrientation.fromStatus(
+      DishGetStatusResponse(
+        boresightAzimuthDeg: 10,
+        alignmentStats: AlignmentStats(boresightAzimuthDeg: 200),
+      ),
+    );
+    expect(preferred.azimuth, 200);
+    expect(
+      preferred.attitude!.north,
+      DishAttitude.fromBoresightAzimuth(200)!.north,
+    );
     final unknown = ObstructionMapData.fromResponse(
       _map()..mapReferenceFrame = ObstructionMapReferenceFrame.FRAME_UNKNOWN,
     )!;
     expect(
       ObstructionMapGeometry(
         unknown.frame,
-        DishOrientation(
-          attitude: DishAttitude.fromQuaternion(
-            Quaternion(qScalar: 1, qX: 0, qY: 0, qZ: 0),
-          ),
-        ),
+        DishOrientation(attitude: DishAttitude.fromBoresightAzimuth(30)),
       ).horizontalDirection(0),
       isNull,
     );
@@ -1126,7 +928,7 @@ void main() {
       for (final state in AttitudeEstimationState.values) {
         final orientation = DishOrientation.fromStatus(
           DishGetStatusResponse(
-            ned2dishQuaternion: Quaternion(qScalar: 0, qX: 0, qY: 1, qZ: 0),
+            boresightAzimuthDeg: 30,
             alignmentStats: AlignmentStats(attitudeEstimationState: state),
           ),
         );
@@ -1138,7 +940,7 @@ void main() {
     },
   );
 
-  testWidgets('UT north-up display rotates the grid as attitude updates', (
+  testWidgets('UT north-up display rotates the grid as azimuth updates', (
     tester,
   ) async {
     final map = DishGetObstructionMapResponse(
@@ -1150,15 +952,10 @@ void main() {
     Uint8List? previous;
     CustomPainter? previousPainter;
     for (final angle in [0.0, math.pi / 4]) {
-      // A level, sky-facing panel with changing yaw and identical boresight.
+      // The blocked source bottom faces the azimuth: west, then north-west.
       final status = DishGetStatusResponse(
         boresightElevationDeg: 90,
-        ned2dishQuaternion: Quaternion(
-          qScalar: 0,
-          qX: -math.sin(angle / 2),
-          qY: math.cos(angle / 2),
-          qZ: 0,
-        ),
+        boresightAzimuthDeg: 270 + angle * 180 / math.pi,
       );
       await tester.pumpWidget(
         _page(ObstructionMapWidget(map: map, timestamp: 1, status: status)),
@@ -1206,40 +1003,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('coincident UT references remain readable on a vertical panel', (
-    tester,
-  ) async {
-    final map = DishGetObstructionMapResponse(
-      numRows: 3,
-      numCols: 3,
-      snr: List.filled(9, 1.0),
-      mapReferenceFrame: ObstructionMapReferenceFrame.FRAME_UT,
-    );
-    final status = DishGetStatusResponse(
-      ned2dishQuaternion: Quaternion(
-        qScalar: math.cos(math.pi / 8) * math.sqrt(0.5),
-        qX: -math.sin(math.pi / 8) * math.sqrt(0.5),
-        qY: math.cos(math.pi / 8) * math.sqrt(0.5),
-        qZ: math.sin(math.pi / 8) * math.sqrt(0.5),
-      ),
-    );
-    await tester.pumpWidget(
-      _page(ObstructionMapWidget(map: map, timestamp: 1, status: status)),
-    );
-    final pixels = await _paintMinimap(tester);
-    // North and west share the top edge. Their grouped label must be wider
-    // than one glyph, rather than both glyphs being painted over one another.
-    final columns = <int>{};
-    for (var y = 0; y < 12; y++) {
-      for (var x = 12; x < 96; x++) {
-        if (pixels[(y * 108 + x) * 4 + 3] != 0) columns.add(x);
-      }
-    }
-    expect(columns.length, greaterThan(18));
-    expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('UT without valid attitude and unknown grids hide references', (
+  testWidgets('UT without azimuth and unknown grids hide references', (
     tester,
   ) async {
     for (final frame in [
@@ -1256,11 +1020,16 @@ void main() {
         maxThetaDeg: 80,
       );
       Uint8List? previous;
-      for (final bearing in [0.0, 90.0, 180.0, 270.0, null]) {
-        final status = DishGetStatusResponse(
-          boresightElevationDeg: 88.65,
-          ned2dishQuaternion: Quaternion(qScalar: 0, qX: 0, qY: 0, qZ: 0),
-        );
+      for (final bearing in <double?>[
+        if (frame == ObstructionMapReferenceFrame.FRAME_UNKNOWN) ...[
+          0.0,
+          90.0,
+          180.0,
+          270.0,
+        ],
+        null,
+      ]) {
+        final status = DishGetStatusResponse(boresightElevationDeg: 88.65);
         if (bearing != null) status.boresightAzimuthDeg = bearing;
         await tester.pumpWidget(
           _page(ObstructionMapWidget(map: map, timestamp: 1, status: status)),
@@ -1322,7 +1091,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('map arrows require a known frame and UT attitude', (
+  testWidgets('map arrows require a known frame and UT references', (
     tester,
   ) async {
     for (final frame in ObstructionMapReferenceFrame.values) {
@@ -1337,9 +1106,14 @@ void main() {
           ObstructionMapWidget(
             map: map,
             timestamp: 1,
+            // An unconverged attitude filter withholds UT references only.
             status: DishGetStatusResponse(
               boresightAzimuthDeg: 90,
               boresightElevationDeg: 0,
+              alignmentStats: AlignmentStats(
+                attitudeEstimationState:
+                    AttitudeEstimationState.FILTER_UNCONVERGED,
+              ),
             ),
           ),
         ),
@@ -1616,12 +1390,6 @@ void main() {
                   status: DishGetStatusResponse(
                     boresightAzimuthDeg: 350,
                     boresightElevationDeg: 60,
-                    ned2dishQuaternion: Quaternion(
-                      qScalar: 0,
-                      qX: 0,
-                      qY: 1,
-                      qZ: 0,
-                    ),
                   ),
                   stats: DishObstructionStats(
                     fractionObstructed: 0.025,

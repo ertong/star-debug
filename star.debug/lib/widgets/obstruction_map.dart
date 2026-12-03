@@ -17,6 +17,7 @@ class ObstructionMapWidget extends StatefulWidget {
   final DishObstructionStats? stats;
   final DishGetStatusResponse? status;
   final int? receivedTime;
+  final int? apiVersion;
   final int timestamp;
   final MapSourceMode sourceMode;
   final int? statusReceivedTime;
@@ -30,6 +31,7 @@ class ObstructionMapWidget extends StatefulWidget {
     this.stats,
     this.status,
     this.receivedTime,
+    this.apiVersion,
     this.sourceMode = MapSourceMode.stored,
     this.statusReceivedTime,
     this.statusTimestampIsEstimated = false,
@@ -57,7 +59,9 @@ class _ObstructionMapWidgetState extends State<ObstructionMapWidget> {
   @override
   void didUpdateWidget(ObstructionMapWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(widget.map, oldWidget.map)) _readMap();
+    if (!identical(widget.map, oldWidget.map) ||
+        widget.apiVersion != oldWidget.apiVersion)
+      _readMap();
     // The dialog is in a separate overlay branch; update after this build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) details.value = _view();
@@ -69,7 +73,10 @@ class _ObstructionMapWidgetState extends State<ObstructionMapWidget> {
     sectorCache.clear();
     data = widget.map == null
         ? null
-        : ObstructionMapData.fromResponse(widget.map!);
+        : ObstructionMapData.fromResponse(
+            widget.map!,
+            apiVersion: widget.apiVersion,
+          );
     bitmap = data == null ? null : generateObstructionBitmap(data!);
     _retireBitmap(oldBitmap);
   }

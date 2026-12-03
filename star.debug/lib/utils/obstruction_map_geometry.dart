@@ -200,10 +200,13 @@ class ObstructionMapLayout {
   }
 }
 
-/// Hamilton quaternion rotating dish axes into North-East-Down coordinates.
-/// Despite the telemetry name, R(q)'s +Z column gives the reported boresight.
-/// Dish +X points right and +Y toward the panel top. Canvas rows increase
-/// downward, so the projected Y coordinate changes sign for display.
+/// Geographic references for a dish-relative (UT) grid, as the Starlink app
+/// and the dish web interface orient it: the source grid bottom faces the
+/// reported boresight azimuth and its right column faces azimuth + 90 degrees.
+/// They ignore tilt, roll and the attitude quaternion. Display mirrors the
+/// grid columns ([ObstructionMapData.mirrored]), so in displayed coordinates
+/// the right side faces azimuth - 90 degrees. Vectors use Y up; canvas rows
+/// increase downward, so the Y coordinate changes sign for display.
 class DishAttitude {
   final Offset north;
   final Offset east;
@@ -211,34 +214,17 @@ class DishAttitude {
 
   const DishAttitude._(this.north, this.east, this.down);
 
-  static DishAttitude? fromQuaternion(Quaternion quaternion) {
-    if (!quaternion.hasQScalar() ||
-        !quaternion.hasQX() ||
-        !quaternion.hasQY() ||
-        !quaternion.hasQZ())
-      return null;
-    final values = [
-      quaternion.qScalar,
-      quaternion.qX,
-      quaternion.qY,
-      quaternion.qZ,
-    ];
-    if (values.any((value) => !value.isFinite)) return null;
-    final norm = math.sqrt(
-      values.fold<double>(0, (sum, value) => sum + value * value),
-    );
-    // Accept float telemetry rounding, not arbitrary non-unit rotations.
-    if ((norm - 1).abs() > 0.001) return null;
-    final w = values[0] / norm;
-    final x = values[1] / norm;
-    final y = values[2] / norm;
-    final z = values[3] / norm;
-    // R(q)^T maps geographic vectors into the dish frame. Its first two
-    // coordinates are the orthogonal projection onto the displayed plane.
+  static DishAttitude? fromBoresightAzimuth(double azimuth) {
+    if (!azimuth.isFinite) return null;
+    final radians = (azimuth % 360) * math.pi / 180;
+    final sine = math.sin(radians);
+    final cosine = math.cos(radians);
+    // A level, unforeshortened basis: bearing b is drawn at angle b - azimuth
+    // from the bottom, turning toward the displayed left (a map view).
     return DishAttitude._(
-      Offset(1 - 2 * (y * y + z * z), 2 * (x * y - z * w)),
-      Offset(2 * (x * y + z * w), 1 - 2 * (x * x + z * z)),
-      Offset(2 * (x * z - y * w), 2 * (y * z + x * w)),
+      Offset(sine, -cosine),
+      Offset(-cosine, -sine),
+      Offset.zero,
     );
   }
 
@@ -253,8 +239,8 @@ class DishAttitude {
   }
 }
 
-/// Reported orientation only: a dish-relative map cannot be geographically
-/// aligned by simply rotating its grid, because tilt changes its projection.
+/// Reported orientation. Dish-relative maps are aligned by boresight azimuth
+/// alone, like the official tools; tilt and roll are not modelled.
 class DishOrientation {
   final double? azimuth;
   final double? elevation;
@@ -277,17 +263,18 @@ class DishOrientation {
         alignment?.hasAttitudeEstimationState() != true ||
         alignment!.attitudeEstimationState ==
             AttitudeEstimationState.FILTER_CONVERGED;
-    return DishOrientation(
-      attitude: attitudeReady && status.hasNed2dishQuaternion()
-          ? DishAttitude.fromQuaternion(status.ned2dishQuaternion)
+    final azimuth = _bearing(
+      alignment?.hasBoresightAzimuthDeg() == true
+          ? alignment!.boresightAzimuthDeg
+          : status.hasBoresightAzimuthDeg()
+          ? status.boresightAzimuthDeg
           : null,
-      azimuth: _bearing(
-        alignment?.hasBoresightAzimuthDeg() == true
-            ? alignment!.boresightAzimuthDeg
-            : status.hasBoresightAzimuthDeg()
-            ? status.boresightAzimuthDeg
-            : null,
-      ),
+    );
+    return DishOrientation(
+      attitude: attitudeReady && azimuth != null
+          ? DishAttitude.fromBoresightAzimuth(azimuth)
+          : null,
+      azimuth: azimuth,
       elevation: _elevation(
         alignment?.hasBoresightElevationDeg() == true
             ? alignment!.boresightElevationDeg

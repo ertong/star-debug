@@ -15,9 +15,8 @@ ObstructionMapData _map() => ObstructionMapData.fromResponse(
   ),
 )!;
 
-DishAttitude _attitude(double yaw) => DishAttitude.fromQuaternion(
-  Quaternion(qScalar: 0, qX: -math.sin(yaw / 2), qY: math.cos(yaw / 2), qZ: 0),
-)!;
+DishAttitude _attitude(double yaw) =>
+    DishAttitude.fromBoresightAzimuth(yaw * 180 / math.pi)!;
 
 class _CountingGeometry extends ObstructionMapGeometry {
   int boundaryReads = 0;
@@ -162,11 +161,8 @@ void main() {
     );
   });
 
-  test('missing and singular UT bases cache null and recover', () {
-    final singular = DishAttitude.fromQuaternion(
-      Quaternion(qScalar: 0, qX: 0, qY: math.sqrt(0.5), qZ: math.sqrt(0.5)),
-    )!;
-    for (final unavailable in [null, singular]) {
+  test('a missing UT basis caches null and recovers', () {
+    for (final DishAttitude? unavailable in [null]) {
       final cache = ObstructionSectorCache();
       final map = _map();
       final fresh = ObstructionMapGeometry(

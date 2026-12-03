@@ -30,7 +30,10 @@ class ObstructionMapData {
     this.largestBlockedPatch,
   );
 
-  static ObstructionMapData? fromResponse(DishGetObstructionMapResponse map) {
+  static ObstructionMapData? fromResponse(
+    DishGetObstructionMapResponse map, {
+    int? apiVersion,
+  }) {
     final rows = map.numRows;
     final cols = map.numCols;
     // Bound work and allocations for malformed imported payloads.
@@ -63,7 +66,7 @@ class ObstructionMapData {
       rows,
       cols,
       signal,
-      map.mapReferenceFrame,
+      _frame(map.mapReferenceFrame, apiVersion),
       observed,
       blocked,
       reduced,
@@ -71,6 +74,18 @@ class ObstructionMapData {
       _largestPatch(signal, cols),
     );
   }
+
+  // An omitted proto3 frame decodes as unknown. Like the Starlink app, treat
+  // it as dish-relative from API 15, the first version with such maps.
+  static ObstructionMapReferenceFrame _frame(
+    ObstructionMapReferenceFrame frame,
+    int? apiVersion,
+  ) =>
+      frame == ObstructionMapReferenceFrame.FRAME_UNKNOWN &&
+          apiVersion != null &&
+          apiVersion >= 15
+      ? ObstructionMapReferenceFrame.FRAME_UT
+      : frame;
 
   // Four-connected zero-signal cells. Counts describe pixels, not sky area.
   static int _largestPatch(List<double> signal, int cols) {
@@ -116,4 +131,9 @@ class ObstructionMapData {
 
   /// Earth source grids already have north at the top.
   bool get northUp => frame == ObstructionMapReferenceFrame.FRAME_EARTH;
+
+  /// Dish source grids have the boresight azimuth at the bottom and azimuth
+  /// + 90 degrees on the right, the opposite handedness to Earth grids.
+  /// Display and sector counts reverse the columns; raw export does not.
+  bool get mirrored => frame == ObstructionMapReferenceFrame.FRAME_UT;
 }

@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
@@ -21,17 +20,10 @@ DishGetObstructionMapResponse _map({bool ut = false}) =>
           : ObstructionMapReferenceFrame.FRAME_EARTH,
     );
 
-DishGetStatusResponse _status({double yaw = 0, double heading = 45}) =>
-    DishGetStatusResponse(
-      boresightAzimuthDeg: heading,
-      boresightElevationDeg: 60,
-      ned2dishQuaternion: Quaternion(
-        qScalar: 0,
-        qX: -math.sin(yaw / 2),
-        qY: math.cos(yaw / 2),
-        qZ: 0,
-      ),
-    );
+DishGetStatusResponse _status({double heading = 45}) => DishGetStatusResponse(
+  boresightAzimuthDeg: heading,
+  boresightElevationDeg: 60,
+);
 
 class _View extends ChangeNotifier {
   DishGetObstructionMapResponse? map;
@@ -179,7 +171,7 @@ void main() {
     expect(_painter(tester).shouldRepaint(previous), false);
 
     previous = _painter(tester);
-    view.status = _status(yaw: math.pi / 4);
+    view.status = _status(heading: 90);
     await _update(tester, view);
     expect(_painter(tester).shouldRepaint(previous), true);
     expect(_bitmap(tester), same(image));
