@@ -1,9 +1,10 @@
-import 'dart:io';
-
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:star_debug/utils/starlink_model.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('models without a CADY clock generator skip the CADY ready state', () {
     for (var hw in [
       'rev4_prod1',
@@ -70,7 +71,7 @@ void main() {
     expect(StarlinkModel.defaultRouterImage, '$images/router_gen2.png');
   });
 
-  test('every device image path exists', () {
+  test('every device image is a bundled asset', () async {
     final paths = {
       StarlinkModel.defaultDishImage,
       StarlinkModel.defaultRouterImage,
@@ -89,7 +90,9 @@ void main() {
         StarlinkModel.routerImage(hw),
     };
     for (var path in paths) {
-      expect(File(path).existsSync(), isTrue, reason: path);
+      // loads through the asset bundle, as Image.asset does: fails unless pubspec.yaml bundles it
+      final data = await rootBundle.load(path);
+      expect(data.lengthInBytes, greaterThan(0), reason: path);
     }
   });
 }
