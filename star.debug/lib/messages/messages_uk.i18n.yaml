@@ -1,6 +1,6 @@
 general:
   lang: Українська
-  app_name: Star Debug
+  app_name: StarDebug
   language: Мова
   close: Закрити
   cancel: Скасувати
@@ -45,7 +45,7 @@ general:
   inhibit_gps: Ігнорувати GPS
   uninhibit_gps: Довіряти GPS
   dump_created_time: Час створення дампу
-  no_alerts: Немає попередженнь
+  no_alerts: Немає попереджень
   confirmation: Підтвердження
   just_now: Щойно
   x_min_ago(t): ${t}хв тому
@@ -86,20 +86,19 @@ settings:
   auto_store_dish_log_sub: Автоматично зберігати знімки з Starlink Live в Мої Старлінки
 valkyrie:
   valkyrie_check: Перевірка від Valkyrie
-  valkyrie_check_sub: Перевіряє SSID роутера на наявність в базах від Valkyrie
+  valkyrie_check_sub: Перевіряє BSSID роутера (MAC-адресу бездротового інтерфейсу)
+    в базах Valkyrie.
   found: Знайдено
   not_found: Не знайдено
-  hint: "Перевіряє, чи BSSID (MAC-адреса бездротового інтерфейсу) маршрутизатора знайдена\
-    \ в базах даних від Valkyrie.\n\nМожливі варіанти:\n\n - **Знайдено** - BSSID\
-    \ знайдена в базі даних Valkyrie. Це означає, що місцезнаходження роутера може\
-    \ бути опубліковане в Інтернеті.\n - **Не знайдено** - BSSID не знайдено в базі\
-    \ даних Valkyrie ... принаймні поки що.\n\nУ будь-якому випадку, рекомендовано\
-    \ регулярно змінювати BSSID у роутерів, для яких безпека є важливою.\nЯкщо цього\
-    \ не робити, можливо, це допоможе виявити місцезнаходження підключених пристроїв.\n\
-    Крім того, у випадку рухомого маршрутизатора, можна прослідкувати його маршрут.\n"
+  hint: "Перевіряє, чи є BSSID роутера (MAC-адреса бездротового інтерфейсу) в базах\
+    \ Valkyrie.\n\n  - **Знайдено** - розташування роутера може бути видно в інтернеті.\n\
+    \  - **Не знайдено** - BSSID немає в базі, принаймні поки що.\n\nВідомий BSSID\
+    \ може видати, де знаходяться підключені пристрої, а також маршрут рухомого роутера.\n\
+    Якщо безпека важлива, змінюйте його регулярно: приблизно з січня 2023 року після\
+    \ скидання\nдо заводських налаштувань роутер отримує новий випадковий BSSID.\n"
 wifi:
   setup: Налаштувати
-  setup_wifi: Налаштувати Wifi
+  setup_wifi: Налаштувати Wi-Fi
   network_name: Назва мережі
   password: Пароль
   skip: Пропустити
@@ -111,14 +110,14 @@ wifi:
   setup_ssid_pass(ssid, pass): Ви обрали назву мережі "$ssid" та пароль "$pass". Вірно?
   setup_default: Ви вирішили залишити назву мережі за замовчуванням "STARLINK" і без
     пароля. Вірно?
-  setup_bypass: Ви обрали активувати mypass mode. Роутер буде недоступний в цьому
-    режимі аж до наступного апаратного скидання. Підтвердити?
+  setup_bypass: Ви обрали режим bypass. У цьому режимі роутер буде недоступний до
+    скидання до заводських налаштувань. Підтвердити?
   more_8_chars: 8 символів або більше
 live:
   starlink_live: Starlink Live
   check_update: Перевірити оновлення
   outages: Відключення
-  event_logs: Лог події
+  event_logs: Журнал подій
   n_records_before(n): '... $n записів попереду ...'
   event_device_id: ID пристрою
   event_band: Діапазон
@@ -161,25 +160,25 @@ tabs:
     platform_os: Операційна система платформи
     platform_os_version: Версія операційної системи
     device: Пристрій
-    device_model: Модель присторю
+    device_model: Модель пристрою
     device_id: ID пристрою
-    device_timestamp: Час роботи пристрою
-    device_uptime: IP адреса WiFi
-    wifi_ip_address: WiFi IP address
-    local_connection_type: Local connection type
-    local_connection_speed: Local connection speed
+    device_timestamp: Час пристрою
+    device_uptime: Час роботи пристрою
+    wifi_ip_address: IP-адреса Wi-Fi
+    local_connection_type: Тип локального з'єднання
+    local_connection_speed: Швидкість локального з'єднання
     is_vpn: Використовується VPN
     is_connected: Підключено
     internet_available: Інтернет присутній
     connected_via_starlink: З'єднання через Starlink
-    starlink_router_bypass_mode: Starlink router bypass mode
+    starlink_router_bypass_mode: Режим bypass роутера Starlink
     local_ip_address: Локальна IP адреса
     gateway_ip_address: IP адреса шлюзу
     public_ip_address: Публічна IP адреса
-    wifi_ssid: WiFi SSID
-    wifi_bssid: WiFi BSSID
-    wifi_frequency: Частота WiFi
-    wifi_signal_strength: Рівень сигналу WiFi
+    wifi_ssid: SSID Wi-Fi
+    wifi_bssid: BSSID Wi-Fi
+    wifi_frequency: Частота Wi-Fi
+    wifi_signal_strength: Рівень сигналу Wi-Fi
     sensors: Сенсори
     available: Доступно
     active: Активно
@@ -187,26 +186,20 @@ online:
   internet: Інтернет
   starlink_internet: Інтернет через Starlink
 grpc:
-  possible_options__hint: 'Можливі варіанти:
-
-
-    - OTHER_OPTIONS
-
-    '
   DeviceInfo:
     id: Id
     hardware_version: Версія апаратна
     software_version: Версія прошивки
     country_code: Код країни
     utc_offset_s: UTC зміщення, с
-    software_partitions_equal: Software partitions equal
+    software_partitions_equal: Розділи прошивки однакові
     is_dev: Development hardware
-    bootcount: Boot count
+    bootcount: Кількість завантажень
     anti_rollback_version: Anti-Rollback version
     is_hitl: is_hitl
     manufactured_version: Версія прошивки (з заводу)
     generation_number: generation_number
-    dish_cohoused: Starlink cohoused
+    dish_cohoused: Вбудований роутер
     x_build_date: Дата прошивки
     x_timezone: Часова зона
   BootInfo:
@@ -249,6 +242,7 @@ grpc:
       - **REPEATER_UNTRUSTED_FDIR** - Перезавантаження через ненадійний ретранслятор.
 
       '
+    reason_count(reason): $reason, разів
   DishOutage:
     cause: Причина
     cause__hint: "Причина, чому тарілка не на зв'язку. Можливі варіанти:\n\n- **UNKNOWN**\n\
@@ -256,14 +250,17 @@ grpc:
       \  Не повинно висіти в такому стані занадто довго. Найбільше часу, зазвичай,\
       \ займає пошук GPS.\n- **STOWED** - Тарілка складена для упаковки та зберігання.\n\
       - **THERMAL_SHUTDOWN** - Тарілка перегріта. В режимі очікування до зниження\
-      \ температури.\n- **NO_SCHEDULE**\n- **NO_SATS** - Немає GPS сигналу.\n- **OBSTRUCTED**\
-      \ - Забагато перешкод. Переконайтеся, що антена має кут огляду неба 140°\n \
-      \  (принаймні в тій частині, куди вона зазвичай орієнтована).\n- **NO_DOWNLINK**\
-      \ - Канал передачі даних з супутників не ініціалізовано.\n- **NO_PINGS** - Тарілка\
-      \ не отримує пінгів від мережі.\n- **ACTUATOR_ACTIVITY** - Приводи тарілки рухаються\
+      \ температури.\n- **NO_SCHEDULE** - Тарілці знадобилося більше часу, ніж очікувалося,\
+      \ щоб отримати\n  налаштування від мережі Starlink.\n- **NO_SATS** - Не було\
+      \ доступних супутників Starlink для зв'язку.\n- **OBSTRUCTED** - Забагато перешкод.\
+      \ Тарілці потрібен вільний огляд неба: конус 110° навколо\n  напрямку, куди\
+      \ вона дивиться (140° для тарілок High Performance).\n- **NO_DOWNLINK** - Канал\
+      \ передачі даних з супутників не ініціалізовано.\n- **NO_PINGS** - Тарілка не\
+      \ отримує пінгів від мережі.\n- **ACTUATOR_ACTIVITY** - Приводи тарілки рухаються\
       \ (нахил або обертання).\n- **CABLE_TEST** - Тарілка виконує тест кабелю.\n\
       - **SLEEPING** - Тарілка в режимі сну (енергозбереження).\n- **SKY_SEARCH**\
-      \ - Тарілка шукає супутники в небі.\n"
+      \ - Тарілка шукає супутники в небі.\n- **INHIBIT_RF** - Радіо тарілки (фазовану\
+      \ решітку) вимкнено вручну, наприклад, кнопкою Inhibit RF.\n"
     start_timestamp_ns: Start timestamp, ns
     duration_ns: Duration, ns
     did_switch: Did switch
@@ -275,10 +272,24 @@ grpc:
     no_sats_after_ttff: Немає супутників після першого фіксу
     no_sats_after_ttff__hint: Чи було втрачено видимість GPS-супутників після першого
       фіксу (TTFF). Може вказувати на проблеми з GPS-антеною.
-    inhibit_gps: Не довіряти GPS
-    inhibit_gps__hint: Чи ігнорується внутрішній GPS тарілки на користь альтернативного
-      джерела місцезнаходження.
+    inhibit_gps: GPS ігнорується
+    inhibit_gps__hint: Тарілка ігнорує власний GPS і використовує інше джерело розташування.
     pnt_filter_convergence_state: Стан фільтра позиціонування
+    pnt_filter_convergence_state__hint: 'Стан фільтра позиціювання, навігації та часу
+      (PNT) тарілки. Можливі варіанти:
+
+
+      - **FILTER_RESET** - Фільтр скинуто, оцінювання ще не почалося.
+
+      - **FILTER_UNCONVERGED** - Працює, але ще не зійшовся.
+
+      - **FILTER_CONVERGED** - Зійшовся; оцінка стабільна.
+
+      - **FILTER_FAULTED** - Збій фільтра.
+
+      - **FILTER_INVALID** - Некоректний стан.
+
+      '
   DishBatteryStats:
     state_of_charge: Заряд батареї
     is_charging: Заряджання
@@ -321,70 +332,66 @@ grpc:
     l1l2: Модем L1L2
     xphy: Інтерфейс Xilinx XPHY
     aap: Цифрові формувачі променя
-    rf: RF front end
+    rf: Радіочастотний тракт
   DishInitDuration:
-    attitudeInitialization: Attitude initialization
-    attitudeInitialization_hint: Термінал зміг зрозуміти своє початкове положення
-      (де верх, де низ, як він нахилений).
-    burstDetected: Burst  detected
-    burstDetected_hint: Термінл почув сигнал супутника Starlink.
-    ekfConverged: EKF converged
-    ekfConverged_hint: Термінал зміг зрозуміти своє початкове положення (схоже на
-      Attitude initialization), але вже стабільне, все зійшлось і термінал вже точно
-      впевнений як він повернутий.
-    firstCplane: First CPlane
-    firstCplane_hint: Термінал отримав перший контрольний пакет даних від супутника.
-    firstPopPing: First PoP ping
-    firstPopPing_hint: Термінал вперше пропінгував Point of Presence на землі.
-    gpsValid: GPS valid
-    gpsValid_hint: GPS став валідним та видав точну позицію.
-    initialNetworkEntry: Initial network entry
-    initialNetworkEntry_hint: Термінал вперше під'єднався до мережі Starlink та почав
-      комунікацію.
-    networkSchedule: Network schedule
-    networkSchedule_hint: Термінал отримав перший пакет даних з розкладом роботи соти.
-    rfReady: RF ready
-    rfReady_hint: Термінал виконав ініціалізацію антени без помилок по XPHY, RF, SCP,
-      тощо.
-    stableConnection: Stable connection
-    stableConnection_hint: Термінал отримав стабільне з'єднання за мережею.
+    attitudeInitialization: Визначення орієнтації
+    attitudeInitialization_hint: Час, за який тарілка визначила свою орієнтацію (де
+      верх і як вона нахилена).
+    burstDetected: Перший сигнал супутника
+    burstDetected_hint: Час, за який тарілка вперше почула сигнал супутника Starlink.
+    ekfConverged: Збіжність EKF
+    ekfConverged_hint: Час, за який оцінка орієнтації тарілки (фільтр EKF) стала стабільною.
+    firstCplane: Перший CPlane
+    firstCplane_hint: Час, за який тарілка отримала від супутника перший пакет керування
+      (control plane).
+    firstPopPing: Перший пінг PoP
+    firstPopPing_hint: Час до першого пінгу до наземної точки присутності (PoP).
+    gpsValid: GPS готовий
+    gpsValid_hint: Час, за який тарілка отримала коректну позицію GPS.
+    initialNetworkEntry: Перше входження в мережу
+    initialNetworkEntry_hint: Час, за який тарілка вперше приєдналася до мережі Starlink.
+    networkSchedule: Розклад мережі
+    networkSchedule_hint: Час, за який тарілка отримала перший розклад мережі (коли
+      й з яким супутником працювати).
+    rfReady: RF готовий
+    rfReady_hint: Час, за який антена (RF, XPHY, SCP) завершила ініціалізацію без
+      помилок.
+    stableConnection: Стабільне з'єднання
+    stableConnection_hint: Час, за який з'єднання з мережею стало стабільним.
   DishConfig:
-    snow_melt_mode: Snow melt mode
+    snow_melt_mode: Танення снігу
     snow_melt_mode__hint: 'Можливі варіанти:
 
 
-      - **AUTO** - Тарілка автоматично розтоплює сніг при виявленні.
+      - **AUTO** - Автоматично: вмикає нагрівання, коли виявлено сніг.
 
-      - **ALWAYS_ON** - Нагрівач для танення снігу завжди увімкнений.
+      - **ALWAYS_ON** - Попереднє нагрівання: тримає тарілку теплою, щоб сніг не накопичувався;
+      більше енергоспоживання.
 
-      - **ALWAYS_OFF** - Нагрівач для танення снігу завжди вимкнений.
+      - **ALWAYS_OFF** - Вимкнено: не використовує додаткову енергію для танення снігу.
 
       '
-    location_request_mode: Location request mode
+    location_request_mode: Режим запиту розташування
     location_request_mode__hint: "Можливі варіанти:\n - **NONE** - Starlink не публікує\
       \ своє місцезнаходження в локальну мережу.\n - **LOCAL** - Starlink публікує\
       \ своє місцезнаходження локальній мережі через DHCP та API.\n\nЩоб змінити це\
       \ налаштування, вам потрібний оригінальний додаток Starlink з залогіненим обліковим\
       \ записом,\nдоступом до Інтернету та доступом до Starlink. Ви можете знайти\
       \ це налаштування в\n*Advanced* -> *Debug Data* -> *Allow access on local network*.\n"
-    level_dish_mode: Level dish mode
-    level_dish_mode__hint: 'Можливі варіанти:
-
-
-      - **TILT_LIKE_NORMAL** - Тарілка нахиляється як зазвичай для відстеження супутників.
-
-      - **FORCE_LEVEL** - Тарілка примусово залишається рівною (горизонтально).
-
-      '
+    level_dish_mode: Режим вирівнювання
+    level_dish_mode__hint: "Можливі варіанти:\n\n- **TILT_LIKE_NORMAL** - Автоматично\
+      \ (рекомендовано): тарілка сама націлюється для найкращої роботи.\n- **FORCE_LEVEL**\
+      \ - Плоский: найкраще, якщо тарілку часто вмикають під час руху. Вона може бути\n\
+      \  не зовсім плоскою, щоб стікали сніг і дощ.\n"
     power_save_start_minutes: Power save start minutes
     power_save_duration_minutes: Power save duration minutes
-    power_save_mode: Power save mode
+    power_save_mode: Режим сну
     power_save_mode__hint: Для Starlink можна налаштувати режим сну. Starlink не надає
       Інтернет і не топить сніг під час сну.
     swupdate_reboot_hour: Час перезавантаження для оновлення
-    swupdate_reboot_hour__hint: Година за місцевим часом антени, коли вона перезавантажується,
-      щоб встановити завантажені оновлення. Її можна вибрати в додатку Starlink; типово
-      це близько 3:00.
+    swupdate_reboot_hour__hint: Тарілка перезавантажується, щоб встановити завантажені
+      оновлення, у проміжку близько цієї години за місцевим часом антени. Її можна
+      вибрати в додатку Starlink; типово це близько 3:00.
     loss_of_ext_power_auto_off: Автовимкнення після втрати зовнішнього живлення
     loss_of_ext_power_auto_off__hint: Якщо ввімкнено, антена, що працює від акумулятора,
       вимикається, коли зовнішнього живлення немає протягом вказаного часу. Поведінку
@@ -419,8 +426,8 @@ grpc:
   DishGetStatus:
     uptime_s: Час після завантаження
     signal_quality: Якість сигналу
-    signal_quality__hint: 'Якість сигналу, яку повідомляє тарілка, у відсотках:
-      0 % означає, що сигналу немає, 100 % — ідеальний сигнал. Тарілка надсилає значення
+    signal_quality__hint: 'Якість сигналу, яку повідомляє тарілка, у відсотках: 0
+      % означає, що сигналу немає, 100 % — ідеальний сигнал. Тарілка надсилає значення
       від 0 до 1. Це не сире значення SNR, і спосіб розрахунку не задокументовано.
 
 
@@ -442,6 +449,17 @@ grpc:
     patches_valid: patches_valid
     dlBandwidthRestrictedReason: Обмеження швидкості (download)
     ulBandwidthRestrictedReason: Обмеження швидкості (upload)
+    bandwidth_restricted__hint: 'Чому тарілка обмежує швидкість у цьому напрямку.
+      Можливі варіанти:
+
+
+      - **NO_LIMIT** - Без обмежень.
+
+      - **OVERAGE_LIMIT** - Закінчився обсяг високошвидкісних даних.
+
+      - **LOW_SPEED_POLICY_LIMIT** - Тарифний план з низькою швидкістю.
+
+      '
     account_shard: Сегмент облікового запису
     nat_flag: NAT
     user_debug_mode_enabled: Режим налагодження користувача
@@ -455,10 +473,10 @@ grpc:
     battery_ut_insufficient_power_rf_idle_active__hint: Антена перевела радіо в режим
       очікування через недостатнє живлення, наприклад слабке джерело USB-C або низький
       заряд акумулятора. Значення виведено з назви поля.
-    downlink_throughput_bps: Downlink Throughput
-    uplink_throughput_bps: Uplink Throughput
-    pop_ping_drop_rate: PoP ping drop rate
-    pop_ping_latency_ms: PoP ping затримка
+    downlink_throughput_bps: Швидкість отримання
+    uplink_throughput_bps: Швидкість відправлення
+    pop_ping_drop_rate: Втрати пінгу до PoP
+    pop_ping_latency_ms: Затримка пінгу до PoP, мс
     pop_ping__hint: 'Мережа Starlink, грубо кажучи, складається з таких компонентів:
 
       - Користувацькі термінали (UT)
@@ -482,13 +500,15 @@ grpc:
     stow_requested: Складання в процесі
     stow_requested__hint: Чи було надіслано команду складання. У складеному стані
       тарілка згортається для зберігання або транспортування.
-    boresight_azimuth_deg: Азимут осі панелі, град
+    boresight_azimuth_deg: Азимут тарілки, град
     boresight_azimuth_deg__hint: Горизонтальний кут компасу, в якому наразі спрямована
       антенна панель тарілки, в градусах.
-    boresight_elevation_deg: Кут підйому панелі, град
+    boresight_elevation_deg: Кут підйому тарілки, град
     boresight_elevation_deg__hint: Вертикальний кут, під яким наразі спрямована антенна
       панель тарілки відносно горизонту, в градусах.
     eth_speed_mbps: Швидкість Ethernet, Mbps
+    eth_speed_mbps__hint: Швидкість з'єднання між тарілкою і роутером. Очікується
+      1000 Мбіт/с; нижча швидкість зазвичай означає пошкоджений кабель або роз'єм.
     mobility_class: Клас мобільності
     mobility_class__hint: 'Можливі варіанти:
 
@@ -581,46 +601,24 @@ grpc:
 
       '
     disablement_code: Стан сервісу
-    disablement_code__hint: 'Можливі варіанти:
-
-
-      - **UNKNOWN_STATE**
-
-      - **OKAY** - Сервіс працює нормально.
-
-      - **NO_ACTIVE_ACCOUNT** - Немає активного облікового запису Starlink для цієї
-      тарілки.
-
-      - **TOO_FAR_FROM_SERVICE_ADDRESS** - Тарілка занадто далеко від зареєстрованої
-      адреси обслуговування.
-
-      - **IN_OCEAN** - Розташування тарілки визначено як океан.
-
-      - **BLOCKED_COUNTRY** - Сервіс Starlink недоступний у цій країні.
-
-      - **DATA_OVERAGE_SANDBOX_POLICY** - Ліміт даних перевищено.
-
-      - **CELL_IS_DISABLED** - Стільник Starlink, що обслуговує цю зону, вимкнено.
-
-      - **ROAM_RESTRICTED** - Роумінг обмежений для цього плану або місця.
-
-      - **UNKNOWN_LOCATION** - Тарілка не може визначити своє місцезнаходження.
-
-      - **ACCOUNT_DISABLED** - Обліковий запис Starlink вимкнено.
-
-      - **UNSUPPORTED_VERSION** - Версія прошивки тарілки більше не підтримується.
-
-      - **MOVING_TOO_FAST_FOR_POLICY** - Тарілка рухається швидше, ніж дозволено планом
-      обслуговування.
-
-      - **UNDER_AVIATION_FLYOVER_LIMITS** - Нижче авіаційних обмежень висоти прольоту.
-
-      - **BLOCKED_AREA** - Тарілка знаходиться в обмеженій або заблокованій зоні.
-
-      - **OUTSIDE_HOME_REGION** - Обслуговування обмежено, оскільки тарілка перебуває
-      поза домашнім регіоном.
-
-      '
+    disablement_code__hint: "Можливі варіанти:\n\n- **UNKNOWN_STATE**\n- **OKAY**\
+      \ - Сервіс працює нормально.\n- **NO_ACTIVE_ACCOUNT** - Немає активного облікового\
+      \ запису Starlink для цієї тарілки. В Україні\n  це також може означати, що\
+      \ термінал не зареєстровано в органах державної влади.\n- **TOO_FAR_FROM_SERVICE_ADDRESS**\
+      \ - Тарілка занадто далеко від зареєстрованої адреси обслуговування.\n- **IN_OCEAN**\
+      \ - Розташування тарілки визначено як океан.\n- **BLOCKED_COUNTRY** - Сервіс\
+      \ Starlink недоступний у цій країні.\n- **DATA_OVERAGE_SANDBOX_POLICY** - Ліміт\
+      \ даних перевищено.\n- **CELL_IS_DISABLED** - Стільник Starlink, що обслуговує\
+      \ цю зону, вимкнено.\n- **ROAM_RESTRICTED** - Роумінг обмежений для цього плану\
+      \ або місця.\n- **UNKNOWN_LOCATION** - Тарілка не може визначити своє місцезнаходження.\n\
+      - **ACCOUNT_DISABLED** - Обліковий запис Starlink вимкнено. В Україні це також\
+      \ може означати,\n  що термінал не зареєстровано в органах державної влади.\n\
+      - **UNSUPPORTED_VERSION** - Версія прошивки тарілки більше не підтримується.\n\
+      - **MOVING_TOO_FAST_FOR_POLICY** - Тарілка рухається швидше, ніж дозволено планом\
+      \ обслуговування.\n- **UNDER_AVIATION_FLYOVER_LIMITS** - Нижче мінімальної висоти\
+      \ або швидкості для авіаційного обслуговування.\n- **BLOCKED_AREA** - Тарілка\
+      \ знаходиться в обмеженій або заблокованій зоні.\n- **OUTSIDE_HOME_REGION**\
+      \ - Обслуговування обмежено, оскільки тарілка перебуває поза домашнім регіоном.\n"
     reboot_reason: Причина перезавантаження
     reboot_reason__hint: 'Можливі варіанти:
 
@@ -667,12 +665,12 @@ grpc:
       з роботою від акумулятора (замінена двома причинами нижче).
 
       - **BATTERY_LOSS_OF_EXT_POWER_AUTO_OFF** - Антена вимкнулася сама під час роботи
-      від акумулятора після втрати зовнішнього живлення. Див. *Автовимкнення після втрати
-      зовнішнього живлення* у розділі конфігурації.
+      від акумулятора після втрати зовнішнього живлення. Див. *Автовимкнення після
+      втрати зовнішнього живлення* у розділі конфігурації.
 
-      - **BATTERY_NO_BURST_AUTO_OFF** - Антена вимкнулася сама під час роботи від акумулятора,
-      не отримуючи сигналу супутників. Див. *Автовимкнення без сигналу супутників* у
-      розділі конфігурації.
+      - **BATTERY_NO_BURST_AUTO_OFF** - Антена вимкнулася сама під час роботи від
+      акумулятора, не отримуючи сигналу супутників. Див. *Автовимкнення без сигналу
+      супутників* у розділі конфігурації.
 
       - **BUTTON_POWER_OFF** - Антену вимкнули кнопкою живлення.
 
@@ -684,8 +682,8 @@ grpc:
     has_actuators: has_actuators
     actuator_state: actuator_state
     tilt_angle_deg: tilt_angle_deg
-    boresight_azimuth_deg: Panel boresight Azimuth angle, deg
-    boresight_elevation_deg: Panel boresight Elevation angle, deg
+    boresight_azimuth_deg: Азимут тарілки, град
+    boresight_elevation_deg: Кут підйому тарілки, град
     attitude_estimation_state: Attitude estimation state
     attitude_estimation_state__hint: 'Можливі варіанти:
 
@@ -702,10 +700,10 @@ grpc:
 
       '
     attitude_uncertainty_deg: Attitude uncertainty, deg
-    desired_boresight_azimuth_deg: Desired boresight Azimuth angle, deg
+    desired_boresight_azimuth_deg: Цільовий азимут, град
     desired_boresight_azimuth_deg__hint: Цільовий горизонтальний напрямок, в якому
       тарілка повинна бути спрямована для оптимального зв'язку з супутниками, в градусах.
-    desired_boresight_elevation_deg: Desired boresight Elevation angle, deg
+    desired_boresight_elevation_deg: Цільовий кут підйому, град
     desired_boresight_elevation_deg__hint: Цільовий вертикальний кут, під яким тарілка
       повинна бути спрямована для оптимального зв'язку з супутниками, в градусах.
   ClientName:
@@ -804,14 +802,14 @@ grpc:
     signal_strength: Рівень сигналу
     rx_stats: rx_stats
     tx_stats: tx_stats
-    associated_time_s: Associated time, s
+    associated_time_s: Час підключення, с
     mode_str: mode_str
     iface: Інтерфейс
     snr: Співвідношення сигнал/шум
     psmode: psmode
     channel_width: channel_width
     upstream_mac_address: upstream_mac_address
-    role: Role
+    role: Роль
     device_id: device_id
     swq_checks: swq_checks
     swq_checks_non_empty: swq_checks_non_empty
@@ -835,23 +833,28 @@ grpc:
     api_version: api_version
     ping_metrics: ping_metrics
     ipv6_addresses: IPv6 адреси
-    x_rx_bytes: Received
-    x_tx_bytes: Transmitted
+    x_rx_bytes: Отримано
+    x_tx_bytes: Передано
   WifiGetStatus:
-    captive_portal_enabled: Captive portal enabled
+    captive_portal_enabled: Портал авторизації увімкнено
     uptime_s: Час після завантаження
     ipv4_wan_address: WAN IPv4
     public_ipv4: Публічна IPv4 адреса
     ping_drop_rate: Ping drop rate
-    ping_latency_ms: Ping latency, ms
-    is_aviation: Aviation
+    ping_latency_ms: Затримка пінгу в інтернет, мс
+    ping__hint: Роутер пінгує інтернет багато разів на хвилину. Деяка втрата пінгів
+      є нормою і не впливає на з'єднання.
+    is_aviation: Авіаційний режим
     dish_ping_drop_rate: Dish ping drop rate
-    dish_ping_latency_ms: Dish ping latency, ms
+    dish_ping_latency_ms: Затримка пінгу до тарілки, мс
+    dish_ping__hint: Пінги між роутером і тарілкою через кабель; у Starlink Mini -
+      між вбудованим роутером і антеною. Високі значення вказують на проблему з кабелем
+      або з'єднанням.
     pop_ping_drop_rate: PoP ping drop rate
-    pop_ping_latency_ms: PoP ping latency
-    is_aviation_conformed: Aviation conformed
+    pop_ping_latency_ms: Затримка пінгу до PoP, мс
+    is_aviation_conformed: Відповідає авіаційним вимогам
     ipv6_wan_addresses: WAN IPv6
-    dish_ping_drop_rate_5m: Dish ping drop rate, 5m
+    dish_ping_drop_rate_5m: Втрати пінгу до тарілки, 5 хв
     has_client_index: has_client_index
     client_index: client_index
 obstructions:
@@ -887,8 +890,8 @@ obstructions:
     або ще не готові до відображення.
   blocked_cells: Заблоковані комірки (% спостережуваних)
   cells_hint: Відсоток блокування = комірки без сигналу ÷ усі спостережувані комірки.
-    Комірки зі слабким сигналом враховуються як спостережувані, а не заблоковані. Комірки
-    без спостережень виключено. Це не відсоток площі неба чи часу з перешкодами.
+    Комірки зі слабким сигналом враховуються як спостережувані, а не заблоковані.
+    Комірки без спостережень виключено. Це не відсоток площі неба чи часу з перешкодами.
   source: Джерело
   source_live: Наживо
   source_imported: Імпортований знімок
@@ -904,14 +907,14 @@ obstructions:
   delayed: Оновлення карти затримуються. Показано останню отриману карту.
   status_delayed_short: Стан застарілий
   status_unknown_short: Часові дані стану недоступні
-  status_delayed: Дані про стан антени застаріли. Орієнтацію та статистику стану
-    приховано; спостереження карти залишаються доступними.
-  status_delayed_capture: Дані про стан були застарілими вже на момент створення
-    знімка. Орієнтацію та статистику стану приховано.
+  status_delayed: Дані про стан антени застаріли. Орієнтацію та статистику стану приховано;
+    спостереження карти залишаються доступними.
+  status_delayed_capture: Дані про стан були застарілими вже на момент створення знімка.
+    Орієнтацію та статистику стану приховано.
   status_unknown: Час отримання стану недоступний. Поточну орієнтацію та статистику
     стану приховано.
-  status_unknown_capture: Часові дані стану недоступні або приблизні. Орієнтація
-    та статистика відображають дані наданого знімка.
+  status_unknown_capture: Часові дані стану недоступні або приблизні. Орієнтація та
+    статистика відображають дані наданого знімка.
   current_signal: Поточний стан перешкод
   captured_signal: Стан перешкод у знімку
   signal_blocked: Антена повідомляє про перешкоду
@@ -960,8 +963,8 @@ obstructions:
     між червоним, бурштиновим і синім означають слабкий сигнал. Сірий означає відсутність
     придатних спостережень, а не перешкоду.
   exclusion_hint: Смуга без спостережень може бути зоною геостаціонарного виключення,
-    де Starlink не передає й не приймає сигнал, щоб уникнути завад. Інші прогалини можуть
-    відповідати напрямкам, які антена ще не спостерігала.
+    де Starlink не передає й не приймає сигнал, щоб уникнути завад. Інші прогалини
+    можуть відповідати напрямкам, які антена ще не спостерігала.
   patterns_hint: Стійкі ділянки без сигналу можуть допомогти порівняти місця встановлення.
     Сама карта не визначає причину відсутності сигналу й не прогнозує перерви. Starlink
     може перемикатися на супутники у вільних напрямках, коли вони доступні.
@@ -975,8 +978,8 @@ obstructions:
     і відсотка заблокованих комірок карти.
   map_validity_hint: Достовірність карти — власна ознака антени для її карти перешкод.
     Вона показується, лише якщо антена її повідомляє; старіші прошивки цього не роблять.
-  orientation_hint: 'Азимут відлічується за годинниковою стрілкою від географічної півночі
-    (0°); схід — 90°. Кут піднесення відлічується від горизонту: 0° — горизонтально,
+  orientation_hint: 'Азимут відлічується за годинниковою стрілкою від географічної
+    півночі (0°); схід — 90°. Кут піднесення відлічується від горизонту: 0° — горизонтально,
     90° — вертикально вгору. Цільові кути — бажана орієнтація за даними антени. Різниці
     — цільовий кут мінус кут антени; різниця азимутів у межах ±180°.'
   reception_hint: Час отримання стосується відповідей із картою та станом, а не окремих
@@ -988,7 +991,6 @@ obstructions:
   arrow_legend: Біла стрілка — антена · золотиста пунктирна — ціль
   sector_legend: 'Сектори: % · заблоковані / спостережувані'
   heading_uncertain_short: Біля вертикалі азимут антени невизначений.
-
 sharing:
   format: Формат
   json: Дані JSON
@@ -1032,3 +1034,213 @@ sharing:
   included: Включено
   field_visibility(field, state): '$field: $state'
   include_field(field): Включити $field до експорту
+dishAlerts:
+  motors_stuck: Мотори заклинило
+  motors_stuck__hint: Перевірте, чи нічого не заважає руху тарілки.
+  thermal_shutdown: Starlink перегрівся
+  thermal_shutdown__hint: Тарілка вимкнулася, щоб охолонути, і знову під'єднається,
+    щойно охолоне.
+  thermal_throttle: Висока температура Starlink
+  thermal_throttle__hint: Тарілка гаряча і знижує продуктивність.
+  unexpected_location: Непередбачене місце розташування
+  unexpected_location__hint: Використовуйте тарілку за зареєстрованою адресою.
+  mast_not_near_vertical: Щогла не вертикальна
+  mast_not_near_vertical__hint: Переконайтеся, що щоглу встановлено належним чином.
+  slow_ethernet_speeds: Повільне Ethernet-з'єднання
+  slow_ethernet_speeds__hint: Ethernet-з'єднання тарілки повільніше за 1 Гбіт/с. З'єднання
+    може бути нестабільним або повільним; перевірте кабель і роз'єми.
+  slow_ethernet_speeds_100: Повільне Ethernet-з'єднання (100 Мбіт/с)
+  slow_ethernet_speeds_100__hint: Ethernet-з'єднання тарілки працює на 100 Мбіт/с
+    або повільніше. З'єднання може бути нестабільним або повільним; перевірте кабель
+    і роз'єми.
+  install_pending: Готово до оновлення
+  install_pending__hint: Оновлення програмного забезпечення готове і встановиться
+    після перезавантаження.
+  is_heating: Нагрівання
+  is_heating__hint: Тарілка нагрівається, щоб розтопити сніг.
+  power_supply_thermal_throttle: Блок живлення перегрівся
+  is_power_save_idle: Starlink у режимі сну
+  is_power_save_idle__hint: Тарілка спить за розкладом сну. Інтернету й танення снігу
+    не буде, доки вона не прокинеться.
+  dbf_telem_stale: Застаріла телеметрія бімформера
+  low_motor_current: Низький струм моторів
+  lower_signal_than_predicted: Сигнал слабший за очікуваний
+  obstruction_map_reset: Карту перешкод скинуто
+  dish_water_detected: Виявлено воду (тарілка)
+  router_water_detected: Виявлено воду (роутер)
+  upsu_router_port_slow: Повільний порт роутера UPSU
+  no_ethernet_link: Немає Ethernet-з'єднання
+  no_ethernet_link__hint: На кабелі до тарілки немає сигналу. Переконайтеся, що кабель
+    надійно вставлено, пристрої під'єднано до живлення і кабель не пошкоджено.
+routerAlerts:
+  thermal_throttle: Роутер перегрівся
+  thermal_throttle__hint: Швидкість може бути нижчою за очікувану. Не ставте роутер
+    під прямі сонячні промені.
+  install_pending: Готово до оновлення
+  install_pending__hint: Оновлення програмного забезпечення готове і встановиться
+    після перезавантаження.
+  freshly_fused: Щойно прошито (fused)
+  lan_eth_slow_link_10: Повільне LAN-з'єднання (10 Мбіт/с)
+  lan_eth_slow_link_100: Повільне LAN-з'єднання (100 Мбіт/с)
+  wan_eth_poor_connection: Погане кабельне з'єднання
+  wan_eth_poor_connection__hint: Кабель до тарілки має погане з'єднання. Інтернет
+    може бути нестабільним або дуже повільним.
+  mesh_topology_changing_often: Mesh часто змінюється
+  mesh_unreliable_backhaul: Ненадійне mesh-з'єднання
+  mesh_unreliable_backhaul__hint: Зв'язок mesh-вузла з основним роутером ненадійний.
+    Перемістіть вузол ближче до основного роутера.
+  radius_missing_process: Немає процесу RADIUS
+  eth_switch_error: Апаратна проблема роутера
+  eth_switch_error__hint: Схоже, всередині роутера виникла проблема зі зв'язком.
+  poe_on_dish_unreachable: Тарілка недоступна через PoE
+  poe_fuse_blown: Запобіжник PoE перегорів
+  poe_router_overcurrent: Перевантаження PoE за струмом
+  poe_off_current_nominal: PoE вимкнено, струм номінальний
+  poe_vin_overvoltage: Завищена вхідна напруга PoE
+  poe_vin_undervoltage: Занижена вхідна напруга PoE
+  high_cable_ping_drop_rate: Великі втрати пінгу по кабелю
+  high_cable_ping_drop_rate__hint: Багато пінгів між роутером і тарілкою втрачається.
+    Перевірте кабель і роз'єми.
+  sandbox_disabled: Sandbox вимкнено
+  only_overflight_blocked: Вимкнено, поки не в польоті
+  only_overflight_blocked__hint: У цьому регіоні Starlink вимкнено, поки літак не
+    в польоті.
+  offline_networks_disabled: Мережу вимкнено
+  offline_networks_disabled__hint: Принаймні одну мережу Wi-Fi вимкнено, бо роутер
+    не під'єднаний до інтернету.
+  wired_mesh_not_using_wan_iface: Дротовий mesh не через WAN-порт
+events:
+  unknown: Невідома подія
+  unknown__hint: Обладнання повідомило про подію, яку не вдалося класифікувати.
+  outage_unknown: Невідомий збій
+  outage_unknown__hint: Збій з невідомої причини.
+  outage_booting: Завантаження Starlink
+  outage_booting__hint: Тарілку увімкнено. Зв'язку не буде, доки вона не з'єднається
+    із супутниками.
+  outage_stowed: Складено
+  outage_stowed__hint: Тарілка була в складеному стані.
+  outage_thermal_shutdown: Вимкнення через перегрів
+  outage_thermal_shutdown__hint: Тарілка перегрілася і вимкнулася, щоб запобігти пошкодженню
+    обладнання.
+  outage_no_schedule: Немає розкладу
+  outage_no_schedule__hint: Тарілці знадобилося більше часу, ніж очікувалося, щоб
+    отримати налаштування від мережі Starlink.
+  outage_no_sats: Немає доступних супутників
+  outage_no_sats__hint: Не було доступних супутників для зв'язку.
+  outage_obstructed: Перешкоди
+  outage_obstructed__hint: Дерево, стовп, дах чи інший об'єкт закрив огляд супутників.
+    Starlink потрібен вільний огляд неба.
+  outage_no_downlink: Не вдалося зв'язатися із супутником
+  outage_no_downlink__hint: 'Тарілка не змогла встановити зв''язок із супутником.
+    Причини: тимчасові перешкоди, негода або проблеми із супутником.'
+  outage_no_pings: Переривання з'єднання
+  outage_no_pings__hint: Втрачено з'єднання з інтернет-шлюзом. Короткі переривання
+    зазвичай непомітні.
+  outage_sleeping: Режим сну
+  outage_sleeping__hint: Тарілка спала за розкладом сну.
+  outage_moving_while_not_allowed: Рух заборонено
+  outage_moving_while_not_allowed__hint: Тарілка рухалася швидше, ніж дозволяє тарифний
+    план, тому обслуговування обмежено.
+  high_downlink_packet_loss: Великі втрати пакетів (downlink)
+  router_factory_reset: Скидання роутера до заводських
+  router_factory_reset__hint: Налаштування роутера скинуто до заводських.
+  router_reboot: Роутер перезавантажено
+  router_reboot__hint: Роутер було перезавантажено.
+  router_power_cycle: Роутер увімкнено
+  router_power_cycle__hint: Роутер увімкнувся.
+  router_config_update: Налаштування роутера змінено
+  router_config_update__hint: Налаштування роутера оновлено. Це могло ненадовго вплинути
+    на пристрої в мережі.
+  router_software_update: Оновлення ПЗ роутера
+  router_software_update__hint: Роутер встановив оновлення програмного забезпечення
+    і перезавантажився.
+  router_thermal_throttled: Роутер перегрівся
+  router_thermal_throttled__hint: Роутер перегрівся і сповільнився. Не ставте його
+    під прямі сонячні промені.
+  outage_sky_search: Пошук супутників
+  outage_sky_search__hint: Тарілка шукала супутники для під'єднання.
+  router_reboot_config_update: Перезавантаження через налаштування
+  router_public_ipv4_change: Публічну IP змінено
+  router_public_ipv4_change__hint: Публічна IP-адреса змінилася. Деякі застосунки
+    могли ненадовго перерватися.
+  ut_alert_rain_snr_persistently_low: Перешкоди через погоду
+  ut_alert_rain_snr_persistently_low__hint: Негода погіршила якість сигналу. Можливі
+    зниження швидкості та короткі перебої.
+  ut_alert_eth_no_link: Кабель від'єднано
+  ut_alert_eth_no_link__hint: На кабелі до тарілки немає сигналу. Переконайтеся, що
+    кабель надійно вставлено, пристрої під'єднано до живлення і кабель не пошкоджено.
+  ut_alert_eth_slow_link: Повільне Ethernet-з'єднання
+  ut_alert_eth_slow_link__hint: З'єднання між роутером і тарілкою погіршилося. Перевірте,
+    чи кабель надійно вставлено і не пошкоджено.
+  ut_alert_eth_slow_link_100: Повільне Ethernet-з'єднання (100 Мбіт/с)
+  ut_alert_eth_slow_link_100__hint: З'єднання між роутером і тарілкою погіршилося.
+    Перевірте, чи кабель надійно вставлено і не пошкоджено.
+  router_pop_ipv4_ping_drop: Втрати пінгу до PoP (IPv4)
+  router_pop_ipv6_ping_drop: Втрати пінгу до PoP (IPv6)
+  router_lan_eth_high_packet_loss: Великі втрати пакетів на пристрої
+  router_lan_eth_high_packet_loss__hint: Дротові пристрої в мережі мали великі втрати
+    пакетів, можливо, через поганий кабель між роутером і пристроєм.
+  router_wan_eth_high_packet_loss: Великі втрати пакетів до тарілки
+  router_wan_eth_high_packet_loss__hint: Великі втрати пакетів на кабелі від роутера
+    до тарілки.
+  router_dhcp_server_fail_to_start: Збій DHCP-сервера
+  router_dhcp_server_fail_to_start__hint: Роутер не міг видавати IP-адреси пристроям.
+    Перезавантаження роутера має це виправити.
+  router_dhcp_server_exhausted: Закінчилися DHCP-адреси
+  router_dhcp_server_exhausted__hint: У роутера закінчилися IP-адреси для нових пристроїв.
+    Перезавантаження роутера має це виправити.
+  router_dns_ipv4_server_fail_to_start: Збій DNS-сервера (IPv4)
+  router_dns_ipv4_server_fail_to_start__hint: Без нього пристрої не можуть вийти в
+    інтернет. Перезавантаження роутера має це виправити.
+  router_dns_ipv6_server_fail_to_start: Збій DNS-сервера (IPv6)
+  router_dns_ipv6_server_fail_to_start__hint: Без нього пристрої не можуть вийти в
+    інтернет. Перезавантаження роутера має це виправити.
+  router_set_custom_dns_disallowed: Власний DNS заборонено
+  router_set_custom_dns_allowed: Власний DNS дозволено
+  router_max_wireless_clients: Досягнуто ліміту пристроїв Wi-Fi
+  router_max_5ghigh_wireless_clients: Досягнуто ліміту пристроїв 5 ГГц (high)
+  router_mesh_topology_changing_often: Mesh часто змінюється
+  router_conntrack_full: Забагато з'єднань
+  router_conntrack_full__hint: Роутер досяг ліміту відстежуваних з'єднань. З'єднання
+    можуть обриватися або сповільнюватися, доки їх кількість не зменшиться.
+  router_dish_ping_drop: Втрати пінгу до тарілки
+  router_dish_ping_drop__hint: Пінги між роутером і тарілкою втрачалися.
+  router_ut_connected_to_lan: Тарілка в LAN-порту
+  client_reconnecting_often: Пристрій часто перепідключається
+  client_reconnecting_often__hint: Пристрій неодноразово від'єднувався, зазвичай через
+    слабкий сигнал. Перемістіть його ближче до роутера.
+  client_switching_band: Пристрій змінив діапазон Wi-Fi
+  client_switching_band__hint: Звичайна оптимізація Wi-Fi, але може спричинити коротке
+    переривання.
+  client_switching_upstream_mac: Пристрій перемикається між вузлами
+  client_switching_upstream_mac__hint: Пристрій перемкнувся на інший роутер або mesh-вузол.
+    Це нормально, але може спричинити коротке переривання.
+  router_mesh_connection_changing: Mesh-з'єднання змінюється
+  mesh_backhaul_low_phy: Слабке mesh-з'єднання
+  mesh_backhaul_low_phy__hint: Mesh-вузол має слабкий зв'язок з основним роутером.
+    Перемістіть його ближче або зменште перешкоди між ними.
+  router_high_overlapping_bss: Сильні перешкоди Wi-Fi
+  router_high_overlapping_bss__hint: Сусідні мережі Wi-Fi використовують ті самі канали.
+    Може допомогти зміна розташування роутера.
+  client_excessive_network_connections: Пристрій відкрив забагато з'єднань
+  client_excessive_network_connections__hint: Пристрій відкрив надто багато з'єднань,
+    наприклад, через пірингові програми чи шкідливе ПЗ. Це може перевантажити роутер.
+  router_lan_eth_low_speed: Повільне з'єднання дротового пристрою
+  outage_inhibit_rf: Радіо вимкнено
+  outage_inhibit_rf__hint: Фазовану решітку тарілки вимкнено вручну (Inhibit RF).
+  router_mesh_backhaul_flapping: Нестабільне mesh-з'єднання
+  router_mesh_backhaul_flapping__hint: Зв'язок mesh-вузла з основним роутером нестабільний.
+    Перезавантажте вузол або перемістіть його ближче.
+  ut_alert_user_reported_issue: Повідомлено про проблему
+  ut_alert_user_reported_issue__hint: Про проблему повідомили із застосунку Starlink.
+  router_wan_eth_down_fdir: WAN-порт роутера не працює
+  ut_alert_battery_near_temp_shutdown: Екстремальна температура акумулятора
+  ut_alert_battery_near_temp_shutdown__hint: Акумулятор наблизився до температурної
+    межі; тарілка може вимкнутися, щоб захистити його. Уникайте прямого сонця та сильного
+    холоду.
+  ut_alert_battery_temp_charging_disabled: Акумулятор не заряджається
+  ut_alert_battery_temp_charging_disabled__hint: Температура акумулятора поза межами
+    діапазону заряджання. Заряджання відновиться, коли вона повернеться до норми.
+  ut_alert_battery_temp_charging_capped: Акумулятор заряджається повільно
+  ut_alert_battery_temp_charging_capped__hint: Заряджання сповільнено, щоб захистити
+    акумулятор від високої температури.

@@ -1,5 +1,6 @@
 
 import 'package:protobuf/protobuf.dart';
+import 'package:star_debug/grpc/starlink/starlink.pbenum.dart';
 import 'package:star_debug/messages/i18n.dart';
 import 'package:time_machine2/time_machine2.dart';
 
@@ -82,14 +83,53 @@ class Format {
     return M.general.x_days_ago(d~/1000~/60~/60~/24);
   }
 
+  // proto value prefixes that repeat the enum name; hints and rows show the short name
+  static final Map<Type, String> _enumPrefixes = {
+    ActuatorState: "ACTUATOR_STATE_",
+    RebootReason: "REBOOT_REASON_",
+    BootReason: "BOOT_REASON_",
+    SoftwareUpdateState: "SOFTWARE_UPDATE_STATE_",
+    HasActuators: "HAS_ACTUATORS_",
+    EventSeverity: "EVENT_SEVERITY_",
+    EventReason: "EVENT_REASON_",
+  };
+  static final Map<ProtobufEnum, String> _enumAliases = {
+    UserClassOfService.UNKNOWN_USER_CLASS_OF_SERVICE: "UNKNOWN",
+  };
+
+  static String enumName(ProtobufEnum v) {
+    var alias = _enumAliases[v];
+    if (alias != null)
+      return alias;
+    var prefix = _enumPrefixes[v.runtimeType];
+    if (prefix != null && v.name.startsWith(prefix) && v.name.length > prefix.length)
+      return v.name.substring(prefix.length);
+    return v.name;
+  }
+
+  // "slow_ethernet_speeds_100" -> "Slow ethernet speeds 100"
+  static String humanize(String name) {
+    var s = name.replaceAll("_", " ").toLowerCase().trim();
+    if (s.isEmpty)
+      return name;
+    return s[0].toUpperCase() + s.substring(1);
+  }
+
+  static String percent(double fraction, {int digits = 1}) {
+    return "${(fraction * 100).toStringAsFixed(digits)} %";
+  }
+
+  // appends the values the hint text does not describe; the hint must end with its value list
   static String formatEnumHint(String tmp, List<ProtobufEnum> values ) {
-    String str = "";
+    var missing = <String>[];
     for (var val in values) {
-      var s = val.name;
+      var s = enumName(val);
       if (!tmp.contains("- **$s**"))
-        str = "$str\n- **$s**";
+        missing.add("- **$s**");
     }
 
-    return tmp.replaceFirst("- OTHER_OPTIONS", str);
+    if (missing.isEmpty)
+      return tmp;
+    return "${tmp.trimRight()}\n${missing.join("\n")}\n";
   }
 }

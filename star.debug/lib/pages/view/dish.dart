@@ -252,7 +252,7 @@ class _DishWidgetState extends State<DishWidget> with TickerProviderStateMixin {
                 hint: Format.formatEnumHint(M.grpc.DishOutage.cause__hint, DishOutage_Cause.values),
                 ok: false
             );
-            b.kv("DidSwitch",
+            b.kv(M.grpc.DishOutage.did_switch,
                 status.outage.didSwitch,
             );
         }
@@ -295,7 +295,7 @@ class _DishWidgetState extends State<DishWidget> with TickerProviderStateMixin {
       }
 
       if (status.hasAlerts())
-        rows.addAll(buildAlertsWidget(context, theme, status.alerts.toProto3Json() as Map<String, dynamic>));
+        rows.addAll(buildAlertsWidget(context, theme, status.alerts, prefix: "dishAlerts"));
 
       if (widget.showActions)
         rows.addAll(buildActions());
@@ -312,18 +312,21 @@ class _DishWidgetState extends State<DishWidget> with TickerProviderStateMixin {
           b.kv(M.grpc.DishGetStatus.uplink_throughput_bps, Format.bitsPerSec(status.uplinkThroughputBps));
 
         if (status.hasPopPingDropRate())
-          b.kv(M.grpc.DishGetStatus.pop_ping_drop_rate, status.popPingDropRate, hint: M.grpc.DishGetStatus.pop_ping__hint);
+          b.kv(M.grpc.DishGetStatus.pop_ping_drop_rate, Format.percent(status.popPingDropRate), hint: M.grpc.DishGetStatus.pop_ping__hint);
 
         if (status.hasPopPingLatencyMs())
           b.kv(M.grpc.DishGetStatus.pop_ping_latency_ms, "${status.popPingLatencyMs.toStringAsFixed(2)}", hint: M.grpc.DishGetStatus.pop_ping__hint);
 
         if (status.hasEthSpeedMbps())
-          b.kv(M.grpc.DishGetStatus.eth_speed_mbps, status.ethSpeedMbps, ok: status.ethSpeedMbps==1000);
+          b.kv(M.grpc.DishGetStatus.eth_speed_mbps, status.ethSpeedMbps, ok: status.ethSpeedMbps==1000,
+              hint: M.grpc.DishGetStatus.eth_speed_mbps__hint);
 
         if (status.hasDlBandwidthRestrictedReason())
-          b.kv(M.grpc.DishGetStatus.dlBandwidthRestrictedReason, status.dlBandwidthRestrictedReason, ok: status.dlBandwidthRestrictedReason==RateLimitReason.NO_LIMIT);
+          b.kv(M.grpc.DishGetStatus.dlBandwidthRestrictedReason, status.dlBandwidthRestrictedReason, ok: status.dlBandwidthRestrictedReason==RateLimitReason.NO_LIMIT,
+              hint: Format.formatEnumHint(M.grpc.DishGetStatus.bandwidth_restricted__hint, RateLimitReason.values));
         if (status.hasUlBandwidthRestrictedReason())
-          b.kv(M.grpc.DishGetStatus.ulBandwidthRestrictedReason, status.ulBandwidthRestrictedReason, ok: status.ulBandwidthRestrictedReason==RateLimitReason.NO_LIMIT);
+          b.kv(M.grpc.DishGetStatus.ulBandwidthRestrictedReason, status.ulBandwidthRestrictedReason, ok: status.ulBandwidthRestrictedReason==RateLimitReason.NO_LIMIT,
+              hint: Format.formatEnumHint(M.grpc.DishGetStatus.bandwidth_restricted__hint, RateLimitReason.values));
 
         rows.addAll(b.widgets);
       }
@@ -486,7 +489,7 @@ class _DishWidgetState extends State<DishWidget> with TickerProviderStateMixin {
           b.kv(
             M.grpc.DishGpsStats.pnt_filter_convergence_state,
             stats.pntFilterConvergenceState,
-            hint: M.grpc.AlignmentStats.attitude_estimation_state__hint,
+            hint: Format.formatEnumHint(M.grpc.DishGpsStats.pnt_filter_convergence_state__hint, AttitudeEstimationState.values),
           );
 
         if (widget.snap.dishGetLocationStarlink!=null)

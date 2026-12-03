@@ -1,6 +1,8 @@
 
 import 'package:flutter/widgets.dart';
+import 'package:protobuf/protobuf.dart';
 import 'package:star_debug/messages/i18n.dart';
+import 'package:star_debug/utils/format.dart';
 import 'package:star_debug/utils/log_utils.dart';
 import 'package:time_machine2/time_machine2.dart';
 
@@ -24,6 +26,8 @@ abstract class KVConsumer {
 
     if (v is bool)
       v = v ? M.general.yes : M.general.no;
+    if (v is ProtobufEnum)
+      v = Format.enumName(v);
     kvs(k, "$v", ok: ok, hint: hint);
   }
 

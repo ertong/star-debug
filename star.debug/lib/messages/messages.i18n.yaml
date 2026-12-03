@@ -1,7 +1,7 @@
 
 general:
   lang: 'English'
-  app_name: 'Star Debug'
+  app_name: 'StarDebug'
   language: Language
   close: Close
   cancel: Cancel
@@ -34,10 +34,10 @@ general:
   online: Online
   version: Version
   charts: Charts
-  save_debug_data: Save Debug Data
-  to_clipboard: To Clipboard
-  to_file: To File
-  save_as: Save As
+  save_debug_data: Save debug data
+  to_clipboard: To clipboard
+  to_file: To file
+  save_as: Save as
   share: Share
   view_in_app: View in the app
   reboot: Reboot
@@ -91,37 +91,35 @@ valkyrie:
   found: Found
   not_found: Not found
   hint: |
-    Checks whether router BSSID (wireless MAC address) is found in databases from Valkyrie.
-    
-    The possible options are:
-    
-      - **Found** - BSSID is found in the Valkyrie database. It means its location can be exposed online. 
-      - **Not found** - BSSID is not found in the Valkyrie database ... at least not yet.   
+    Checks whether the router BSSID (wireless MAC address) is in the Valkyrie databases.
 
-    In any case, it is recommended to change BSSID regularly for security-critical usage. 
-    If not, it may help to expose the location of connected devices. 
-    Moreover, in the case of a moving router, its route can be followed.
+      - **Found** - the router's location may be visible online.
+      - **Not found** - not in the database, at least not yet.
+
+    A known BSSID can reveal where connected devices are, and the route of a moving router.
+    For security-critical use, change it regularly: since about January 2023, a factory reset
+    gives the router a new random BSSID.
 wifi:
   setup: Setup
-  setup_wifi: Setup Wifi
+  setup_wifi: Set up Wi-Fi
   network_name: Network name
   password: Network password
   skip: Skip
   apply: Apply
   bypass: Bypass
-  setup_ssid_and_password: Setup SSID and password
+  setup_ssid_and_password: Set up SSID and password
   keep_default_wifi_settings: STARLINK/no password
   enable_bypass_mode: Enable bypass mode
   setup_ssid_pass(ssid, pass): You have selected network name "$ssid" and password "$pass". Confirm?
   setup_default: You have selected to leave the default network name "STARLINK" and no password. Confirm?
-  setup_bypass: You have selected to enable bypass mode. The router will be not accessible in this mode until the next hardware reset. Confirm?
+  setup_bypass: You have selected to enable bypass mode. The router will not be accessible in this mode until a factory reset. Confirm?
   more_8_chars: 8 chars or more
 
 live:
   starlink_live: "Starlink Live"
-  check_update: Check Update
+  check_update: Check update
   outages: Outages
-  event_logs: Event Logs
+  event_logs: Event log
   n_records_before(n): ... $n records before ...
   event_device_id: Device ID
   event_band: Band
@@ -140,11 +138,11 @@ header:
   signal: Signal
   network: Network
   alerts: Alerts
-  device_info: Device Info
+  device_info: Device info
   config: Config
-  gnss_stats: GNSS Stats
+  gnss_stats: GNSS stats
   antenna: Antenna
-  ready_states: Ready States
+  ready_states: Ready states
   init_duration: Initialization duration (sec)
   networks: Networks
   boot: Boot
@@ -170,7 +168,7 @@ tabs:
     device_id: Device id
     device_timestamp: Device timestamp
     device_uptime: Device uptime
-    wifi_ip_address: WiFi IP address
+    wifi_ip_address: Wi-Fi IP address
     local_connection_type: Local connection type
     local_connection_speed: Local connection speed
     is_vpn: Is VPN
@@ -181,10 +179,10 @@ tabs:
     local_ip_address: Local IP address
     gateway_ip_address: Gateway IP address
     public_ip_address: Public IP address
-    wifi_ssid: WiFi SSID
-    wifi_bssid: WiFi BSSID
-    wifi_frequency: WiFi frequency
-    wifi_signal_strength: WiFi signal strength
+    wifi_ssid: Wi-Fi SSID
+    wifi_bssid: Wi-Fi BSSID
+    wifi_frequency: Wi-Fi frequency
+    wifi_signal_strength: Wi-Fi signal strength
     sensors: Sensors
     available: Available
     active: Active
@@ -195,10 +193,6 @@ online:
   starlink_internet: Starlink Internet
 
 grpc:
-  possible_options__hint: |
-    The possible options are:
-
-    - OTHER_OPTIONS
   DeviceInfo:
     id: Id
     hardware_version: Hardware revision
@@ -212,7 +206,7 @@ grpc:
     is_hitl: is_hitl
     manufactured_version: Software version (manufactured)
     generation_number: Generation number
-    dish_cohoused: Starlink cohoused
+    dish_cohoused: Built-in router
 
     x_build_date: Build date
     x_timezone: Timezone
@@ -239,6 +233,7 @@ grpc:
       - **INTENTIONAL_KERNEL_PANIC** - Intentional kernel panic for diagnostics.
       - **HARDWARE_WATCHDOG** - Reboot triggered by hardware watchdog.
       - **REPEATER_UNTRUSTED_FDIR** - Reboot triggered by untrusted repeater fault detection.
+    reason_count(reason): $reason, times
 #    last_count: Last count
 #    count_by_reason_delta: Count by reason delta
 
@@ -267,16 +262,18 @@ grpc:
         Should not hang in this state for too long. Most of the time, it is waiting for GPS.
       - **STOWED** - The dish is stowed to be packaged for storage.
       - **THERMAL_SHUTDOWN** - Dish is overheated. Waiting to cool down.
-      - **NO_SCHEDULE**
-      - **NO_SATS** - No enough GPS signal received.
-      - **OBSTRUCTED** - Too many signal obstructions. Ensure the dish has a 140° view of the sky
-        (at least in the part, where it is usually oriented).
+      - **NO_SCHEDULE** - The dish took longer than expected to get its configuration from the
+        Starlink network.
+      - **NO_SATS** - No Starlink satellites were available to communicate with.
+      - **OBSTRUCTED** - Too many obstructions. The dish needs a clear view of the sky: a 110° cone
+        around where it points (140° for High Performance dishes).
       - **NO_DOWNLINK** - No downlink from satellites is established.
       - **NO_PINGS** - The dish is not receiving any pings from the network.
       - **ACTUATOR_ACTIVITY** - The dish actuators are moving (tilting or rotating).
       - **CABLE_TEST** - The dish is performing a cable diagnostics test.
       - **SLEEPING** - The dish is in power save (sleep) mode.
       - **SKY_SEARCH** - The dish is searching the sky for satellites.
+      - **INHIBIT_RF** - The dish radio (phased array) was disabled manually, e.g. with Inhibit RF.
     start_timestamp_ns: Start timestamp, ns
     duration_ns: Duration, ns
     did_switch: Did switch
@@ -288,9 +285,17 @@ grpc:
     gps_sats__hint: Number of GPS satellites currently visible to the dish.
     no_sats_after_ttff: No GPS satellites after a first fix
     no_sats_after_ttff__hint: Whether GPS satellite visibility was lost after Time To First Fix (TTFF). May indicate GPS antenna issues.
-    inhibit_gps: Don't trust Dishy's GPS
-    inhibit_gps__hint: Whether the dish's internal GPS is being ignored in favor of an alternative location source.
+    inhibit_gps: GPS inhibited
+    inhibit_gps__hint: The dish ignores its own GPS and uses another location source.
     pnt_filter_convergence_state: Position filter state
+    pnt_filter_convergence_state__hint: |
+      State of the dish's position, navigation and timing (PNT) filter. The possible options are:
+
+      - **FILTER_RESET** - The filter was reset and is not estimating yet.
+      - **FILTER_UNCONVERGED** - Running, but not converged yet.
+      - **FILTER_CONVERGED** - Converged; the estimate is stable.
+      - **FILTER_FAULTED** - The filter has faulted.
+      - **FILTER_INVALID** - The state is invalid.
 
   DishBatteryStats:
     state_of_charge: Battery charge
@@ -330,34 +335,34 @@ grpc:
 
   DishInitDuration:
     attitudeInitialization: Attitude initialization
-    attitudeInitialization_hint: The terminal was able to understand its initial position (where is the top, where is the bottom, how it is tilted).
+    attitudeInitialization_hint: Time until the dish determined its orientation (which way is up and how it is tilted).
     burstDetected: Burst detected
-    burstDetected_hint: The terminal heard the signal of the Starlink satellite.
+    burstDetected_hint: Time until the dish first heard a Starlink satellite signal.
     ekfConverged: EKF converged
-    ekfConverged_hint: The terminal was able to understand its initial position (similar to Attitude initialization), but it is already stable, everything has converged and the terminal is already sure how it is turned.
+    ekfConverged_hint: Time until the dish's orientation estimate (EKF filter) became stable.
     firstCplane: First CPlane
-    firstCplane_hint: The terminal received the first control data packet from the satellite.
+    firstCplane_hint: Time until the dish received its first control-plane packet from a satellite.
     firstPopPing: First PoP ping
-    firstPopPing_hint: The terminal pinged the Point of Presence on the ground for the first time.
+    firstPopPing_hint: Time until the first ping to the Point of Presence (PoP) on the ground.
     gpsValid: GPS valid
-    gpsValid_hint: GPS became a valid GPS and gave an accurate position.
+    gpsValid_hint: Time until the dish got a valid GPS position.
     initialNetworkEntry: Initial network entry
-    initialNetworkEntry_hint: The terminal has connected to the Starlink network for the first time and started communication.
+    initialNetworkEntry_hint: Time until the dish first joined the Starlink network.
     networkSchedule: Network schedule
-    networkSchedule_hint: The terminal has received the first data packet with the cell schedule.
+    networkSchedule_hint: Time until the dish received its first network schedule (when to talk to which satellite).
     rfReady: RF ready
-    rfReady_hint: The terminal has completed antenna initialization without errors in XPHY, RF, SCP, etc.
+    rfReady_hint: Time until the antenna (RF, XPHY, SCP) finished initializing without errors.
     stableConnection: Stable connection
-    stableConnection_hint: The terminal has received a stable connection to the network.
+    stableConnection_hint: Time until the connection to the network became stable.
 
   DishConfig:
     snow_melt_mode: Snow melt mode
     snow_melt_mode__hint: |
       The possible options are:
 
-      - **AUTO** - The dish automatically melts snow when detected.
-      - **ALWAYS_ON** - Snow melting heater is always on.
-      - **ALWAYS_OFF** - Snow melting heater is always off.
+      - **AUTO** - Automatic: heats up when snow is detected.
+      - **ALWAYS_ON** - Pre-heat: keeps warm to resist snow build-up; uses more power.
+      - **ALWAYS_OFF** - Off: never uses extra power to melt snow.
     location_request_mode: Location request mode
     location_request_mode__hint: |
       The possible options are:
@@ -372,15 +377,16 @@ grpc:
     level_dish_mode__hint: |
       The possible options are:
 
-      - **TILT_LIKE_NORMAL** - The dish tilts normally to track satellites.
-      - **FORCE_LEVEL** - The dish is forced to stay level (horizontal).
+      - **TILT_LIKE_NORMAL** - Automatic (recommended): the dish aligns itself for best performance.
+      - **FORCE_LEVEL** - Flat: best if the dish is often used while moving. It may not be
+        completely flat, so snow and rain can run off.
     power_save_start_minutes: Power save start minutes
     power_save_duration_minutes: Power save duration minutes
     power_save_mode: Power save mode
     power_save_mode__hint: |-
       You can set a sleep mode for your Starlink. Starlink won't provide Internet or melt snow while sleeping.
     swupdate_reboot_hour: Software update reboot time
-    swupdate_reboot_hour__hint: Hour, in the dish's local time, at which the dish reboots to install downloaded software updates. You can select it in the Starlink app; the default is around 3:00.
+    swupdate_reboot_hour__hint: The dish reboots to install downloaded software updates in a window around this hour, in the dish's local time. You can select it in the Starlink app; the default is around 3:00.
     loss_of_ext_power_auto_off: Auto-off after losing external power
     loss_of_ext_power_auto_off__hint: When enabled, a dish running on its battery turns off after external power has been lost for the shown time. The behavior is inferred from the protocol; the reboot reason after such a shutdown is BATTERY_LOSS_OF_EXT_POWER_AUTO_OFF.
     no_burst_auto_off: Auto-off without satellite signal
@@ -424,6 +430,12 @@ grpc:
     patches_valid: patches_valid
     dlBandwidthRestrictedReason: Bandwidth restriction (download)
     ulBandwidthRestrictedReason: Bandwidth restriction (upload)
+    bandwidth_restricted__hint: |
+      Why the dish limits speed in this direction. The possible options are:
+
+      - **NO_LIMIT** - No restriction.
+      - **OVERAGE_LIMIT** - Out of high-speed data.
+      - **LOW_SPEED_POLICY_LIMIT** - Low-speed plan.
     account_shard: Account shard
     nat_flag: NAT
     user_debug_mode_enabled: User debug mode
@@ -433,10 +445,10 @@ grpc:
     battery_ut_insufficient_power_rf_idle_active: Radio idle, insufficient power
     battery_ut_insufficient_power_rf_idle_active__hint: The dish has idled its radio because the available power is insufficient, for example a weak USB-C source or a low battery. The meaning is inferred from the field name.
 
-    downlink_throughput_bps: Downlink Throughput
-    uplink_throughput_bps: Uplink Throughput
+    downlink_throughput_bps: Downlink throughput
+    uplink_throughput_bps: Uplink throughput
     pop_ping_drop_rate: PoP ping drop rate
-    pop_ping_latency_ms: PoP ping latency
+    pop_ping_latency_ms: PoP ping latency, ms
     pop_ping__hint: |
       The Starlink network comprises the following components:
       - User Terminals (UT)
@@ -450,12 +462,13 @@ grpc:
 
     stow_requested: Stow requested
     stow_requested__hint: Whether a stow command has been sent. When stowed, the dish folds flat for storage or transport.
-    boresight_azimuth_deg: Panel boresight Azimuth angle, deg
+    boresight_azimuth_deg: Dish azimuth, deg
     boresight_azimuth_deg__hint: The horizontal compass direction the dish antenna panel is currently pointing, in degrees.
-    boresight_elevation_deg: Panel boresight Elevation angle, deg
+    boresight_elevation_deg: Dish elevation, deg
     boresight_elevation_deg__hint: The vertical angle the dish antenna panel is currently pointing above the horizon, in degrees.
 
     eth_speed_mbps: Ethernet speed, Mbps
+    eth_speed_mbps__hint: Link speed between the dish and the router. 1000 Mbps is expected; a lower speed usually means a damaged cable or connector.
     mobility_class: Mobility class
     mobility_class__hint: |
       The possible options are:
@@ -515,7 +528,8 @@ grpc:
 
       - **UNKNOWN_STATE**
       - **OKAY** - Service is operating normally.
-      - **NO_ACTIVE_ACCOUNT** - No active Starlink account is associated with this dish.
+      - **NO_ACTIVE_ACCOUNT** - No active Starlink account is associated with this dish. In Ukraine,
+        this may also mean the terminal is not registered with the government.
       - **TOO_FAR_FROM_SERVICE_ADDRESS** - The dish is too far from the registered service address.
       - **IN_OCEAN** - The dish location is detected as being in the ocean.
       - **BLOCKED_COUNTRY** - Starlink service is not available in this country.
@@ -523,10 +537,11 @@ grpc:
       - **CELL_IS_DISABLED** - The Starlink cell serving this area is disabled.
       - **ROAM_RESTRICTED** - Roaming is restricted for this plan or location.
       - **UNKNOWN_LOCATION** - The dish cannot determine its location.
-      - **ACCOUNT_DISABLED** - The Starlink account has been disabled.
+      - **ACCOUNT_DISABLED** - The Starlink account has been disabled. In Ukraine, this may also mean
+        the terminal is not registered with the government.
       - **UNSUPPORTED_VERSION** - The dish software version is no longer supported.
       - **MOVING_TOO_FAST_FOR_POLICY** - The dish is moving faster than allowed by the service plan.
-      - **UNDER_AVIATION_FLYOVER_LIMITS** - Under aviation flyover altitude limits.
+      - **UNDER_AVIATION_FLYOVER_LIMITS** - Below the minimum height or speed for aviation service.
       - **BLOCKED_AREA** - The dish is in a restricted or blocked area.
       - **OUTSIDE_HOME_REGION** - Service is restricted because the dish is outside its home region.
     reboot_reason: Reboot reason
@@ -561,8 +576,8 @@ grpc:
     has_actuators: has_actuators
     actuator_state: actuator_state
     tilt_angle_deg: tilt_angle_deg
-    boresight_azimuth_deg: Panel boresight Azimuth angle, deg
-    boresight_elevation_deg: Panel boresight Elevation angle, deg
+    boresight_azimuth_deg: Dish azimuth, deg
+    boresight_elevation_deg: Dish elevation, deg
     attitude_estimation_state: Attitude estimation state
     attitude_estimation_state__hint: |
       The possible options are:
@@ -573,9 +588,9 @@ grpc:
       - **FILTER_FAULTED** - Attitude filter has faulted.
       - **FILTER_INVALID** - Attitude filter state is invalid.
     attitude_uncertainty_deg: Attitude uncertainty, deg
-    desired_boresight_azimuth_deg: Desired boresight Azimuth angle, deg
+    desired_boresight_azimuth_deg: Target azimuth, deg
     desired_boresight_azimuth_deg__hint: The target horizontal direction the dish should point to for optimal satellite communication, in degrees.
-    desired_boresight_elevation_deg: Desired boresight Elevation angle, deg
+    desired_boresight_elevation_deg: Target elevation, deg
     desired_boresight_elevation_deg__hint: The target vertical angle the dish should point to for optimal satellite communication, in degrees.
 
   ClientName:
@@ -737,12 +752,14 @@ grpc:
     ipv4_wan_address: WAN IPv4
     public_ipv4: Public IPv4
     ping_drop_rate: Ping drop rate
-    ping_latency_ms: Ping latency, ms
+    ping_latency_ms: Internet ping latency, ms
+    ping__hint: The router pings the internet many times per minute. Some dropped pings are normal and do not affect the connection.
     is_aviation: Aviation
     dish_ping_drop_rate: Dish ping drop rate
     dish_ping_latency_ms: Dish ping latency, ms
+    dish_ping__hint: Pings between the router and the dish over the cable; in a Starlink Mini, between its built-in router and antenna. High values point to a cable or connection problem.
     pop_ping_drop_rate: PoP ping drop rate
-    pop_ping_latency_ms: PoP ping latency
+    pop_ping_latency_ms: PoP ping latency, ms
     is_aviation_conformed: Aviation conformed
     ipv6_wan_addresses: WAN IPv6
     dish_ping_drop_rate_5m: Dish ping drop rate, 5m
@@ -892,3 +909,172 @@ sharing:
   included: "Included"
   field_visibility(field, state): "$field: $state"
   include_field(field): "Include $field in exports"
+
+# Alert titles and popup texts, keyed by DishAlerts / WifiAlerts proto field name.
+# Alerts without an entry show their field name humanized.
+dishAlerts:
+  motors_stuck: Motors stuck
+  motors_stuck__hint: Check for anything preventing the dish from moving.
+  thermal_shutdown: Starlink overheated
+  thermal_shutdown__hint: The dish shut down to cool off and will reconnect after cooling down.
+  thermal_throttle: High Starlink temperature
+  thermal_throttle__hint: The dish is hot and reduces its performance.
+  unexpected_location: Unexpected location
+  unexpected_location__hint: Use the dish at its registered location.
+  mast_not_near_vertical: Mast not vertical
+  mast_not_near_vertical__hint: Make sure the mast is mounted properly.
+  slow_ethernet_speeds: Slow Ethernet link
+  slow_ethernet_speeds__hint: The dish Ethernet link is slower than 1 Gbps. The connection may be unstable or slow; check the cable and connectors.
+  slow_ethernet_speeds_100: Slow Ethernet link (100 Mbps)
+  slow_ethernet_speeds_100__hint: The dish Ethernet link runs at 100 Mbps or less. The connection may be unstable or slow; check the cable and connectors.
+  install_pending: Update ready
+  install_pending__hint: A software update is ready and will be installed after a reboot.
+  is_heating: Heating
+  is_heating__hint: The dish is heating to melt snow.
+  power_supply_thermal_throttle: Power supply overheated
+  is_power_save_idle: Starlink sleeping
+  is_power_save_idle__hint: The dish is sleeping on its sleep schedule. No internet or snow melt until it wakes up.
+  dbf_telem_stale: Beamformer telemetry stale
+  low_motor_current: Low motor current
+  lower_signal_than_predicted: Lower signal than predicted
+  obstruction_map_reset: Obstruction map reset
+  dish_water_detected: Water detected (dish)
+  router_water_detected: Water detected (router)
+  upsu_router_port_slow: UPSU router port slow
+  no_ethernet_link: No Ethernet link
+  no_ethernet_link__hint: No signal on the cable to the dish. Check that the cable is seated, the devices are powered and the cable is undamaged.
+
+routerAlerts:
+  thermal_throttle: Router overheated
+  thermal_throttle__hint: Speeds may be slower than expected. Keep the router out of direct sunlight.
+  install_pending: Update ready
+  install_pending__hint: A software update is ready and will be installed after a reboot.
+  freshly_fused: Freshly fused
+  lan_eth_slow_link_10: Slow LAN link (10 Mbps)
+  lan_eth_slow_link_100: Slow LAN link (100 Mbps)
+  wan_eth_poor_connection: Poor cable connection
+  wan_eth_poor_connection__hint: The cable to the dish has a poor connection. Internet may be unstable or very slow.
+  mesh_topology_changing_often: Mesh changing often
+  mesh_unreliable_backhaul: Unreliable mesh link
+  mesh_unreliable_backhaul__hint: A mesh node's link to the main router is unreliable. Move the node closer to the main router.
+  radius_missing_process: RADIUS process missing
+  eth_switch_error: Router hardware issue
+  eth_switch_error__hint: There appears to be a communication issue inside the router.
+  poe_on_dish_unreachable: Dish unreachable over PoE
+  poe_fuse_blown: PoE fuse blown
+  poe_router_overcurrent: PoE overcurrent
+  poe_off_current_nominal: PoE off, current nominal
+  poe_vin_overvoltage: PoE input overvoltage
+  poe_vin_undervoltage: PoE input undervoltage
+  high_cable_ping_drop_rate: High cable ping loss
+  high_cable_ping_drop_rate__hint: Many pings between the router and the dish are lost. Check the cable and connectors.
+  sandbox_disabled: Sandbox disabled
+  only_overflight_blocked: Disabled when not flying
+  only_overflight_blocked__hint: Starlink is disabled in this location unless the aircraft is flying.
+  offline_networks_disabled: Network disabled
+  offline_networks_disabled__hint: At least one Wi-Fi network is disabled because the router is offline.
+  wired_mesh_not_using_wan_iface: Wired mesh not on WAN port
+
+# Event log titles and popup texts, keyed by EventReason without the EVENT_REASON_ prefix.
+events:
+  unknown: Unknown
+  unknown__hint: The hardware reported an event that could not be classified.
+  outage_unknown: Unknown outage
+  outage_unknown__hint: An outage without a known reason.
+  outage_booting: Starlink booting
+  outage_booting__hint: The dish powered on. No service until it connects to satellites.
+  outage_stowed: Stowed
+  outage_stowed__hint: The dish was stowed.
+  outage_thermal_shutdown: Thermal shutdown
+  outage_thermal_shutdown__hint: The dish overheated and shut down to protect the hardware.
+  outage_no_schedule: No schedule
+  outage_no_schedule__hint: The dish took longer than expected to get its configuration from the Starlink network.
+  outage_no_sats: No satellites available
+  outage_no_sats__hint: No satellites were available to communicate with.
+  outage_obstructed: Obstructed
+  outage_obstructed__hint: An object such as a tree, pole or roof blocked the view of the satellites. Starlink needs a clear view of the sky.
+  outage_no_downlink: Unable to reach satellite
+  outage_no_downlink__hint: The dish could not establish a link with the satellite overhead. Causes include transient obstructions, severe weather or a satellite issue.
+  outage_no_pings: Network interruption
+  outage_no_pings__hint: The connection to the internet gateway was lost. Short interruptions usually go unnoticed.
+  outage_sleeping: Sleeping
+  outage_sleeping__hint: The dish was sleeping on its sleep schedule.
+  outage_moving_while_not_allowed: Moving when not allowed
+  outage_moving_while_not_allowed__hint: The dish moved faster than the service plan allows, so service was restricted.
+  high_downlink_packet_loss: High downlink packet loss
+  router_factory_reset: Router factory reset
+  router_factory_reset__hint: The router was factory reset.
+  router_reboot: Router rebooted
+  router_reboot__hint: The router was rebooted.
+  router_power_cycle: Router powered on
+  router_power_cycle__hint: The router powered on.
+  router_config_update: Router settings updated
+  router_config_update__hint: The router settings were updated. Devices may have been briefly affected.
+  router_software_update: Router software update
+  router_software_update__hint: The router applied a software update and rebooted.
+  router_thermal_throttled: Router overheated
+  router_thermal_throttled__hint: The router overheated and slowed down. Keep it out of direct sunlight.
+  outage_sky_search: Sky search
+  outage_sky_search__hint: The dish was searching for satellites to connect to.
+  router_reboot_config_update: Router rebooted for settings
+  router_public_ipv4_change: Public IP changed
+  router_public_ipv4_change__hint: The public IP address changed. Some apps may have been briefly interrupted.
+  ut_alert_rain_snr_persistently_low: Weather interference
+  ut_alert_rain_snr_persistently_low__hint: Bad weather reduced the signal quality. Speeds may drop and short interruptions may occur.
+  ut_alert_eth_no_link: Cable disconnected
+  ut_alert_eth_no_link__hint: No signal on the cable to the dish. Check that the cable is seated, the devices are powered and the cable is undamaged.
+  ut_alert_eth_slow_link: Slow Ethernet link
+  ut_alert_eth_slow_link__hint: The router-dish connection is degraded. Check that the cable is seated and undamaged.
+  ut_alert_eth_slow_link_100: Slow Ethernet link (100 Mbps)
+  ut_alert_eth_slow_link_100__hint: The router-dish connection is degraded. Check that the cable is seated and undamaged.
+  router_pop_ipv4_ping_drop: PoP ping loss (IPv4)
+  router_pop_ipv6_ping_drop: PoP ping loss (IPv6)
+  router_lan_eth_high_packet_loss: High device packet loss
+  router_lan_eth_high_packet_loss__hint: Wired devices on the network had high packet loss, possibly from a bad cable between the router and the device.
+  router_wan_eth_high_packet_loss: High packet loss to dish
+  router_wan_eth_high_packet_loss__hint: High packet loss on the router's cable to the dish.
+  router_dhcp_server_fail_to_start: DHCP server failed
+  router_dhcp_server_fail_to_start__hint: The router could not give IP addresses to devices. Rebooting the router should fix it.
+  router_dhcp_server_exhausted: DHCP addresses exhausted
+  router_dhcp_server_exhausted__hint: The router ran out of IP addresses for new devices. Rebooting the router should fix it.
+  router_dns_ipv4_server_fail_to_start: DNS server failed (IPv4)
+  router_dns_ipv4_server_fail_to_start__hint: Without it, devices cannot reach the internet. Rebooting the router should fix it.
+  router_dns_ipv6_server_fail_to_start: DNS server failed (IPv6)
+  router_dns_ipv6_server_fail_to_start__hint: Without it, devices cannot reach the internet. Rebooting the router should fix it.
+  router_set_custom_dns_disallowed: Custom DNS not allowed
+  router_set_custom_dns_allowed: Custom DNS allowed
+  router_max_wireless_clients: Wi-Fi device limit reached
+  router_max_5ghigh_wireless_clients: 5 GHz-high device limit reached
+  router_mesh_topology_changing_often: Mesh changing often
+  router_conntrack_full: Too many connections
+  router_conntrack_full__hint: The router reached its limit of tracked connections. Connections may drop or slow down until the number goes down.
+  router_dish_ping_drop: Dish ping loss
+  router_dish_ping_drop__hint: Pings between the router and the dish were lost.
+  router_ut_connected_to_lan: Dish on a LAN port
+  client_reconnecting_often: Device reconnecting often
+  client_reconnecting_often__hint: A device disconnected repeatedly, usually because of a weak signal. Move it closer to the router.
+  client_switching_band: Device switched Wi-Fi band
+  client_switching_band__hint: Normal Wi-Fi optimization, but it may cause a brief interruption.
+  client_switching_upstream_mac: Device roaming between nodes
+  client_switching_upstream_mac__hint: The device switched to another router or mesh node. Normal, but it may cause a brief interruption.
+  router_mesh_connection_changing: Mesh connection changing
+  mesh_backhaul_low_phy: Weak mesh connection
+  mesh_backhaul_low_phy__hint: A mesh node has a weak link to the main router. Move it closer or reduce obstacles between them.
+  router_high_overlapping_bss: Heavy Wi-Fi interference
+  router_high_overlapping_bss__hint: Nearby Wi-Fi networks use the same channels. Moving the router may help.
+  client_excessive_network_connections: Device using too many connections
+  client_excessive_network_connections__hint: A device opened an unusually high number of connections, for example peer-to-peer file sharing or malware. This can overload the router.
+  router_lan_eth_low_speed: Slow wired device link
+  outage_inhibit_rf: Radio disabled
+  outage_inhibit_rf__hint: The dish's phased array was disabled manually (Inhibit RF).
+  router_mesh_backhaul_flapping: Unstable mesh connection
+  router_mesh_backhaul_flapping__hint: A mesh node's link to the main router is unstable. Reboot the node or move it closer.
+  ut_alert_user_reported_issue: Problem reported
+  ut_alert_user_reported_issue__hint: A problem was reported from the Starlink app.
+  router_wan_eth_down_fdir: Router WAN port down
+  ut_alert_battery_near_temp_shutdown: Extreme battery temperature
+  ut_alert_battery_near_temp_shutdown__hint: The battery neared its temperature limit; the dish may shut down to protect it. Keep it out of direct sun and extreme cold.
+  ut_alert_battery_temp_charging_disabled: Battery not charging
+  ut_alert_battery_temp_charging_disabled__hint: The battery temperature is outside the charging range. Charging resumes when it returns to normal.
+  ut_alert_battery_temp_charging_capped: Battery charging slowly
+  ut_alert_battery_temp_charging_capped__hint: Charging slowed down to protect the battery from high temperature.

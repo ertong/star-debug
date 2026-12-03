@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:star_debug/grpc/starlink/starlink.pb.dart';
+import 'package:protobuf/protobuf.dart';
 import 'package:star_debug/messages/i18n.dart';
+import 'package:star_debug/preloaded.dart';
 import 'package:star_debug/utils/kv_widget.dart';
 import 'package:star_debug/utils/view_options.dart';
 import 'package:time_machine2/time_machine2.dart';
@@ -53,29 +55,39 @@ List<Widget> buildDeviceInfoWidget(BuildContext context, ThemeData theme, Device
     return b.widgets;
 }
 
-List<Widget> buildAlertsWidget(BuildContext context, ThemeData theme, Map<String, dynamic> alerts) {
+List<Widget> buildAlertsWidget(BuildContext context, ThemeData theme, GeneratedMessage alerts, {required String prefix}) {
   var b = KVWidgetBuilder(context, theme);
-  int cnt = 0;
-  for (var e in alerts.entries)
-    if (e.value)
-      cnt++;
-  if (cnt==0) {
+  var fields = alerts.info_.fieldInfo.values.toList()..sort((a, b) => a.tagNumber.compareTo(b.tagNumber));
+  var active = [for (var f in fields) if (alerts.getField(f.tagNumber) == true) f.protoName];
+  if (active.isEmpty) {
     b.header(M.header.alerts);
     b.kv("", M.general.no_alerts);
   } else {
     b.header(M.header.alerts, isAlert: true);
-    for (var e in alerts.entries)
-      if (e.value)
-        b.kv("", "${e.key}".toUpperCase());
+    for (var name in active) {
+      // prefix is the messages section: dishAlerts or routerAlerts
+      var title = R.i18n.map["$prefix.$name"] ?? Format.humanize(name);
+      var desc = R.i18n.map["$prefix.${name}__hint"];
+      b.kvs(title, "",
+        hint: desc == null ? "`$name`" : "$desc\n\n`$name`",
+        kw: Text(title, style: TextStyle(fontWeight: FontWeight.bold,)),
+      );
+    }
   }
 
   return b.widgets;
 }
 
 String formatEventReason(EventReason reason){
-  var res = reason.name;
-  res = res.replaceFirst("EVENT_REASON_", "");
-  return res;
+  var name = Format.enumName(reason).toLowerCase();
+  return R.i18n.map["events.$name"] ?? Format.humanize(name);
+}
+
+String formatEventReasonHint(EventReason reason){
+  var name = Format.enumName(reason).toLowerCase();
+  var desc = R.i18n.map["events.${name}__hint"];
+  var title = "**${formatEventReason(reason)}**";
+  return desc == null ? "$title\n\n`${reason.name}`" : "$title\n\n$desc\n\n`${reason.name}`";
 }
 
 List<String> formatEventMetadata(UXEvent event, {bool hideIds = false}) {
@@ -172,6 +184,7 @@ void buildEventLogs(BuildContext context, ThemeData theme, DishGetHistoryRespons
 
     if (o.startTimestampNs==-1) {
       b.kvs("${formatEventReason(o.reason)}", metadata.join("\n"),
+        hint: formatEventReasonHint(o.reason),
         kw: Row(
           spacing: 3,
           children: [
@@ -191,6 +204,7 @@ void buildEventLogs(BuildContext context, ThemeData theme, DishGetHistoryRespons
       ...metadata,
     ];
     b.kvs("${ts.toString("HH:mm:ss")} ", details.join("\n"),
+        hint: formatEventReasonHint(o.reason),
         kw: Row(
           spacing: 3,
           children: [
