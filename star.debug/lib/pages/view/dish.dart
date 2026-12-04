@@ -219,10 +219,6 @@ class _DishWidgetState extends State<DishWidget> with TickerProviderStateMixin {
               hint: M.grpc.DishGetStatus.stow_requested__hint);
         }
 
-        if (status.hasSecondsToFirstNonemptySlot())
-          b.kv(M.grpc.DishGetStatus.seconds_to_first_nonempty_slot, status.secondsToFirstNonemptySlot,
-              hint: M.grpc.DishGetStatus.seconds_to_first_nonempty_slot__hint);
-
         if (status.hasMobilityClass()) {
           b.kv(M.grpc.DishGetStatus.mobility_class, status.mobilityClass,
               hint: Format.formatEnumHint(M.grpc.DishGetStatus.mobility_class__hint, UserMobilityClass.values));

@@ -17,6 +17,34 @@ Widget _testPage(Widget child) {
 }
 
 void main() {
+  testWidgets('dish hides the satellite slot field in every source mode', (
+    tester,
+  ) async {
+    for (final mode in MapSourceMode.values) {
+      await tester.pumpWidget(
+        _testPage(
+          DishWidget(
+            sourceMode: mode,
+            snap: Snapshot(
+              timestamp: 3000,
+              dishTs: 1000,
+              dishGetStatus: DishGetStatusResponse(
+                secondsToFirstNonemptySlot: 12.375,
+              ),
+            ),
+            viewOptions: ViewOptions(),
+          ),
+        ),
+      );
+
+      expect(find.text(M.header.general), findsOneWidget);
+      expect(
+        find.text('${M.grpc.DishGetStatus.seconds_to_first_nonempty_slot}:'),
+        findsNothing,
+      );
+    }
+  });
+
   testWidgets('dish proto additions render only when meaningful', (
     tester,
   ) async {
