@@ -29,6 +29,7 @@ void main() {
       'rev2_proto4': 'dishy_v2.png',
       'rev3_proto2': 'dishy_v3.png',
       'hp1_proto1': 'dishy_hp.png',
+      'hp_flat': 'dishy_hp_flat.png',
       'rev4_prod1': 'dishy_v4.png',
       'rev4_prod3': 'dishy_v4.png',
       'rev4_hp_prod1': 'dishy_v4_hp.png',

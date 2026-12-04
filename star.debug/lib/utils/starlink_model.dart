@@ -18,10 +18,13 @@ class StarlinkModel {
   }
 
   /// Image of the dish family for a hardware version. Families are matched by prefix, as the
-  /// Starlink app does; [actuated] separates the actuated HP dish from HP flat.
+  /// Starlink app does. The legacy "hp_flat" key selects HP flat directly.
+  /// For other HP hardware versions, [actuated] distinguishes the two images.
   static String dishImage(String hw, {bool actuated = true}){
     if (hw.startsWith("hp"))
-      return actuated ? "$_images/dishy_hp.png" : "$_images/dishy_hp_flat.png";
+      return hw == "hp_flat" || !actuated
+          ? "$_images/dishy_hp_flat.png"
+          : "$_images/dishy_hp.png";
     if (hw.startsWith("rev1") || hw.startsWith("rev2"))
       return "$_images/dishy_v2.png";
     if (hw.startsWith("rev3"))

@@ -133,7 +133,7 @@ class DishConnection extends GrpcConnection {
   String getImage() {
     var data = dishGetStatus.data;
     if (data != null && data.hasDeviceInfo() && data.deviceInfo.hasHardwareVersion()) {
-      // as the Starlink app: only an explicit "no actuators" means HP flat
+      // An explicit "no actuators" selects HP flat for ambiguous HP versions.
       bool actuated = data.hasActuators != HasActuators.HAS_ACTUATORS_NO;
       return StarlinkModel.dishImage(data.deviceInfo.hardwareVersion, actuated: actuated);
     }
