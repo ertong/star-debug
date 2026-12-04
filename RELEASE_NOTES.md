@@ -1,3 +1,9 @@
+## 1.2b85
+
+### Enhancements:
+- Show updated illustrations for more Starlink dish and router models.
+- Orient dish-relative obstruction maps using the reported dish azimuth and show approximate compass directions.
+
 ## 1.2b83
 
 ### New Features:

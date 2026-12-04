@@ -33,3 +33,4 @@ We will try to maintain build configurations for major releases [here](#build-in
 - [1.1.74](1.1.74a.md)
 - [1.2.79](1.2.79a.md)
 - [1.2.83](1.2.83a.md)
+- [1.2.85](1.2.85a.md)

@@ -5,16 +5,18 @@
 
 Star Debug is an alternative tool to manage your Starlink devices.
 
-Currently (as of version 1.2b83), it supports:
+Currently (as of version 1.2b85), it supports:
 
 - Decode and view DebugData json copied (or saved to file) from the official Starlink app or web panel.
 - Initiate basic operations with the dish: Reboot/Stow/Unstow/GNSS on/off and with the router:
   reboot and basic wifi setup (if applicable).
 - View telemetry available in DebugData, but updated from Starlink online: statuses, alerts, basic
   stats, current configurations, etc.
+- Read dish and router alert details and event explanations in English or Ukrainian.
 - Create and share DebugData-compatible json data, diagnostic and inventory text reports, and
   screenshots, with privacy options for IDs, MAC and IP addresses, location, and router clients.
-- View obstruction maps for live, imported, and stored dish data.
+- View obstruction maps for live, imported, and stored dish data, with approximate compass
+  bearings for dish-relative maps when the dish reports its azimuth.
 - View signal quality history graphs with outages, pointing, and GPS satellites.
 - View battery charge, time estimates, and power source details for dishes with a battery or
   USB-C power.
