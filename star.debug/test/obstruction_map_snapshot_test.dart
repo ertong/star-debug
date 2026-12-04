@@ -205,9 +205,7 @@ void main() {
   testWidgets('UT report qualifies compass and near-vertical dish azimuth', (
     tester,
   ) async {
-    final status = _status()
-      ..boresightElevationDeg = 85
-      ..ned2dishQuaternion = Quaternion(qScalar: 0, qX: 0, qY: 1, qZ: 0);
+    final status = _status()..boresightElevationDeg = 85;
     await tester.pumpWidget(
       _page(
         SizedBox(

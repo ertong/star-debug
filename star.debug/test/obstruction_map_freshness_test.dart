@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
@@ -26,12 +25,6 @@ DishGetStatusResponse _status({DishObstructionStats? stats}) =>
     DishGetStatusResponse(
       boresightAzimuthDeg: 90,
       boresightElevationDeg: 60,
-      ned2dishQuaternion: Quaternion(
-        qScalar: 0,
-        qX: 0,
-        qY: math.cos(math.pi / 12),
-        qZ: math.sin(math.pi / 12),
-      ),
       obstructionStats: stats,
     );
 

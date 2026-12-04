@@ -17,6 +17,7 @@ class ObstructionMapWidget extends StatefulWidget {
   final DishObstructionStats? stats;
   final DishGetStatusResponse? status;
   final int? receivedTime;
+  final int? apiVersion;
   final int timestamp;
   final MapSourceMode sourceMode;
   final int? statusReceivedTime;
@@ -30,6 +31,7 @@ class ObstructionMapWidget extends StatefulWidget {
     this.stats,
     this.status,
     this.receivedTime,
+    this.apiVersion,
     this.sourceMode = MapSourceMode.stored,
     this.statusReceivedTime,
     this.statusTimestampIsEstimated = false,
@@ -57,7 +59,9 @@ class _ObstructionMapWidgetState extends State<ObstructionMapWidget> {
   @override
   void didUpdateWidget(ObstructionMapWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(widget.map, oldWidget.map)) _readMap();
+    if (!identical(widget.map, oldWidget.map) ||
+        widget.apiVersion != oldWidget.apiVersion)
+      _readMap();
     // The dialog is in a separate overlay branch; update after this build.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) details.value = _view();
@@ -69,7 +73,10 @@ class _ObstructionMapWidgetState extends State<ObstructionMapWidget> {
     sectorCache.clear();
     data = widget.map == null
         ? null
-        : ObstructionMapData.fromResponse(widget.map!);
+        : ObstructionMapData.fromResponse(
+            widget.map!,
+            apiVersion: widget.apiVersion,
+          );
     bitmap = data == null ? null : generateObstructionBitmap(data!);
     _retireBitmap(oldBitmap);
   }
@@ -1151,8 +1158,7 @@ class _ObstructionPainter extends CustomPainter {
         bounds: _text(canvas, label, position, measureOnly: true),
       ));
     }
-    // Near a vertical panel, different horizontal directions can project to
-    // the same edge. Group overlapping labels instead of painting over them.
+    // Group overlapping labels instead of painting over them.
     while (marks.isNotEmpty) {
       final group = [marks.removeAt(0)];
       var expanded = true;
@@ -1191,7 +1197,7 @@ class _ObstructionPainter extends CustomPainter {
         );
       }
     }
-    final target = geometry.targetHeadingProjection(
+    final target = geometry.headingProjection(
       orientation.desiredAzimuth,
       orientation.desiredElevation,
     );
@@ -1205,7 +1211,7 @@ class _ObstructionPainter extends CustomPainter {
         dashed: true,
       );
     }
-    final actual = geometry.actualHeadingProjection(
+    final actual = geometry.headingProjection(
       orientation.azimuth,
       orientation.elevation,
     );
@@ -1332,7 +1338,6 @@ class _ObstructionPainter extends CustomPainter {
           orientation.headingUncertain ||
       oldDelegate.orientation.attitude?.north != orientation.attitude?.north ||
       oldDelegate.orientation.attitude?.east != orientation.attitude?.east ||
-      oldDelegate.orientation.attitude?.down != orientation.attitude?.down ||
       oldDelegate.foreground != foreground ||
       oldDelegate.surface != surface ||
       oldDelegate.fontFamily != fontFamily ||

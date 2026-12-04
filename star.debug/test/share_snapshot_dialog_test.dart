@@ -185,6 +185,66 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  for (final imported in [false, true]) {
+    testWidgets(
+      'share previews hide the satellite slot in ${imported ? 'imported' : 'native'} data',
+      (tester) async {
+        const field = 'secondsToFirstNonemptySlot';
+        const sourceField = 'seconds_to_first_nonempty_slot';
+        final snap = Snapshot(
+          timestamp: 100000,
+          dishGetStatus: DishGetStatusResponse(
+            secondsToFirstNonemptySlot: 12.375,
+            popPingLatencyMs: 30,
+          ),
+          debug_data: imported
+              ? {
+                  'dish': {
+                    'rawStatus': {sourceField: 12.375, 'popPingLatencyMs': 30},
+                  },
+                }
+              : null,
+        );
+        String? copied;
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          (call) async {
+            if (call.method == 'Clipboard.setData') {
+              copied = (call.arguments as Map)['text'] as String;
+            }
+            return null;
+          },
+        );
+        addTearDown(
+          () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+            SystemChannels.platform,
+            null,
+          ),
+        );
+
+        await _open(tester, snap: snap);
+        final status = jsonDecode(_preview(tester))['dish']['rawStatus'] as Map;
+        expect(status.containsKey(imported ? sourceField : field), isFalse);
+        expect(status['popPingLatencyMs'], 30);
+        await tester.tap(_copyButton());
+        await tester.pumpAndSettle();
+        expect(copied, contains(imported ? sourceField : field));
+
+        await _format(tester, M.sharing.diagnostics);
+        expect(_preview(tester), contains('Pop Ping Latency Ms'));
+        expect(_preview(tester), isNot(contains('12.375')));
+        expect(
+          _preview(tester).toLowerCase(),
+          isNot(contains('seconds to first nonempty slot')),
+        );
+        await tester.tap(_copyButton());
+        await tester.pumpAndSettle();
+        expect(copied, contains('Seconds To First Nonempty Slot: 12.375'));
+        expect(_preview(tester), isNot(contains('12.375')));
+      },
+    );
+  }
+
   testWidgets(
     'compact copy uses captured identifiers without requesting missing fields',
     (tester) async {

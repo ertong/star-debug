@@ -7,6 +7,7 @@ import 'package:star_debug/grpc/starlink/starlink.pbgrpc.dart';
 import 'package:star_debug/preloaded.dart';
 import 'package:star_debug/utils/log_utils.dart';
 import 'package:star_debug/utils/starlink_addresses.dart';
+import 'package:star_debug/utils/starlink_model.dart';
 
 import 'grpc_connection.dart';
 
@@ -78,16 +79,11 @@ class RouterConnection extends GrpcConnection {
   }
 
   String getImage() {
-    String res = _dev_images["v2"]!;
-
     var data = wifiGetStatus.data;
-    if (data != null && data.hasDeviceInfo() && data.deviceInfo.hasHardwareVersion()) {
-      var hw = data.deviceInfo.hardwareVersion;
+    if (data != null && data.hasDeviceInfo() && data.deviceInfo.hasHardwareVersion())
+      return StarlinkModel.routerImage(data.deviceInfo.hardwareVersion);
 
-      res = _dev_images[hw] ?? res;
-    }
-
-    return res;
+    return StarlinkModel.defaultRouterImage;
   }
 
   CancelToken? httpPoolCancelToken;
@@ -122,8 +118,3 @@ class RouterConnection extends GrpcConnection {
     }
   }
 }
-
-var _dev_images = {
-  'v1': 'assets/images/devices/router_v1.png',
-  'v2': 'assets/images/devices/router_v2.png',
-};

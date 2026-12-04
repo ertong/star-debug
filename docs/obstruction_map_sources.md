@@ -13,10 +13,9 @@ research papers and their authors' code provide measured behavior. These evidenc
 remain distinct. No complete vendor specification for the local obstruction-map projection was
 found in the sources checked here.
 
-The documentation audit did not query a live dish. The committed map fixture is a synthetic
-2×3 EARTH grid.
-The tests also retain one captured quaternion with qualitative landmark comments, but do not
-include its complete map and simultaneous status. External observations describe particular
+The original documentation audit did not query a live dish; one later live check is recorded
+under [Official rendering](#official-rendering). The committed map fixture is a synthetic
+2×3 EARTH grid; no complete real map with simultaneous status is committed. External observations describe particular
 firmware, hardware, and measurement periods; they are not measurements of this installation.
 
 ## Local wire contract
@@ -41,13 +40,13 @@ attitude. StarDebug records reception time and the surrounding response's API ve
 
 Ordinary proto3 numeric fields use implicit presence: zero values can be omitted from the wire.
 Dart still exposes `has*()` methods, but that does not make an omitted zero invalid. A unit
-quaternion can therefore have absent zero components. Message presence, finite components, and
-norm checks must be considered separately from component presence. See the official
+quaternion can therefore have absent zero components. An omitted `map_reference_frame` likewise
+decodes as `FRAME_UNKNOWN`. See the official
 [protobuf field-presence note](https://protobuf.dev/programming-guides/field_presence/).
 
 Other zero-valued fields have the same ambiguity: an absent boresight azimuth can mean zero or
 unavailable telemetry. The schema alone cannot distinguish those cases. The current UI chooses
-to suppress incomplete arrows; any compatibility change needs a documented capability policy.
+to suppress incomplete arrows and UT references (the dish web interface assumes zero); any compatibility change needs a documented capability policy.
 
 ## Meaning of the signal grid
 
@@ -98,22 +97,69 @@ describes a tilt-dependent UT footprint/reference point and a unit Hamilton quat
 level panel. Section 4.2 shows that motion changes accumulated traces, limiting interpretation
 of a cumulative map as an instantaneous environmental view.
 
-StarDebug applies the first two coordinates of `R(q)^T` to geographic North/East/Down vectors,
-flips Y for canvas rows, and rotates the display so projected north is up. The algebra is
-internally consistent. **Applying that orthogonal panel basis to the raw grid's midpoint is an
-implementation assumption**, not a complete vendor-specified pixel-to-angle transform. A
-two-dimensional rotation cannot establish historical geographic bearings for a moving antenna.
-The current-attitude captions correctly qualify that limitation.
+StarDebug does not use the quaternion: it orients UT grids as the official tools do, below.
+
+## Official rendering
+
+Two vendor renderers were read. Neither uses roll or the quaternion, and in both the bearing of
+a UT grid cell depends only on boresight azimuth. The Android app also uses elevation, but only
+to tip its 3D sphere toward the facing direction, which changes the viewing angle, not bearings.
+The web interface, like StarDebug, rotates a flat grid by azimuth and needs no elevation.
+
+**Starlink Android app 2026.29.0** (React Native; static analysis of decompiled Hermes bytecode,
+the app was not run). Function names are the bundle's own.
+
+- **Frame** (`getFeatures`, `ObstructionMapInternal`): API below 15 is earth-relative, 15 to 24
+  dish-relative; from 25 `mapReferenceFrame` decides, and every value except `FRAME_EARTH`,
+  including the decoder's default 0, is dish-relative.
+- **Orientation** (`getDishMap`, `flipRatiosVertically`, `generateObstructionMapClassifications`):
+  rows are flipped vertically for earth-relative maps only; both kinds are then sampled through
+  one mapping from grid column/row to two fixed horizontal axes of a dot sphere. The sphere is
+  turned by boresight azimuth about the vertical for EARTH and tipped by `90 − elevation` toward
+  the facing direction for UT. Worked through: an EARTH grid has north at the top and east on
+  the right; a UT grid has the facing direction at the bottom and facing + 90° (clockwise seen
+  from above) on the right. StarDebug reproduces these bearings on a flat grid rotated by
+  azimuth, as the web interface does, so it has no counterpart to the tip.
+- **Projection and colors**: azimuthal equidistant about the grid centre with the edge at
+  `maxThetaDeg`, sampled bilinearly. Obstructed ratio is `1 − easeInOutQuart(snr)`; above 0.156
+  (snr below about 0.626) is drawn obstructed, a smaller positive ratio only next to an
+  obstructed dot. StarDebug draws the flat grid, and its exact-zero blocked count is stricter.
+
+**Dish web interface** (`/static/js/script.js` served by the dish, firmware 2026.11.16; minified
+functions `yv`, `uv`, `dv`, `fv`, `hv`, `av`, `lv`, `iv`).
+
+- `yv` treats only `FRAME_UT` as dish-relative and rotates the canvas clockwise by
+  `alignmentStats.boresightAzimuthDeg − 90` degrees for UT (a missing azimuth counts as 0) and by
+  −90 degrees otherwise, under a north-up compass.
+- `uv` flips rows only for non-UT maps (`hv`); `dv` pads the grid to 90°, drops negative samples
+  and clamps values above 1; `fv` applies the same easing as the app.
+- `av`/`lv` use the app's sampling, and `iv` draws source rows along canvas x and columns along
+  canvas y. A source cell at column offset `gu` and row offset `gv` from the centre is therefore
+  shown at bearing `atan2(gv, −gu) + azimuth − 90°`: bottom at the azimuth, right column at
+  azimuth + 90°, as in the app.
+
+**Frame conflict:** for `FRAME_UNKNOWN` the app is dish-relative from API 15 and the web
+interface is earth-relative. StarDebug follows the app for a known API version of at least 15
+and otherwise keeps the frame unknown.
+
+**Live check** (Starlink Mini, API 45, firmware 2026.11.16, `FRAME_UT`, `maxThetaDeg` 80,
+boresight azimuth 82.6°, elevation 80.2°): unobserved samples were −1, and `R(q)·(+Z)` reproduced
+the reported boresight. This dish had roll near 180°, so its panel `+Y` pointed to the low side
+and a quaternion-based display was half a turn away from the web interface. StarDebug matches
+the official display; where roll is unusual, that display may not be geographically exact.
+[The geometry tests](../star.debug/test/obstruction_map_geometry_test.dart) check sector
+bearings against the web-interface formula above.
 
 ## Geographic calibration boundary
 
 Geographic calibration requires sanitized simultaneous map/status pairs with frame, quaternion,
 boresight, dimensions, `maxThetaDeg`, hardware/firmware, and reception times. Independent expected
 landmark directions across tilts, headings, rolls, and near-level orientations are missing from
-current fixtures, as are paired wire/JSON captures with omitted zero fields.
+current fixtures. A landmark of known bearing in a UT map would show how exact the official
+orientation is for a given mount.
 
-Quaternion direction and grid origin/projection need independent evidence: a correct rotation
-matrix does not prove a correct grid model. Raw values, timestamps, and unknown-frame behavior
+Grid origin and projection need independent evidence: matching the official display does not
+prove a geographic model. Raw values, timestamps, and unknown-frame behavior
 remain separate contracts. Resetting a dish map destroys accumulated observations; the
 documentation audit performed no resets.
 

@@ -16,6 +16,8 @@ Starlink applications, and retain snapshots in a local SQLite database.
   geographic calibration limits. Read this before changing map geometry.
 - [Signal quality history](signal_quality_history.md): app-sampled status series, its storage and
   export encodings, graphs, and detail view.
+- [Device images](device_images.md): sources, cropping, and upscaling of the dish and router
+  pictures, and how to rebuild them.
 - [Agent guidance](../AGENTS.md): change scope, ownership, conventions, and operational commands.
 
 ## Source map

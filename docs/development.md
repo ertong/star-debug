@@ -142,6 +142,14 @@ embeds key-like strings and prints the selected token; their validity was not ch
 The wrapper shares the project virtual environment used by `_misc/protoc.sh`. Its dependencies are
 listed in the repository-root `requirements.txt`.
 
+Keep labels short; longer explanations go in `__hint` popups. Enum hints list values by their short
+name (`IDLE`, not `ACTUATOR_STATE_IDLE`; see `Format.enumName`) and end with that list:
+`Format.formatEnumHint` appends any values the text does not describe. The `dishAlerts`,
+`routerAlerts` and `events` sections hold alert and event-log titles keyed by proto field or
+`EventReason` name; entries without a title fall back to the humanized name.
+`test/format_messages_test.dart` checks that every current alert and event has a title in both
+languages. Section names must not contain underscores: the i18n generator rejects them.
+
 ## Database changes
 
 The schema inputs are:

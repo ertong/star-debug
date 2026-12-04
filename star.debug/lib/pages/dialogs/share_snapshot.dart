@@ -116,32 +116,37 @@ class _ShareSnapshotDialogState extends State<ShareSnapshotDialog> {
         subject: M.sharing.screenshot,
       );
     } else {
-      payload = ShareExport.build(
-        widget.snap,
-        format: format,
-        options: options,
-        appVersion: R.versionName,
-        sourceMode: widget.exportOrigin ?? widget.sourceMode,
-      );
+      payload = buildTextPayload(forPreview: true);
     }
   }
 
-  Uint8List get bytes =>
-      image ?? Uint8List.fromList(utf8.encode(payload!.text));
+  SharePayload buildTextPayload({bool forPreview = false}) => ShareExport.build(
+    widget.snap,
+    format: format,
+    options: options,
+    appVersion: R.versionName,
+    sourceMode: widget.exportOrigin ?? widget.sourceMode,
+    forPreview: forPreview,
+  );
 
-  Future<void> deliver(Future<void> Function() action) async {
+  Uint8List bytes(SharePayload export) =>
+      image ?? Uint8List.fromList(utf8.encode(export.text));
+
+  Future<void> deliver(Future<void> Function(SharePayload) action) async {
     if (busy || !mounted) return;
     setState(() {
       busy = true;
       error = null;
     });
     try {
-      if (payload == null) await buildPayload();
-      if (!mounted ||
-          ModalRoute.of(context)?.isCurrent != true ||
-          payload == null)
-        return;
-      await action();
+      if (format == ShareFormat.screenshot && payload == null) {
+        await buildPayload();
+      }
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      final export = format == ShareFormat.screenshot
+          ? payload
+          : buildTextPayload();
+      if (export != null) await action(export);
     } catch (e, s) {
       LogUtils.ers('ShareSnapshot', 'Delivering export', e, s);
       if (mounted) error = '$e';
@@ -154,21 +159,21 @@ class _ShareSnapshotDialogState extends State<ShareSnapshotDialog> {
     if (mounted) R.showSnackBarText(text);
   }
 
-  Future<void> copy() => deliver(() async {
+  Future<void> copy() => deliver((export) async {
     if (format == ShareFormat.screenshot) {
-      await ImageClipboard.copyImage(image!, mimeType: payload!.mimeType);
+      await ImageClipboard.copyImage(image!, mimeType: export.mimeType);
     } else {
-      await Clipboard.setData(ClipboardData(text: payload!.displayText));
+      await Clipboard.setData(ClipboardData(text: export.displayText));
     }
     message(M.general.copied_to_clipboard);
   });
 
-  Future<void> save() => deliver(() async {
+  Future<void> save() => deliver((export) async {
     final uri = await FilePicker.saveFile(
       dialogTitle: M.general.save_as,
-      fileName: payload!.filename,
-      mimeType: payload!.mimeType,
-      bytes: bytes,
+      fileName: export.filename,
+      mimeType: export.mimeType,
+      bytes: bytes(export),
     );
     if (uri != null) message(M.sharing.saved(uri.toString()));
   });
@@ -181,35 +186,35 @@ class _ShareSnapshotDialogState extends State<ShareSnapshotDialog> {
     return const Rect.fromLTWH(0, 0, 1, 1);
   }
 
-  Future<void> share() => deliver(() async {
+  Future<void> share() => deliver((export) async {
     final origin = shareOrigin();
     if (format == ShareFormat.inventoryText ||
         format == ShareFormat.diagnosticText) {
       await SharePlus.instance.share(
         ShareParams(
-          text: payload!.displayText,
-          subject: payload!.subject,
+          text: export.displayText,
+          subject: export.subject,
           sharePositionOrigin: origin,
         ),
       );
     } else {
       final root = await getTemporaryDirectory();
       final directory = await root.createTemp('star-debug-share-');
-      final path = '${directory.path}/${payload!.filename}';
-      await File(path).writeAsBytes(bytes, flush: true);
+      final path = '${directory.path}/${export.filename}';
+      await File(path).writeAsBytes(bytes(export), flush: true);
       if (!mounted) return;
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(path, mimeType: payload!.mimeType)],
-          subject: payload!.subject,
+          subject: export.subject,
           sharePositionOrigin: origin,
         ),
       );
     }
   });
 
-  Future<void> viewInApp() => deliver(() async {
-    final snap = SpaceParser.ofJsonStr(payload!.text).toSnapshot();
+  Future<void> viewInApp() => deliver((export) async {
+    final snap = SpaceParser.ofJsonStr(export.text).toSnapshot();
     final navigator = Navigator.of(context);
     navigator.pop();
     await navigator.push(

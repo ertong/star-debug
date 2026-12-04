@@ -6,6 +6,7 @@ import 'package:star_debug/grpc/starlink/starlink.pbgrpc.dart';
 import 'package:star_debug/preloaded.dart';
 import 'package:star_debug/utils/log_utils.dart';
 import 'package:star_debug/utils/starlink_addresses.dart';
+import 'package:star_debug/utils/starlink_model.dart';
 
 import 'grpc_connection.dart';
 
@@ -130,42 +131,14 @@ class DishConnection extends GrpcConnection {
   }
 
   String getImage() {
-    String res = _dev_images["hp_flat"]!;
-
     var data = dishGetStatus.data;
     if (data != null && data.hasDeviceInfo() && data.deviceInfo.hasHardwareVersion()) {
-      var hw = data.deviceInfo.hardwareVersion;
-
-      if (data.hasHasActuators()) {
-        var hasActuators = data.hasActuators;
-        if ((hw == 'hp1_proto0' || hw == 'hp1_proto1') && hasActuators != HasActuators.HAS_ACTUATORS_YES)
-          res = _dev_images['hp_flat'] ?? res;
-      }
-      res = _dev_images[hw] ?? res;
+      // An explicit "no actuators" selects HP flat for ambiguous HP versions.
+      bool actuated = data.hasActuators != HasActuators.HAS_ACTUATORS_NO;
+      return StarlinkModel.dishImage(data.deviceInfo.hardwareVersion, actuated: actuated);
     }
 
-    return res;
+    return StarlinkModel.defaultDishImage;
   }
 
 }
-
-var _dev_images = {
-  'rev1_pre_production': 'assets/images/devices/dishy_v1.png',
-  'rev1_production': 'assets/images/devices/dishy_v1.png',
-  'rev1_proto3': 'assets/images/devices/dishy_v1.png',
-  'rev2_proto1': 'assets/images/devices/dishy_v2.png',
-  'rev2_proto2': 'assets/images/devices/dishy_v2.png',
-  'rev2_proto3': 'assets/images/devices/dishy_v2.png',
-  'rev2_proto4': 'assets/images/devices/dishy_v2.png',
-  'rev3_proto0': 'assets/images/devices/dishy_v3.png',
-  'rev3_proto1': 'assets/images/devices/dishy_v3.png',
-  'rev3_proto2': 'assets/images/devices/dishy_v3.png',
-  'hp1_proto0': 'assets/images/devices/dishy_hp.png',
-  'hp1_proto1': 'assets/images/devices/dishy_hp.png',
-  'hp_flat': 'assets/images/devices/dishy_hp_flat.png',
-  'rev4_proto3': 'assets/images/devices/dishy_v4.png',
-  'rev4_proto4': 'assets/images/devices/dishy_v4.png',
-  'rev4_prod1': 'assets/images/devices/dishy_v4.png',
-  'mini1_proto0': 'assets/images/devices/dishy_unknown.png',
-  'unknown': 'assets/images/devices/dishy_unknown.png',
-};

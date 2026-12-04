@@ -78,6 +78,9 @@ class MessagesUk extends Messages {
   GrpcMessagesUk get grpc => GrpcMessagesUk(this);
   ObstructionsMessagesUk get obstructions => ObstructionsMessagesUk(this);
   SharingMessagesUk get sharing => SharingMessagesUk(this);
+  DishAlertsMessagesUk get dishAlerts => DishAlertsMessagesUk(this);
+  RouterAlertsMessagesUk get routerAlerts => RouterAlertsMessagesUk(this);
+  EventsMessagesUk get events => EventsMessagesUk(this);
 }
 
 class GeneralMessagesUk extends GeneralMessages {
@@ -90,9 +93,9 @@ class GeneralMessagesUk extends GeneralMessages {
   String get lang => """Українська""";
 
   /// ```dart
-  /// "Star Debug"
+  /// "StarDebug"
   /// ```
-  String get app_name => """Star Debug""";
+  String get app_name => """StarDebug""";
 
   /// ```dart
   /// "Мова"
@@ -315,9 +318,9 @@ class GeneralMessagesUk extends GeneralMessages {
   String get dump_created_time => """Час створення дампу""";
 
   /// ```dart
-  /// "Немає попередженнь"
+  /// "Немає попереджень"
   /// ```
-  String get no_alerts => """Немає попередженнь""";
+  String get no_alerts => """Немає попереджень""";
 
   /// ```dart
   /// "Підтвердження"
@@ -491,10 +494,10 @@ class ValkyrieMessagesUk extends ValkyrieMessages {
   String get valkyrie_check => """Перевірка від Valkyrie""";
 
   /// ```dart
-  /// "Перевіряє SSID роутера на наявність в базах від Valkyrie"
+  /// "Перевіряє BSSID роутера (MAC-адресу бездротового інтерфейсу) в базах Valkyrie."
   /// ```
   String get valkyrie_check_sub =>
-      """Перевіряє SSID роутера на наявність в базах від Valkyrie""";
+      """Перевіряє BSSID роутера (MAC-адресу бездротового інтерфейсу) в базах Valkyrie.""";
 
   /// ```dart
   /// "Знайдено"
@@ -508,28 +511,24 @@ class ValkyrieMessagesUk extends ValkyrieMessages {
 
   /// ```dart
   /// """
-  /// Перевіряє, чи BSSID (MAC-адреса бездротового інтерфейсу) маршрутизатора знайдена в базах даних від Valkyrie.
+  /// Перевіряє, чи є BSSID роутера (MAC-адреса бездротового інтерфейсу) в базах Valkyrie.
   ///
-  /// Можливі варіанти:
+  ///   - **Знайдено** - розташування роутера може бути видно в інтернеті.
+  ///   - **Не знайдено** - BSSID немає в базі, принаймні поки що.
   ///
-  ///  - **Знайдено** - BSSID знайдена в базі даних Valkyrie. Це означає, що місцезнаходження роутера може бути опубліковане в Інтернеті.
-  ///  - **Не знайдено** - BSSID не знайдено в базі даних Valkyrie ... принаймні поки що.
-  ///
-  /// У будь-якому випадку, рекомендовано регулярно змінювати BSSID у роутерів, для яких безпека є важливою.
-  /// Якщо цього не робити, можливо, це допоможе виявити місцезнаходження підключених пристроїв.
-  /// Крім того, у випадку рухомого маршрутизатора, можна прослідкувати його маршрут.
+  /// Відомий BSSID може видати, де знаходяться підключені пристрої, а також маршрут рухомого роутера.
+  /// Якщо безпека важлива, змінюйте його регулярно: приблизно з січня 2023 року після скидання
+  /// до заводських налаштувань роутер отримує новий випадковий BSSID.
   /// """
   /// ```
-  String get hint => """Перевіряє, чи BSSID (MAC-адреса бездротового інтерфейсу) маршрутизатора знайдена в базах даних від Valkyrie.
+  String get hint => """Перевіряє, чи є BSSID роутера (MAC-адреса бездротового інтерфейсу) в базах Valkyrie.
 
-Можливі варіанти:
+  - **Знайдено** - розташування роутера може бути видно в інтернеті.
+  - **Не знайдено** - BSSID немає в базі, принаймні поки що.
 
- - **Знайдено** - BSSID знайдена в базі даних Valkyrie. Це означає, що місцезнаходження роутера може бути опубліковане в Інтернеті.
- - **Не знайдено** - BSSID не знайдено в базі даних Valkyrie ... принаймні поки що.
-
-У будь-якому випадку, рекомендовано регулярно змінювати BSSID у роутерів, для яких безпека є важливою.
-Якщо цього не робити, можливо, це допоможе виявити місцезнаходження підключених пристроїв.
-Крім того, у випадку рухомого маршрутизатора, можна прослідкувати його маршрут.
+Відомий BSSID може видати, де знаходяться підключені пристрої, а також маршрут рухомого роутера.
+Якщо безпека важлива, змінюйте його регулярно: приблизно з січня 2023 року після скидання
+до заводських налаштувань роутер отримує новий випадковий BSSID.
 """;
 }
 
@@ -543,9 +542,9 @@ class WifiMessagesUk extends WifiMessages {
   String get setup => """Налаштувати""";
 
   /// ```dart
-  /// "Налаштувати Wifi"
+  /// "Налаштувати Wi-Fi"
   /// ```
-  String get setup_wifi => """Налаштувати Wifi""";
+  String get setup_wifi => """Налаштувати Wi-Fi""";
 
   /// ```dart
   /// "Назва мережі"
@@ -600,10 +599,10 @@ class WifiMessagesUk extends WifiMessages {
       """Ви вирішили залишити назву мережі за замовчуванням "STARLINK" і без пароля. Вірно?""";
 
   /// ```dart
-  /// "Ви обрали активувати mypass mode. Роутер буде недоступний в цьому режимі аж до наступного апаратного скидання. Підтвердити?"
+  /// "Ви обрали режим bypass. У цьому режимі роутер буде недоступний до скидання до заводських налаштувань. Підтвердити?"
   /// ```
   String get setup_bypass =>
-      """Ви обрали активувати mypass mode. Роутер буде недоступний в цьому режимі аж до наступного апаратного скидання. Підтвердити?""";
+      """Ви обрали режим bypass. У цьому режимі роутер буде недоступний до скидання до заводських налаштувань. Підтвердити?""";
 
   /// ```dart
   /// "8 символів або більше"
@@ -631,9 +630,9 @@ class LiveMessagesUk extends LiveMessages {
   String get outages => """Відключення""";
 
   /// ```dart
-  /// "Лог події"
+  /// "Журнал подій"
   /// ```
-  String get event_logs => """Лог події""";
+  String get event_logs => """Журнал подій""";
 
   /// ```dart
   /// "... $n записів попереду ..."
@@ -847,9 +846,9 @@ class AppTabsMessagesUk extends AppTabsMessages {
   String get device => """Пристрій""";
 
   /// ```dart
-  /// "Модель присторю"
+  /// "Модель пристрою"
   /// ```
-  String get device_model => """Модель присторю""";
+  String get device_model => """Модель пристрою""";
 
   /// ```dart
   /// "ID пристрою"
@@ -857,29 +856,29 @@ class AppTabsMessagesUk extends AppTabsMessages {
   String get device_id => """ID пристрою""";
 
   /// ```dart
+  /// "Час пристрою"
+  /// ```
+  String get device_timestamp => """Час пристрою""";
+
+  /// ```dart
   /// "Час роботи пристрою"
   /// ```
-  String get device_timestamp => """Час роботи пристрою""";
+  String get device_uptime => """Час роботи пристрою""";
 
   /// ```dart
-  /// "IP адреса WiFi"
+  /// "IP-адреса Wi-Fi"
   /// ```
-  String get device_uptime => """IP адреса WiFi""";
+  String get wifi_ip_address => """IP-адреса Wi-Fi""";
 
   /// ```dart
-  /// "WiFi IP address"
+  /// "Тип локального з'єднання"
   /// ```
-  String get wifi_ip_address => """WiFi IP address""";
+  String get local_connection_type => """Тип локального з'єднання""";
 
   /// ```dart
-  /// "Local connection type"
+  /// "Швидкість локального з'єднання"
   /// ```
-  String get local_connection_type => """Local connection type""";
-
-  /// ```dart
-  /// "Local connection speed"
-  /// ```
-  String get local_connection_speed => """Local connection speed""";
+  String get local_connection_speed => """Швидкість локального з'єднання""";
 
   /// ```dart
   /// "Використовується VPN"
@@ -902,9 +901,9 @@ class AppTabsMessagesUk extends AppTabsMessages {
   String get connected_via_starlink => """З'єднання через Starlink""";
 
   /// ```dart
-  /// "Starlink router bypass mode"
+  /// "Режим bypass роутера Starlink"
   /// ```
-  String get starlink_router_bypass_mode => """Starlink router bypass mode""";
+  String get starlink_router_bypass_mode => """Режим bypass роутера Starlink""";
 
   /// ```dart
   /// "Локальна IP адреса"
@@ -922,24 +921,24 @@ class AppTabsMessagesUk extends AppTabsMessages {
   String get public_ip_address => """Публічна IP адреса""";
 
   /// ```dart
-  /// "WiFi SSID"
+  /// "SSID Wi-Fi"
   /// ```
-  String get wifi_ssid => """WiFi SSID""";
+  String get wifi_ssid => """SSID Wi-Fi""";
 
   /// ```dart
-  /// "WiFi BSSID"
+  /// "BSSID Wi-Fi"
   /// ```
-  String get wifi_bssid => """WiFi BSSID""";
+  String get wifi_bssid => """BSSID Wi-Fi""";
 
   /// ```dart
-  /// "Частота WiFi"
+  /// "Частота Wi-Fi"
   /// ```
-  String get wifi_frequency => """Частота WiFi""";
+  String get wifi_frequency => """Частота Wi-Fi""";
 
   /// ```dart
-  /// "Рівень сигналу WiFi"
+  /// "Рівень сигналу Wi-Fi"
   /// ```
-  String get wifi_signal_strength => """Рівень сигналу WiFi""";
+  String get wifi_signal_strength => """Рівень сигналу Wi-Fi""";
 
   /// ```dart
   /// "Сенсори"
@@ -975,18 +974,6 @@ class OnlineMessagesUk extends OnlineMessages {
 class GrpcMessagesUk extends GrpcMessages {
   final MessagesUk _parent;
   const GrpcMessagesUk(this._parent) : super(_parent);
-
-  /// ```dart
-  /// """
-  /// Можливі варіанти:
-  ///
-  /// - OTHER_OPTIONS
-  /// """
-  /// ```
-  String get possible_options__hint => """Можливі варіанти:
-
-- OTHER_OPTIONS
-""";
   DeviceInfoGrpcMessagesUk get DeviceInfo => DeviceInfoGrpcMessagesUk(this);
   BootInfoGrpcMessagesUk get BootInfo => BootInfoGrpcMessagesUk(this);
   DishOutageGrpcMessagesUk get DishOutage => DishOutageGrpcMessagesUk(this);
@@ -1049,9 +1036,9 @@ class DeviceInfoGrpcMessagesUk extends DeviceInfoGrpcMessages {
   String get utc_offset_s => """UTC зміщення, с""";
 
   /// ```dart
-  /// "Software partitions equal"
+  /// "Розділи прошивки однакові"
   /// ```
-  String get software_partitions_equal => """Software partitions equal""";
+  String get software_partitions_equal => """Розділи прошивки однакові""";
 
   /// ```dart
   /// "Development hardware"
@@ -1059,9 +1046,9 @@ class DeviceInfoGrpcMessagesUk extends DeviceInfoGrpcMessages {
   String get is_dev => """Development hardware""";
 
   /// ```dart
-  /// "Boot count"
+  /// "Кількість завантажень"
   /// ```
-  String get bootcount => """Boot count""";
+  String get bootcount => """Кількість завантажень""";
 
   /// ```dart
   /// "Anti-Rollback version"
@@ -1084,9 +1071,9 @@ class DeviceInfoGrpcMessagesUk extends DeviceInfoGrpcMessages {
   String get generation_number => """generation_number""";
 
   /// ```dart
-  /// "Starlink cohoused"
+  /// "Вбудований роутер"
   /// ```
-  String get dish_cohoused => """Starlink cohoused""";
+  String get dish_cohoused => """Вбудований роутер""";
 
   /// ```dart
   /// "Дата прошивки"
@@ -1149,6 +1136,11 @@ class BootInfoGrpcMessagesUk extends BootInfoGrpcMessages {
 - **HARDWARE_WATCHDOG** - Перезавантаження через апаратний watchdog.
 - **REPEATER_UNTRUSTED_FDIR** - Перезавантаження через ненадійний ретранслятор.
 """;
+
+  /// ```dart
+  /// "$reason, разів"
+  /// ```
+  String reason_count(reason) => """$reason, разів""";
 }
 
 class DishOutageGrpcMessagesUk extends DishOutageGrpcMessages {
@@ -1169,16 +1161,18 @@ class DishOutageGrpcMessagesUk extends DishOutageGrpcMessages {
   ///   Не повинно висіти в такому стані занадто довго. Найбільше часу, зазвичай, займає пошук GPS.
   /// - **STOWED** - Тарілка складена для упаковки та зберігання.
   /// - **THERMAL_SHUTDOWN** - Тарілка перегріта. В режимі очікування до зниження температури.
-  /// - **NO_SCHEDULE**
-  /// - **NO_SATS** - Немає GPS сигналу.
-  /// - **OBSTRUCTED** - Забагато перешкод. Переконайтеся, що антена має кут огляду неба 140°
-  ///    (принаймні в тій частині, куди вона зазвичай орієнтована).
+  /// - **NO_SCHEDULE** - Тарілці знадобилося більше часу, ніж очікувалося, щоб отримати
+  ///   налаштування від мережі Starlink.
+  /// - **NO_SATS** - Не було доступних супутників Starlink для зв'язку.
+  /// - **OBSTRUCTED** - Забагато перешкод. Тарілці потрібен вільний огляд неба: конус 110° навколо
+  ///   напрямку, куди вона дивиться (140° для тарілок High Performance).
   /// - **NO_DOWNLINK** - Канал передачі даних з супутників не ініціалізовано.
   /// - **NO_PINGS** - Тарілка не отримує пінгів від мережі.
   /// - **ACTUATOR_ACTIVITY** - Приводи тарілки рухаються (нахил або обертання).
   /// - **CABLE_TEST** - Тарілка виконує тест кабелю.
   /// - **SLEEPING** - Тарілка в режимі сну (енергозбереження).
   /// - **SKY_SEARCH** - Тарілка шукає супутники в небі.
+  /// - **INHIBIT_RF** - Радіо тарілки (фазовану решітку) вимкнено вручну, наприклад, кнопкою Inhibit RF.
   /// """
   /// ```
   String get cause__hint =>
@@ -1189,16 +1183,18 @@ class DishOutageGrpcMessagesUk extends DishOutageGrpcMessages {
   Не повинно висіти в такому стані занадто довго. Найбільше часу, зазвичай, займає пошук GPS.
 - **STOWED** - Тарілка складена для упаковки та зберігання.
 - **THERMAL_SHUTDOWN** - Тарілка перегріта. В режимі очікування до зниження температури.
-- **NO_SCHEDULE**
-- **NO_SATS** - Немає GPS сигналу.
-- **OBSTRUCTED** - Забагато перешкод. Переконайтеся, що антена має кут огляду неба 140°
-   (принаймні в тій частині, куди вона зазвичай орієнтована).
+- **NO_SCHEDULE** - Тарілці знадобилося більше часу, ніж очікувалося, щоб отримати
+  налаштування від мережі Starlink.
+- **NO_SATS** - Не було доступних супутників Starlink для зв'язку.
+- **OBSTRUCTED** - Забагато перешкод. Тарілці потрібен вільний огляд неба: конус 110° навколо
+  напрямку, куди вона дивиться (140° для тарілок High Performance).
 - **NO_DOWNLINK** - Канал передачі даних з супутників не ініціалізовано.
 - **NO_PINGS** - Тарілка не отримує пінгів від мережі.
 - **ACTUATOR_ACTIVITY** - Приводи тарілки рухаються (нахил або обертання).
 - **CABLE_TEST** - Тарілка виконує тест кабелю.
 - **SLEEPING** - Тарілка в режимі сну (енергозбереження).
 - **SKY_SEARCH** - Тарілка шукає супутники в небі.
+- **INHIBIT_RF** - Радіо тарілки (фазовану решітку) вимкнено вручну, наприклад, кнопкою Inhibit RF.
 """;
 
   /// ```dart
@@ -1254,20 +1250,40 @@ class DishGpsStatsGrpcMessagesUk extends DishGpsStatsGrpcMessages {
       """Чи було втрачено видимість GPS-супутників після першого фіксу (TTFF). Може вказувати на проблеми з GPS-антеною.""";
 
   /// ```dart
-  /// "Не довіряти GPS"
+  /// "GPS ігнорується"
   /// ```
-  String get inhibit_gps => """Не довіряти GPS""";
+  String get inhibit_gps => """GPS ігнорується""";
 
   /// ```dart
-  /// "Чи ігнорується внутрішній GPS тарілки на користь альтернативного джерела місцезнаходження."
+  /// "Тарілка ігнорує власний GPS і використовує інше джерело розташування."
   /// ```
   String get inhibit_gps__hint =>
-      """Чи ігнорується внутрішній GPS тарілки на користь альтернативного джерела місцезнаходження.""";
+      """Тарілка ігнорує власний GPS і використовує інше джерело розташування.""";
 
   /// ```dart
   /// "Стан фільтра позиціонування"
   /// ```
   String get pnt_filter_convergence_state => """Стан фільтра позиціонування""";
+
+  /// ```dart
+  /// """
+  /// Стан фільтра позиціювання, навігації та часу (PNT) тарілки. Можливі варіанти:
+  ///
+  /// - **FILTER_RESET** - Фільтр скинуто, оцінювання ще не почалося.
+  /// - **FILTER_UNCONVERGED** - Працює, але ще не зійшовся.
+  /// - **FILTER_CONVERGED** - Зійшовся; оцінка стабільна.
+  /// - **FILTER_FAULTED** - Збій фільтра.
+  /// - **FILTER_INVALID** - Некоректний стан.
+  /// """
+  /// ```
+  String get pnt_filter_convergence_state__hint => """Стан фільтра позиціювання, навігації та часу (PNT) тарілки. Можливі варіанти:
+
+- **FILTER_RESET** - Фільтр скинуто, оцінювання ще не почалося.
+- **FILTER_UNCONVERGED** - Працює, але ще не зійшовся.
+- **FILTER_CONVERGED** - Зійшовся; оцінка стабільна.
+- **FILTER_FAULTED** - Збій фільтра.
+- **FILTER_INVALID** - Некоректний стан.
+""";
 }
 
 class DishBatteryStatsGrpcMessagesUk extends DishBatteryStatsGrpcMessages {
@@ -1421,9 +1437,9 @@ class DishReadyStatesGrpcMessagesUk extends DishReadyStatesGrpcMessages {
   String get aap => """Цифрові формувачі променя""";
 
   /// ```dart
-  /// "RF front end"
+  /// "Радіочастотний тракт"
   /// ```
-  String get rf => """RF front end""";
+  String get rf => """Радіочастотний тракт""";
 }
 
 class DishInitDurationGrpcMessagesUk extends DishInitDurationGrpcMessages {
@@ -1431,113 +1447,114 @@ class DishInitDurationGrpcMessagesUk extends DishInitDurationGrpcMessages {
   const DishInitDurationGrpcMessagesUk(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Attitude initialization"
+  /// "Визначення орієнтації"
   /// ```
-  String get attitudeInitialization => """Attitude initialization""";
+  String get attitudeInitialization => """Визначення орієнтації""";
 
   /// ```dart
-  /// "Термінал зміг зрозуміти своє початкове положення (де верх, де низ, як він нахилений)."
+  /// "Час, за який тарілка визначила свою орієнтацію (де верх і як вона нахилена)."
   /// ```
   String get attitudeInitialization_hint =>
-      """Термінал зміг зрозуміти своє початкове положення (де верх, де низ, як він нахилений).""";
+      """Час, за який тарілка визначила свою орієнтацію (де верх і як вона нахилена).""";
 
   /// ```dart
-  /// "Burst  detected"
+  /// "Перший сигнал супутника"
   /// ```
-  String get burstDetected => """Burst  detected""";
+  String get burstDetected => """Перший сигнал супутника""";
 
   /// ```dart
-  /// "Термінл почув сигнал супутника Starlink."
+  /// "Час, за який тарілка вперше почула сигнал супутника Starlink."
   /// ```
   String get burstDetected_hint =>
-      """Термінл почув сигнал супутника Starlink.""";
+      """Час, за який тарілка вперше почула сигнал супутника Starlink.""";
 
   /// ```dart
-  /// "EKF converged"
+  /// "Збіжність EKF"
   /// ```
-  String get ekfConverged => """EKF converged""";
+  String get ekfConverged => """Збіжність EKF""";
 
   /// ```dart
-  /// "Термінал зміг зрозуміти своє початкове положення (схоже на Attitude initialization), але вже стабільне, все зійшлось і термінал вже точно впевнений як він повернутий."
+  /// "Час, за який оцінка орієнтації тарілки (фільтр EKF) стала стабільною."
   /// ```
   String get ekfConverged_hint =>
-      """Термінал зміг зрозуміти своє початкове положення (схоже на Attitude initialization), але вже стабільне, все зійшлось і термінал вже точно впевнений як він повернутий.""";
+      """Час, за який оцінка орієнтації тарілки (фільтр EKF) стала стабільною.""";
 
   /// ```dart
-  /// "First CPlane"
+  /// "Перший CPlane"
   /// ```
-  String get firstCplane => """First CPlane""";
+  String get firstCplane => """Перший CPlane""";
 
   /// ```dart
-  /// "Термінал отримав перший контрольний пакет даних від супутника."
+  /// "Час, за який тарілка отримала від супутника перший пакет керування (control plane)."
   /// ```
   String get firstCplane_hint =>
-      """Термінал отримав перший контрольний пакет даних від супутника.""";
+      """Час, за який тарілка отримала від супутника перший пакет керування (control plane).""";
 
   /// ```dart
-  /// "First PoP ping"
+  /// "Перший пінг PoP"
   /// ```
-  String get firstPopPing => """First PoP ping""";
+  String get firstPopPing => """Перший пінг PoP""";
 
   /// ```dart
-  /// "Термінал вперше пропінгував Point of Presence на землі."
+  /// "Час до першого пінгу до наземної точки присутності (PoP)."
   /// ```
   String get firstPopPing_hint =>
-      """Термінал вперше пропінгував Point of Presence на землі.""";
+      """Час до першого пінгу до наземної точки присутності (PoP).""";
 
   /// ```dart
-  /// "GPS valid"
+  /// "GPS готовий"
   /// ```
-  String get gpsValid => """GPS valid""";
+  String get gpsValid => """GPS готовий""";
 
   /// ```dart
-  /// "GPS став валідним та видав точну позицію."
+  /// "Час, за який тарілка отримала коректну позицію GPS."
   /// ```
-  String get gpsValid_hint => """GPS став валідним та видав точну позицію.""";
+  String get gpsValid_hint =>
+      """Час, за який тарілка отримала коректну позицію GPS.""";
 
   /// ```dart
-  /// "Initial network entry"
+  /// "Перше входження в мережу"
   /// ```
-  String get initialNetworkEntry => """Initial network entry""";
+  String get initialNetworkEntry => """Перше входження в мережу""";
 
   /// ```dart
-  /// "Термінал вперше під'єднався до мережі Starlink та почав комунікацію."
+  /// "Час, за який тарілка вперше приєдналася до мережі Starlink."
   /// ```
   String get initialNetworkEntry_hint =>
-      """Термінал вперше під'єднався до мережі Starlink та почав комунікацію.""";
+      """Час, за який тарілка вперше приєдналася до мережі Starlink.""";
 
   /// ```dart
-  /// "Network schedule"
+  /// "Розклад мережі"
   /// ```
-  String get networkSchedule => """Network schedule""";
+  String get networkSchedule => """Розклад мережі""";
 
   /// ```dart
-  /// "Термінал отримав перший пакет даних з розкладом роботи соти."
+  /// "Час, за який тарілка отримала перший розклад мережі (коли й з яким супутником працювати)."
   /// ```
   String get networkSchedule_hint =>
-      """Термінал отримав перший пакет даних з розкладом роботи соти.""";
+      """Час, за який тарілка отримала перший розклад мережі (коли й з яким супутником працювати).""";
 
   /// ```dart
-  /// "RF ready"
+  /// "RF готовий"
   /// ```
-  String get rfReady => """RF ready""";
+  String get rfReady => """RF готовий""";
 
   /// ```dart
-  /// "Термінал виконав ініціалізацію антени без помилок по XPHY, RF, SCP, тощо."
+  /// "Час, за який антена (RF, XPHY, SCP) завершила ініціалізацію без помилок."
   /// ```
   String get rfReady_hint =>
-      """Термінал виконав ініціалізацію антени без помилок по XPHY, RF, SCP, тощо.""";
+      """Час, за який антена (RF, XPHY, SCP) завершила ініціалізацію без помилок.""";
 
   /// ```dart
-  /// "Stable connection"
+  /// "Стабільне з'єднання"
   /// ```
-  String get stableConnection => """Stable connection""";
+  String get stableConnection => """Стабільне з'єднання""";
 
   /// ```dart
-  /// "Термінал отримав стабільне з'єднання за мережею."
+  /// "Час, за який з'єднання з мережею стало стабільним."
   /// ```
   String get stableConnection_hint =>
-      """Термінал отримав стабільне з'єднання за мережею.""";
+      """Час, за який з'єднання з мережею стало стабільним.""";
 }
 
 class DishConfigGrpcMessagesUk extends DishConfigGrpcMessages {
@@ -1545,30 +1562,30 @@ class DishConfigGrpcMessagesUk extends DishConfigGrpcMessages {
   const DishConfigGrpcMessagesUk(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Snow melt mode"
+  /// "Танення снігу"
   /// ```
-  String get snow_melt_mode => """Snow melt mode""";
+  String get snow_melt_mode => """Танення снігу""";
 
   /// ```dart
   /// """
   /// Можливі варіанти:
   ///
-  /// - **AUTO** - Тарілка автоматично розтоплює сніг при виявленні.
-  /// - **ALWAYS_ON** - Нагрівач для танення снігу завжди увімкнений.
-  /// - **ALWAYS_OFF** - Нагрівач для танення снігу завжди вимкнений.
+  /// - **AUTO** - Автоматично: вмикає нагрівання, коли виявлено сніг.
+  /// - **ALWAYS_ON** - Попереднє нагрівання: тримає тарілку теплою, щоб сніг не накопичувався; більше енергоспоживання.
+  /// - **ALWAYS_OFF** - Вимкнено: не використовує додаткову енергію для танення снігу.
   /// """
   /// ```
   String get snow_melt_mode__hint => """Можливі варіанти:
 
-- **AUTO** - Тарілка автоматично розтоплює сніг при виявленні.
-- **ALWAYS_ON** - Нагрівач для танення снігу завжди увімкнений.
-- **ALWAYS_OFF** - Нагрівач для танення снігу завжди вимкнений.
+- **AUTO** - Автоматично: вмикає нагрівання, коли виявлено сніг.
+- **ALWAYS_ON** - Попереднє нагрівання: тримає тарілку теплою, щоб сніг не накопичувався; більше енергоспоживання.
+- **ALWAYS_OFF** - Вимкнено: не використовує додаткову енергію для танення снігу.
 """;
 
   /// ```dart
-  /// "Location request mode"
+  /// "Режим запиту розташування"
   /// ```
-  String get location_request_mode => """Location request mode""";
+  String get location_request_mode => """Режим запиту розташування""";
 
   /// ```dart
   /// """
@@ -1591,22 +1608,24 @@ class DishConfigGrpcMessagesUk extends DishConfigGrpcMessages {
 """;
 
   /// ```dart
-  /// "Level dish mode"
+  /// "Режим вирівнювання"
   /// ```
-  String get level_dish_mode => """Level dish mode""";
+  String get level_dish_mode => """Режим вирівнювання""";
 
   /// ```dart
   /// """
   /// Можливі варіанти:
   ///
-  /// - **TILT_LIKE_NORMAL** - Тарілка нахиляється як зазвичай для відстеження супутників.
-  /// - **FORCE_LEVEL** - Тарілка примусово залишається рівною (горизонтально).
+  /// - **TILT_LIKE_NORMAL** - Автоматично (рекомендовано): тарілка сама націлюється для найкращої роботи.
+  /// - **FORCE_LEVEL** - Плоский: найкраще, якщо тарілку часто вмикають під час руху. Вона може бути
+  ///   не зовсім плоскою, щоб стікали сніг і дощ.
   /// """
   /// ```
   String get level_dish_mode__hint => """Можливі варіанти:
 
-- **TILT_LIKE_NORMAL** - Тарілка нахиляється як зазвичай для відстеження супутників.
-- **FORCE_LEVEL** - Тарілка примусово залишається рівною (горизонтально).
+- **TILT_LIKE_NORMAL** - Автоматично (рекомендовано): тарілка сама націлюється для найкращої роботи.
+- **FORCE_LEVEL** - Плоский: найкраще, якщо тарілку часто вмикають під час руху. Вона може бути
+  не зовсім плоскою, щоб стікали сніг і дощ.
 """;
 
   /// ```dart
@@ -1620,9 +1639,9 @@ class DishConfigGrpcMessagesUk extends DishConfigGrpcMessages {
   String get power_save_duration_minutes => """Power save duration minutes""";
 
   /// ```dart
-  /// "Power save mode"
+  /// "Режим сну"
   /// ```
-  String get power_save_mode => """Power save mode""";
+  String get power_save_mode => """Режим сну""";
 
   /// ```dart
   /// "Для Starlink можна налаштувати режим сну. Starlink не надає Інтернет і не топить сніг під час сну."
@@ -1636,10 +1655,10 @@ class DishConfigGrpcMessagesUk extends DishConfigGrpcMessages {
   String get swupdate_reboot_hour => """Час перезавантаження для оновлення""";
 
   /// ```dart
-  /// "Година за місцевим часом антени, коли вона перезавантажується, щоб встановити завантажені оновлення. Її можна вибрати в додатку Starlink; типово це близько 3:00."
+  /// "Тарілка перезавантажується, щоб встановити завантажені оновлення, у проміжку близько цієї години за місцевим часом антени. Її можна вибрати в додатку Starlink; типово це близько 3:00."
   /// ```
   String get swupdate_reboot_hour__hint =>
-      """Година за місцевим часом антени, коли вона перезавантажується, щоб встановити завантажені оновлення. Її можна вибрати в додатку Starlink; типово це близько 3:00.""";
+      """Тарілка перезавантажується, щоб встановити завантажені оновлення, у проміжку близько цієї години за місцевим часом антени. Її можна вибрати в додатку Starlink; типово це близько 3:00.""";
 
   /// ```dart
   /// "Автовимкнення після втрати зовнішнього живлення"
@@ -1861,6 +1880,23 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
   String get ulBandwidthRestrictedReason => """Обмеження швидкості (upload)""";
 
   /// ```dart
+  /// """
+  /// Чому тарілка обмежує швидкість у цьому напрямку. Можливі варіанти:
+  ///
+  /// - **NO_LIMIT** - Без обмежень.
+  /// - **OVERAGE_LIMIT** - Закінчився обсяг високошвидкісних даних.
+  /// - **LOW_SPEED_POLICY_LIMIT** - Тарифний план з низькою швидкістю.
+  /// """
+  /// ```
+  String get bandwidth_restricted__hint =>
+      """Чому тарілка обмежує швидкість у цьому напрямку. Можливі варіанти:
+
+- **NO_LIMIT** - Без обмежень.
+- **OVERAGE_LIMIT** - Закінчився обсяг високошвидкісних даних.
+- **LOW_SPEED_POLICY_LIMIT** - Тарифний план з низькою швидкістю.
+""";
+
+  /// ```dart
   /// "Сегмент облікового запису"
   /// ```
   String get account_shard => """Сегмент облікового запису""";
@@ -1905,24 +1941,24 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
       """Антена перевела радіо в режим очікування через недостатнє живлення, наприклад слабке джерело USB-C або низький заряд акумулятора. Значення виведено з назви поля.""";
 
   /// ```dart
-  /// "Downlink Throughput"
+  /// "Швидкість отримання"
   /// ```
-  String get downlink_throughput_bps => """Downlink Throughput""";
+  String get downlink_throughput_bps => """Швидкість отримання""";
 
   /// ```dart
-  /// "Uplink Throughput"
+  /// "Швидкість відправлення"
   /// ```
-  String get uplink_throughput_bps => """Uplink Throughput""";
+  String get uplink_throughput_bps => """Швидкість відправлення""";
 
   /// ```dart
-  /// "PoP ping drop rate"
+  /// "Втрати пінгу до PoP"
   /// ```
-  String get pop_ping_drop_rate => """PoP ping drop rate""";
+  String get pop_ping_drop_rate => """Втрати пінгу до PoP""";
 
   /// ```dart
-  /// "PoP ping затримка"
+  /// "Затримка пінгу до PoP, мс"
   /// ```
-  String get pop_ping_latency_ms => """PoP ping затримка""";
+  String get pop_ping_latency_ms => """Затримка пінгу до PoP, мс""";
 
   /// ```dart
   /// """
@@ -1961,9 +1997,9 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
       """Чи було надіслано команду складання. У складеному стані тарілка згортається для зберігання або транспортування.""";
 
   /// ```dart
-  /// "Азимут осі панелі, град"
+  /// "Азимут тарілки, град"
   /// ```
-  String get boresight_azimuth_deg => """Азимут осі панелі, град""";
+  String get boresight_azimuth_deg => """Азимут тарілки, град""";
 
   /// ```dart
   /// "Горизонтальний кут компасу, в якому наразі спрямована антенна панель тарілки, в градусах."
@@ -1972,9 +2008,9 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
       """Горизонтальний кут компасу, в якому наразі спрямована антенна панель тарілки, в градусах.""";
 
   /// ```dart
-  /// "Кут підйому панелі, град"
+  /// "Кут підйому тарілки, град"
   /// ```
-  String get boresight_elevation_deg => """Кут підйому панелі, град""";
+  String get boresight_elevation_deg => """Кут підйому тарілки, град""";
 
   /// ```dart
   /// "Вертикальний кут, під яким наразі спрямована антенна панель тарілки відносно горизонту, в градусах."
@@ -1986,6 +2022,12 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
   /// "Швидкість Ethernet, Mbps"
   /// ```
   String get eth_speed_mbps => """Швидкість Ethernet, Mbps""";
+
+  /// ```dart
+  /// "Швидкість з'єднання між тарілкою і роутером. Очікується 1000 Мбіт/с; нижча швидкість зазвичай означає пошкоджений кабель або роз'єм."
+  /// ```
+  String get eth_speed_mbps__hint =>
+      """Швидкість з'єднання між тарілкою і роутером. Очікується 1000 Мбіт/с; нижча швидкість зазвичай означає пошкоджений кабель або роз'єм.""";
 
   /// ```dart
   /// "Клас мобільності"
@@ -2159,7 +2201,8 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
   ///
   /// - **UNKNOWN_STATE**
   /// - **OKAY** - Сервіс працює нормально.
-  /// - **NO_ACTIVE_ACCOUNT** - Немає активного облікового запису Starlink для цієї тарілки.
+  /// - **NO_ACTIVE_ACCOUNT** - Немає активного облікового запису Starlink для цієї тарілки. В Україні
+  ///   це також може означати, що термінал не зареєстровано в органах державної влади.
   /// - **TOO_FAR_FROM_SERVICE_ADDRESS** - Тарілка занадто далеко від зареєстрованої адреси обслуговування.
   /// - **IN_OCEAN** - Розташування тарілки визначено як океан.
   /// - **BLOCKED_COUNTRY** - Сервіс Starlink недоступний у цій країні.
@@ -2167,10 +2210,11 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
   /// - **CELL_IS_DISABLED** - Стільник Starlink, що обслуговує цю зону, вимкнено.
   /// - **ROAM_RESTRICTED** - Роумінг обмежений для цього плану або місця.
   /// - **UNKNOWN_LOCATION** - Тарілка не може визначити своє місцезнаходження.
-  /// - **ACCOUNT_DISABLED** - Обліковий запис Starlink вимкнено.
+  /// - **ACCOUNT_DISABLED** - Обліковий запис Starlink вимкнено. В Україні це також може означати,
+  ///   що термінал не зареєстровано в органах державної влади.
   /// - **UNSUPPORTED_VERSION** - Версія прошивки тарілки більше не підтримується.
   /// - **MOVING_TOO_FAST_FOR_POLICY** - Тарілка рухається швидше, ніж дозволено планом обслуговування.
-  /// - **UNDER_AVIATION_FLYOVER_LIMITS** - Нижче авіаційних обмежень висоти прольоту.
+  /// - **UNDER_AVIATION_FLYOVER_LIMITS** - Нижче мінімальної висоти або швидкості для авіаційного обслуговування.
   /// - **BLOCKED_AREA** - Тарілка знаходиться в обмеженій або заблокованій зоні.
   /// - **OUTSIDE_HOME_REGION** - Обслуговування обмежено, оскільки тарілка перебуває поза домашнім регіоном.
   /// """
@@ -2179,7 +2223,8 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
 
 - **UNKNOWN_STATE**
 - **OKAY** - Сервіс працює нормально.
-- **NO_ACTIVE_ACCOUNT** - Немає активного облікового запису Starlink для цієї тарілки.
+- **NO_ACTIVE_ACCOUNT** - Немає активного облікового запису Starlink для цієї тарілки. В Україні
+  це також може означати, що термінал не зареєстровано в органах державної влади.
 - **TOO_FAR_FROM_SERVICE_ADDRESS** - Тарілка занадто далеко від зареєстрованої адреси обслуговування.
 - **IN_OCEAN** - Розташування тарілки визначено як океан.
 - **BLOCKED_COUNTRY** - Сервіс Starlink недоступний у цій країні.
@@ -2187,10 +2232,11 @@ class DishGetStatusGrpcMessagesUk extends DishGetStatusGrpcMessages {
 - **CELL_IS_DISABLED** - Стільник Starlink, що обслуговує цю зону, вимкнено.
 - **ROAM_RESTRICTED** - Роумінг обмежений для цього плану або місця.
 - **UNKNOWN_LOCATION** - Тарілка не може визначити своє місцезнаходження.
-- **ACCOUNT_DISABLED** - Обліковий запис Starlink вимкнено.
+- **ACCOUNT_DISABLED** - Обліковий запис Starlink вимкнено. В Україні це також може означати,
+  що термінал не зареєстровано в органах державної влади.
 - **UNSUPPORTED_VERSION** - Версія прошивки тарілки більше не підтримується.
 - **MOVING_TOO_FAST_FOR_POLICY** - Тарілка рухається швидше, ніж дозволено планом обслуговування.
-- **UNDER_AVIATION_FLYOVER_LIMITS** - Нижче авіаційних обмежень висоти прольоту.
+- **UNDER_AVIATION_FLYOVER_LIMITS** - Нижче мінімальної висоти або швидкості для авіаційного обслуговування.
 - **BLOCKED_AREA** - Тарілка знаходиться в обмеженій або заблокованій зоні.
 - **OUTSIDE_HOME_REGION** - Обслуговування обмежено, оскільки тарілка перебуває поза домашнім регіоном.
 """;
@@ -2279,15 +2325,14 @@ class AlignmentStatsGrpcMessagesUk extends AlignmentStatsGrpcMessages {
   String get tilt_angle_deg => """tilt_angle_deg""";
 
   /// ```dart
-  /// "Panel boresight Azimuth angle, deg"
+  /// "Азимут тарілки, град"
   /// ```
-  String get boresight_azimuth_deg => """Panel boresight Azimuth angle, deg""";
+  String get boresight_azimuth_deg => """Азимут тарілки, град""";
 
   /// ```dart
-  /// "Panel boresight Elevation angle, deg"
+  /// "Кут підйому тарілки, град"
   /// ```
-  String get boresight_elevation_deg =>
-      """Panel boresight Elevation angle, deg""";
+  String get boresight_elevation_deg => """Кут підйому тарілки, град""";
 
   /// ```dart
   /// "Attitude estimation state"
@@ -2320,10 +2365,9 @@ class AlignmentStatsGrpcMessagesUk extends AlignmentStatsGrpcMessages {
   String get attitude_uncertainty_deg => """Attitude uncertainty, deg""";
 
   /// ```dart
-  /// "Desired boresight Azimuth angle, deg"
+  /// "Цільовий азимут, град"
   /// ```
-  String get desired_boresight_azimuth_deg =>
-      """Desired boresight Azimuth angle, deg""";
+  String get desired_boresight_azimuth_deg => """Цільовий азимут, град""";
 
   /// ```dart
   /// "Цільовий горизонтальний напрямок, в якому тарілка повинна бути спрямована для оптимального зв'язку з супутниками, в градусах."
@@ -2332,10 +2376,10 @@ class AlignmentStatsGrpcMessagesUk extends AlignmentStatsGrpcMessages {
       """Цільовий горизонтальний напрямок, в якому тарілка повинна бути спрямована для оптимального зв'язку з супутниками, в градусах.""";
 
   /// ```dart
-  /// "Desired boresight Elevation angle, deg"
+  /// "Цільовий кут підйому, град"
   /// ```
   String get desired_boresight_elevation_deg =>
-      """Desired boresight Elevation angle, deg""";
+      """Цільовий кут підйому, град""";
 
   /// ```dart
   /// "Цільовий вертикальний кут, під яким тарілка повинна бути спрямована для оптимального зв'язку з супутниками, в градусах."
@@ -2821,9 +2865,9 @@ class WifiClientGrpcMessagesUk extends WifiClientGrpcMessages {
   String get tx_stats => """tx_stats""";
 
   /// ```dart
-  /// "Associated time, s"
+  /// "Час підключення, с"
   /// ```
-  String get associated_time_s => """Associated time, s""";
+  String get associated_time_s => """Час підключення, с""";
 
   /// ```dart
   /// "mode_str"
@@ -2856,9 +2900,9 @@ class WifiClientGrpcMessagesUk extends WifiClientGrpcMessages {
   String get upstream_mac_address => """upstream_mac_address""";
 
   /// ```dart
-  /// "Role"
+  /// "Роль"
   /// ```
-  String get role => """Role""";
+  String get role => """Роль""";
 
   /// ```dart
   /// "device_id"
@@ -2979,14 +3023,14 @@ class WifiClientGrpcMessagesUk extends WifiClientGrpcMessages {
   String get ipv6_addresses => """IPv6 адреси""";
 
   /// ```dart
-  /// "Received"
+  /// "Отримано"
   /// ```
-  String get x_rx_bytes => """Received""";
+  String get x_rx_bytes => """Отримано""";
 
   /// ```dart
-  /// "Transmitted"
+  /// "Передано"
   /// ```
-  String get x_tx_bytes => """Transmitted""";
+  String get x_tx_bytes => """Передано""";
 }
 
 class WifiGetStatusGrpcMessagesUk extends WifiGetStatusGrpcMessages {
@@ -2994,9 +3038,9 @@ class WifiGetStatusGrpcMessagesUk extends WifiGetStatusGrpcMessages {
   const WifiGetStatusGrpcMessagesUk(this._parent) : super(_parent);
 
   /// ```dart
-  /// "Captive portal enabled"
+  /// "Портал авторизації увімкнено"
   /// ```
-  String get captive_portal_enabled => """Captive portal enabled""";
+  String get captive_portal_enabled => """Портал авторизації увімкнено""";
 
   /// ```dart
   /// "Час після завантаження"
@@ -3019,14 +3063,20 @@ class WifiGetStatusGrpcMessagesUk extends WifiGetStatusGrpcMessages {
   String get ping_drop_rate => """Ping drop rate""";
 
   /// ```dart
-  /// "Ping latency, ms"
+  /// "Затримка пінгу в інтернет, мс"
   /// ```
-  String get ping_latency_ms => """Ping latency, ms""";
+  String get ping_latency_ms => """Затримка пінгу в інтернет, мс""";
 
   /// ```dart
-  /// "Aviation"
+  /// "Роутер пінгує інтернет багато разів на хвилину. Деяка втрата пінгів є нормою і не впливає на з'єднання."
   /// ```
-  String get is_aviation => """Aviation""";
+  String get ping__hint =>
+      """Роутер пінгує інтернет багато разів на хвилину. Деяка втрата пінгів є нормою і не впливає на з'єднання.""";
+
+  /// ```dart
+  /// "Авіаційний режим"
+  /// ```
+  String get is_aviation => """Авіаційний режим""";
 
   /// ```dart
   /// "Dish ping drop rate"
@@ -3034,9 +3084,15 @@ class WifiGetStatusGrpcMessagesUk extends WifiGetStatusGrpcMessages {
   String get dish_ping_drop_rate => """Dish ping drop rate""";
 
   /// ```dart
-  /// "Dish ping latency, ms"
+  /// "Затримка пінгу до тарілки, мс"
   /// ```
-  String get dish_ping_latency_ms => """Dish ping latency, ms""";
+  String get dish_ping_latency_ms => """Затримка пінгу до тарілки, мс""";
+
+  /// ```dart
+  /// "Пінги між роутером і тарілкою через кабель; у Starlink Mini - між вбудованим роутером і антеною. Високі значення вказують на проблему з кабелем або з'єднанням."
+  /// ```
+  String get dish_ping__hint =>
+      """Пінги між роутером і тарілкою через кабель; у Starlink Mini - між вбудованим роутером і антеною. Високі значення вказують на проблему з кабелем або з'єднанням.""";
 
   /// ```dart
   /// "PoP ping drop rate"
@@ -3044,14 +3100,14 @@ class WifiGetStatusGrpcMessagesUk extends WifiGetStatusGrpcMessages {
   String get pop_ping_drop_rate => """PoP ping drop rate""";
 
   /// ```dart
-  /// "PoP ping latency"
+  /// "Затримка пінгу до PoP, мс"
   /// ```
-  String get pop_ping_latency_ms => """PoP ping latency""";
+  String get pop_ping_latency_ms => """Затримка пінгу до PoP, мс""";
 
   /// ```dart
-  /// "Aviation conformed"
+  /// "Відповідає авіаційним вимогам"
   /// ```
-  String get is_aviation_conformed => """Aviation conformed""";
+  String get is_aviation_conformed => """Відповідає авіаційним вимогам""";
 
   /// ```dart
   /// "WAN IPv6"
@@ -3059,9 +3115,9 @@ class WifiGetStatusGrpcMessagesUk extends WifiGetStatusGrpcMessages {
   String get ipv6_wan_addresses => """WAN IPv6""";
 
   /// ```dart
-  /// "Dish ping drop rate, 5m"
+  /// "Втрати пінгу до тарілки, 5 хв"
   /// ```
-  String get dish_ping_drop_rate_5m => """Dish ping drop rate, 5m""";
+  String get dish_ping_drop_rate_5m => """Втрати пінгу до тарілки, 5 хв""";
 
   /// ```dart
   /// "has_client_index"
@@ -3154,22 +3210,22 @@ class ObstructionsMessagesUk extends ObstructionsMessages {
       """Карта відносно антени · компас недоступний""";
 
   /// ```dart
-  /// "Проєкція півночі угорі · карта відносно антени · приблизний компас"
+  /// "Приблизно північ угорі · карта відносно антени"
   /// ```
   String get dish_frame_oriented =>
-      """Проєкція півночі угорі · карта відносно антени · приблизний компас""";
+      """Приблизно північ угорі · карта відносно антени""";
 
   /// ```dart
-  /// "Компас і сектори — приблизні орієнтири за наданою орієнтацією антени. Вони не відновлюють попередні напрямки, якщо антена рухалася."
+  /// "Компас і сектори побудовано за азимутом антени, який вона повідомляє. Якщо антена рухалася або встановлена нестандартно (наприклад, повернута у власній площині), ці напрямки можуть бути неточними."
   /// ```
   String get dish_frame_hint =>
-      """Компас і сектори — приблизні орієнтири за наданою орієнтацією антени. Вони не відновлюють попередні напрямки, якщо антена рухалася.""";
+      """Компас і сектори побудовано за азимутом антени, який вона повідомляє. Якщо антена рухалася або встановлена нестандартно (наприклад, повернута у власній площині), ці напрямки можуть бути неточними.""";
 
   /// ```dart
-  /// "Проєкція півночі угорі · карта відносно антени"
+  /// "Приблизно північ угорі · карта відносно антени"
   /// ```
   String get dish_frame_oriented_short =>
-      """Проєкція півночі угорі · карта відносно антени""";
+      """Приблизно північ угорі · карта відносно антени""";
 
   /// ```dart
   /// "Біла стрілка — напрямок антени; золотиста пунктирна — цільовий. Коротша стрілка означає напрямок ближче до вертикалі; крапка — майже вертикальний. Недоступні напрямки приховано. Стрілки не показують положення супутників."
@@ -3575,10 +3631,10 @@ class ObstructionsMessagesUk extends ObstructionsMessages {
       """Карта заповнюється під час зв’язку антени із супутниками та продовжує оновлюватися. Початковий збір може тривати годинами; самі прогалини не свідчать про перешкоду.""";
 
   /// ```dart
-  /// "Проєкція півночі угорі · карта відносно антени · приблизний компас"
+  /// "Приблизно північ угорі · карта відносно антени"
   /// ```
   String get dish_frame_image =>
-      """Проєкція півночі угорі · карта відносно антени · приблизний компас""";
+      """Приблизно північ угорі · карта відносно антени""";
 
   /// ```dart
   /// "Біла стрілка — антена · золотиста пунктирна — ціль"
@@ -3810,9 +3866,900 @@ class SharingMessagesUk extends SharingMessages {
   String include_field(field) => """Включити $field до експорту""";
 }
 
+class DishAlertsMessagesUk extends DishAlertsMessages {
+  final MessagesUk _parent;
+  const DishAlertsMessagesUk(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Мотори заклинило"
+  /// ```
+  String get motors_stuck => """Мотори заклинило""";
+
+  /// ```dart
+  /// "Перевірте, чи нічого не заважає руху тарілки."
+  /// ```
+  String get motors_stuck__hint =>
+      """Перевірте, чи нічого не заважає руху тарілки.""";
+
+  /// ```dart
+  /// "Starlink перегрівся"
+  /// ```
+  String get thermal_shutdown => """Starlink перегрівся""";
+
+  /// ```dart
+  /// "Тарілка вимкнулася, щоб охолонути, і знову під'єднається, щойно охолоне."
+  /// ```
+  String get thermal_shutdown__hint =>
+      """Тарілка вимкнулася, щоб охолонути, і знову під'єднається, щойно охолоне.""";
+
+  /// ```dart
+  /// "Висока температура Starlink"
+  /// ```
+  String get thermal_throttle => """Висока температура Starlink""";
+
+  /// ```dart
+  /// "Тарілка гаряча і знижує продуктивність."
+  /// ```
+  String get thermal_throttle__hint =>
+      """Тарілка гаряча і знижує продуктивність.""";
+
+  /// ```dart
+  /// "Непередбачене місце розташування"
+  /// ```
+  String get unexpected_location => """Непередбачене місце розташування""";
+
+  /// ```dart
+  /// "Використовуйте тарілку за зареєстрованою адресою."
+  /// ```
+  String get unexpected_location__hint =>
+      """Використовуйте тарілку за зареєстрованою адресою.""";
+
+  /// ```dart
+  /// "Щогла не вертикальна"
+  /// ```
+  String get mast_not_near_vertical => """Щогла не вертикальна""";
+
+  /// ```dart
+  /// "Переконайтеся, що щоглу встановлено належним чином."
+  /// ```
+  String get mast_not_near_vertical__hint =>
+      """Переконайтеся, що щоглу встановлено належним чином.""";
+
+  /// ```dart
+  /// "Повільне Ethernet-з'єднання"
+  /// ```
+  String get slow_ethernet_speeds => """Повільне Ethernet-з'єднання""";
+
+  /// ```dart
+  /// "Ethernet-з'єднання тарілки повільніше за 1 Гбіт/с. З'єднання може бути нестабільним або повільним; перевірте кабель і роз'єми."
+  /// ```
+  String get slow_ethernet_speeds__hint =>
+      """Ethernet-з'єднання тарілки повільніше за 1 Гбіт/с. З'єднання може бути нестабільним або повільним; перевірте кабель і роз'єми.""";
+
+  /// ```dart
+  /// "Повільне Ethernet-з'єднання (100 Мбіт/с)"
+  /// ```
+  String get slow_ethernet_speeds_100 =>
+      """Повільне Ethernet-з'єднання (100 Мбіт/с)""";
+
+  /// ```dart
+  /// "Ethernet-з'єднання тарілки працює на 100 Мбіт/с або повільніше. З'єднання може бути нестабільним або повільним; перевірте кабель і роз'єми."
+  /// ```
+  String get slow_ethernet_speeds_100__hint =>
+      """Ethernet-з'єднання тарілки працює на 100 Мбіт/с або повільніше. З'єднання може бути нестабільним або повільним; перевірте кабель і роз'єми.""";
+
+  /// ```dart
+  /// "Готово до оновлення"
+  /// ```
+  String get install_pending => """Готово до оновлення""";
+
+  /// ```dart
+  /// "Оновлення програмного забезпечення готове і встановиться після перезавантаження."
+  /// ```
+  String get install_pending__hint =>
+      """Оновлення програмного забезпечення готове і встановиться після перезавантаження.""";
+
+  /// ```dart
+  /// "Нагрівання"
+  /// ```
+  String get is_heating => """Нагрівання""";
+
+  /// ```dart
+  /// "Тарілка нагрівається, щоб розтопити сніг."
+  /// ```
+  String get is_heating__hint =>
+      """Тарілка нагрівається, щоб розтопити сніг.""";
+
+  /// ```dart
+  /// "Блок живлення перегрівся"
+  /// ```
+  String get power_supply_thermal_throttle => """Блок живлення перегрівся""";
+
+  /// ```dart
+  /// "Starlink у режимі сну"
+  /// ```
+  String get is_power_save_idle => """Starlink у режимі сну""";
+
+  /// ```dart
+  /// "Тарілка спить за розкладом сну. Інтернету й танення снігу не буде, доки вона не прокинеться."
+  /// ```
+  String get is_power_save_idle__hint =>
+      """Тарілка спить за розкладом сну. Інтернету й танення снігу не буде, доки вона не прокинеться.""";
+
+  /// ```dart
+  /// "Застаріла телеметрія бімформера"
+  /// ```
+  String get dbf_telem_stale => """Застаріла телеметрія бімформера""";
+
+  /// ```dart
+  /// "Низький струм моторів"
+  /// ```
+  String get low_motor_current => """Низький струм моторів""";
+
+  /// ```dart
+  /// "Сигнал слабший за очікуваний"
+  /// ```
+  String get lower_signal_than_predicted => """Сигнал слабший за очікуваний""";
+
+  /// ```dart
+  /// "Карту перешкод скинуто"
+  /// ```
+  String get obstruction_map_reset => """Карту перешкод скинуто""";
+
+  /// ```dart
+  /// "Виявлено воду (тарілка)"
+  /// ```
+  String get dish_water_detected => """Виявлено воду (тарілка)""";
+
+  /// ```dart
+  /// "Виявлено воду (роутер)"
+  /// ```
+  String get router_water_detected => """Виявлено воду (роутер)""";
+
+  /// ```dart
+  /// "Повільний порт роутера UPSU"
+  /// ```
+  String get upsu_router_port_slow => """Повільний порт роутера UPSU""";
+
+  /// ```dart
+  /// "Немає Ethernet-з'єднання"
+  /// ```
+  String get no_ethernet_link => """Немає Ethernet-з'єднання""";
+
+  /// ```dart
+  /// "На кабелі до тарілки немає сигналу. Переконайтеся, що кабель надійно вставлено, пристрої під'єднано до живлення і кабель не пошкоджено."
+  /// ```
+  String get no_ethernet_link__hint =>
+      """На кабелі до тарілки немає сигналу. Переконайтеся, що кабель надійно вставлено, пристрої під'єднано до живлення і кабель не пошкоджено.""";
+}
+
+class RouterAlertsMessagesUk extends RouterAlertsMessages {
+  final MessagesUk _parent;
+  const RouterAlertsMessagesUk(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Роутер перегрівся"
+  /// ```
+  String get thermal_throttle => """Роутер перегрівся""";
+
+  /// ```dart
+  /// "Швидкість може бути нижчою за очікувану. Не ставте роутер під прямі сонячні промені."
+  /// ```
+  String get thermal_throttle__hint =>
+      """Швидкість може бути нижчою за очікувану. Не ставте роутер під прямі сонячні промені.""";
+
+  /// ```dart
+  /// "Готово до оновлення"
+  /// ```
+  String get install_pending => """Готово до оновлення""";
+
+  /// ```dart
+  /// "Оновлення програмного забезпечення готове і встановиться після перезавантаження."
+  /// ```
+  String get install_pending__hint =>
+      """Оновлення програмного забезпечення готове і встановиться після перезавантаження.""";
+
+  /// ```dart
+  /// "Щойно прошито (fused)"
+  /// ```
+  String get freshly_fused => """Щойно прошито (fused)""";
+
+  /// ```dart
+  /// "Повільне LAN-з'єднання (10 Мбіт/с)"
+  /// ```
+  String get lan_eth_slow_link_10 => """Повільне LAN-з'єднання (10 Мбіт/с)""";
+
+  /// ```dart
+  /// "Повільне LAN-з'єднання (100 Мбіт/с)"
+  /// ```
+  String get lan_eth_slow_link_100 => """Повільне LAN-з'єднання (100 Мбіт/с)""";
+
+  /// ```dart
+  /// "Погане кабельне з'єднання"
+  /// ```
+  String get wan_eth_poor_connection => """Погане кабельне з'єднання""";
+
+  /// ```dart
+  /// "Кабель до тарілки має погане з'єднання. Інтернет може бути нестабільним або дуже повільним."
+  /// ```
+  String get wan_eth_poor_connection__hint =>
+      """Кабель до тарілки має погане з'єднання. Інтернет може бути нестабільним або дуже повільним.""";
+
+  /// ```dart
+  /// "Mesh часто змінюється"
+  /// ```
+  String get mesh_topology_changing_often => """Mesh часто змінюється""";
+
+  /// ```dart
+  /// "Ненадійне mesh-з'єднання"
+  /// ```
+  String get mesh_unreliable_backhaul => """Ненадійне mesh-з'єднання""";
+
+  /// ```dart
+  /// "Зв'язок mesh-вузла з основним роутером ненадійний. Перемістіть вузол ближче до основного роутера."
+  /// ```
+  String get mesh_unreliable_backhaul__hint =>
+      """Зв'язок mesh-вузла з основним роутером ненадійний. Перемістіть вузол ближче до основного роутера.""";
+
+  /// ```dart
+  /// "Немає процесу RADIUS"
+  /// ```
+  String get radius_missing_process => """Немає процесу RADIUS""";
+
+  /// ```dart
+  /// "Апаратна проблема роутера"
+  /// ```
+  String get eth_switch_error => """Апаратна проблема роутера""";
+
+  /// ```dart
+  /// "Схоже, всередині роутера виникла проблема зі зв'язком."
+  /// ```
+  String get eth_switch_error__hint =>
+      """Схоже, всередині роутера виникла проблема зі зв'язком.""";
+
+  /// ```dart
+  /// "Тарілка недоступна через PoE"
+  /// ```
+  String get poe_on_dish_unreachable => """Тарілка недоступна через PoE""";
+
+  /// ```dart
+  /// "Запобіжник PoE перегорів"
+  /// ```
+  String get poe_fuse_blown => """Запобіжник PoE перегорів""";
+
+  /// ```dart
+  /// "Перевантаження PoE за струмом"
+  /// ```
+  String get poe_router_overcurrent => """Перевантаження PoE за струмом""";
+
+  /// ```dart
+  /// "PoE вимкнено, струм номінальний"
+  /// ```
+  String get poe_off_current_nominal => """PoE вимкнено, струм номінальний""";
+
+  /// ```dart
+  /// "Завищена вхідна напруга PoE"
+  /// ```
+  String get poe_vin_overvoltage => """Завищена вхідна напруга PoE""";
+
+  /// ```dart
+  /// "Занижена вхідна напруга PoE"
+  /// ```
+  String get poe_vin_undervoltage => """Занижена вхідна напруга PoE""";
+
+  /// ```dart
+  /// "Великі втрати пінгу по кабелю"
+  /// ```
+  String get high_cable_ping_drop_rate => """Великі втрати пінгу по кабелю""";
+
+  /// ```dart
+  /// "Багато пінгів між роутером і тарілкою втрачається. Перевірте кабель і роз'єми."
+  /// ```
+  String get high_cable_ping_drop_rate__hint =>
+      """Багато пінгів між роутером і тарілкою втрачається. Перевірте кабель і роз'єми.""";
+
+  /// ```dart
+  /// "Sandbox вимкнено"
+  /// ```
+  String get sandbox_disabled => """Sandbox вимкнено""";
+
+  /// ```dart
+  /// "Вимкнено, поки не в польоті"
+  /// ```
+  String get only_overflight_blocked => """Вимкнено, поки не в польоті""";
+
+  /// ```dart
+  /// "У цьому регіоні Starlink вимкнено, поки літак не в польоті."
+  /// ```
+  String get only_overflight_blocked__hint =>
+      """У цьому регіоні Starlink вимкнено, поки літак не в польоті.""";
+
+  /// ```dart
+  /// "Мережу вимкнено"
+  /// ```
+  String get offline_networks_disabled => """Мережу вимкнено""";
+
+  /// ```dart
+  /// "Принаймні одну мережу Wi-Fi вимкнено, бо роутер не під'єднаний до інтернету."
+  /// ```
+  String get offline_networks_disabled__hint =>
+      """Принаймні одну мережу Wi-Fi вимкнено, бо роутер не під'єднаний до інтернету.""";
+
+  /// ```dart
+  /// "Дротовий mesh не через WAN-порт"
+  /// ```
+  String get wired_mesh_not_using_wan_iface =>
+      """Дротовий mesh не через WAN-порт""";
+}
+
+class EventsMessagesUk extends EventsMessages {
+  final MessagesUk _parent;
+  const EventsMessagesUk(this._parent) : super(_parent);
+
+  /// ```dart
+  /// "Невідома подія"
+  /// ```
+  String get unknown => """Невідома подія""";
+
+  /// ```dart
+  /// "Обладнання повідомило про подію, яку не вдалося класифікувати."
+  /// ```
+  String get unknown__hint =>
+      """Обладнання повідомило про подію, яку не вдалося класифікувати.""";
+
+  /// ```dart
+  /// "Невідомий збій"
+  /// ```
+  String get outage_unknown => """Невідомий збій""";
+
+  /// ```dart
+  /// "Збій з невідомої причини."
+  /// ```
+  String get outage_unknown__hint => """Збій з невідомої причини.""";
+
+  /// ```dart
+  /// "Завантаження Starlink"
+  /// ```
+  String get outage_booting => """Завантаження Starlink""";
+
+  /// ```dart
+  /// "Тарілку увімкнено. Зв'язку не буде, доки вона не з'єднається із супутниками."
+  /// ```
+  String get outage_booting__hint =>
+      """Тарілку увімкнено. Зв'язку не буде, доки вона не з'єднається із супутниками.""";
+
+  /// ```dart
+  /// "Складено"
+  /// ```
+  String get outage_stowed => """Складено""";
+
+  /// ```dart
+  /// "Тарілка була в складеному стані."
+  /// ```
+  String get outage_stowed__hint => """Тарілка була в складеному стані.""";
+
+  /// ```dart
+  /// "Вимкнення через перегрів"
+  /// ```
+  String get outage_thermal_shutdown => """Вимкнення через перегрів""";
+
+  /// ```dart
+  /// "Тарілка перегрілася і вимкнулася, щоб запобігти пошкодженню обладнання."
+  /// ```
+  String get outage_thermal_shutdown__hint =>
+      """Тарілка перегрілася і вимкнулася, щоб запобігти пошкодженню обладнання.""";
+
+  /// ```dart
+  /// "Немає розкладу"
+  /// ```
+  String get outage_no_schedule => """Немає розкладу""";
+
+  /// ```dart
+  /// "Тарілці знадобилося більше часу, ніж очікувалося, щоб отримати налаштування від мережі Starlink."
+  /// ```
+  String get outage_no_schedule__hint =>
+      """Тарілці знадобилося більше часу, ніж очікувалося, щоб отримати налаштування від мережі Starlink.""";
+
+  /// ```dart
+  /// "Немає доступних супутників"
+  /// ```
+  String get outage_no_sats => """Немає доступних супутників""";
+
+  /// ```dart
+  /// "Не було доступних супутників для зв'язку."
+  /// ```
+  String get outage_no_sats__hint =>
+      """Не було доступних супутників для зв'язку.""";
+
+  /// ```dart
+  /// "Перешкоди"
+  /// ```
+  String get outage_obstructed => """Перешкоди""";
+
+  /// ```dart
+  /// "Дерево, стовп, дах чи інший об'єкт закрив огляд супутників. Starlink потрібен вільний огляд неба."
+  /// ```
+  String get outage_obstructed__hint =>
+      """Дерево, стовп, дах чи інший об'єкт закрив огляд супутників. Starlink потрібен вільний огляд неба.""";
+
+  /// ```dart
+  /// "Не вдалося зв'язатися із супутником"
+  /// ```
+  String get outage_no_downlink => """Не вдалося зв'язатися із супутником""";
+
+  /// ```dart
+  /// "Тарілка не змогла встановити зв'язок із супутником. Причини: тимчасові перешкоди, негода або проблеми із супутником."
+  /// ```
+  String get outage_no_downlink__hint =>
+      """Тарілка не змогла встановити зв'язок із супутником. Причини: тимчасові перешкоди, негода або проблеми із супутником.""";
+
+  /// ```dart
+  /// "Переривання з'єднання"
+  /// ```
+  String get outage_no_pings => """Переривання з'єднання""";
+
+  /// ```dart
+  /// "Втрачено з'єднання з інтернет-шлюзом. Короткі переривання зазвичай непомітні."
+  /// ```
+  String get outage_no_pings__hint =>
+      """Втрачено з'єднання з інтернет-шлюзом. Короткі переривання зазвичай непомітні.""";
+
+  /// ```dart
+  /// "Режим сну"
+  /// ```
+  String get outage_sleeping => """Режим сну""";
+
+  /// ```dart
+  /// "Тарілка спала за розкладом сну."
+  /// ```
+  String get outage_sleeping__hint => """Тарілка спала за розкладом сну.""";
+
+  /// ```dart
+  /// "Рух заборонено"
+  /// ```
+  String get outage_moving_while_not_allowed => """Рух заборонено""";
+
+  /// ```dart
+  /// "Тарілка рухалася швидше, ніж дозволяє тарифний план, тому обслуговування обмежено."
+  /// ```
+  String get outage_moving_while_not_allowed__hint =>
+      """Тарілка рухалася швидше, ніж дозволяє тарифний план, тому обслуговування обмежено.""";
+
+  /// ```dart
+  /// "Великі втрати пакетів (downlink)"
+  /// ```
+  String get high_downlink_packet_loss =>
+      """Великі втрати пакетів (downlink)""";
+
+  /// ```dart
+  /// "Скидання роутера до заводських"
+  /// ```
+  String get router_factory_reset => """Скидання роутера до заводських""";
+
+  /// ```dart
+  /// "Налаштування роутера скинуто до заводських."
+  /// ```
+  String get router_factory_reset__hint =>
+      """Налаштування роутера скинуто до заводських.""";
+
+  /// ```dart
+  /// "Роутер перезавантажено"
+  /// ```
+  String get router_reboot => """Роутер перезавантажено""";
+
+  /// ```dart
+  /// "Роутер було перезавантажено."
+  /// ```
+  String get router_reboot__hint => """Роутер було перезавантажено.""";
+
+  /// ```dart
+  /// "Роутер увімкнено"
+  /// ```
+  String get router_power_cycle => """Роутер увімкнено""";
+
+  /// ```dart
+  /// "Роутер увімкнувся."
+  /// ```
+  String get router_power_cycle__hint => """Роутер увімкнувся.""";
+
+  /// ```dart
+  /// "Налаштування роутера змінено"
+  /// ```
+  String get router_config_update => """Налаштування роутера змінено""";
+
+  /// ```dart
+  /// "Налаштування роутера оновлено. Це могло ненадовго вплинути на пристрої в мережі."
+  /// ```
+  String get router_config_update__hint =>
+      """Налаштування роутера оновлено. Це могло ненадовго вплинути на пристрої в мережі.""";
+
+  /// ```dart
+  /// "Оновлення ПЗ роутера"
+  /// ```
+  String get router_software_update => """Оновлення ПЗ роутера""";
+
+  /// ```dart
+  /// "Роутер встановив оновлення програмного забезпечення і перезавантажився."
+  /// ```
+  String get router_software_update__hint =>
+      """Роутер встановив оновлення програмного забезпечення і перезавантажився.""";
+
+  /// ```dart
+  /// "Роутер перегрівся"
+  /// ```
+  String get router_thermal_throttled => """Роутер перегрівся""";
+
+  /// ```dart
+  /// "Роутер перегрівся і сповільнився. Не ставте його під прямі сонячні промені."
+  /// ```
+  String get router_thermal_throttled__hint =>
+      """Роутер перегрівся і сповільнився. Не ставте його під прямі сонячні промені.""";
+
+  /// ```dart
+  /// "Пошук супутників"
+  /// ```
+  String get outage_sky_search => """Пошук супутників""";
+
+  /// ```dart
+  /// "Тарілка шукала супутники для під'єднання."
+  /// ```
+  String get outage_sky_search__hint =>
+      """Тарілка шукала супутники для під'єднання.""";
+
+  /// ```dart
+  /// "Перезавантаження через налаштування"
+  /// ```
+  String get router_reboot_config_update =>
+      """Перезавантаження через налаштування""";
+
+  /// ```dart
+  /// "Публічну IP змінено"
+  /// ```
+  String get router_public_ipv4_change => """Публічну IP змінено""";
+
+  /// ```dart
+  /// "Публічна IP-адреса змінилася. Деякі застосунки могли ненадовго перерватися."
+  /// ```
+  String get router_public_ipv4_change__hint =>
+      """Публічна IP-адреса змінилася. Деякі застосунки могли ненадовго перерватися.""";
+
+  /// ```dart
+  /// "Перешкоди через погоду"
+  /// ```
+  String get ut_alert_rain_snr_persistently_low => """Перешкоди через погоду""";
+
+  /// ```dart
+  /// "Негода погіршила якість сигналу. Можливі зниження швидкості та короткі перебої."
+  /// ```
+  String get ut_alert_rain_snr_persistently_low__hint =>
+      """Негода погіршила якість сигналу. Можливі зниження швидкості та короткі перебої.""";
+
+  /// ```dart
+  /// "Кабель від'єднано"
+  /// ```
+  String get ut_alert_eth_no_link => """Кабель від'єднано""";
+
+  /// ```dart
+  /// "На кабелі до тарілки немає сигналу. Переконайтеся, що кабель надійно вставлено, пристрої під'єднано до живлення і кабель не пошкоджено."
+  /// ```
+  String get ut_alert_eth_no_link__hint =>
+      """На кабелі до тарілки немає сигналу. Переконайтеся, що кабель надійно вставлено, пристрої під'єднано до живлення і кабель не пошкоджено.""";
+
+  /// ```dart
+  /// "Повільне Ethernet-з'єднання"
+  /// ```
+  String get ut_alert_eth_slow_link => """Повільне Ethernet-з'єднання""";
+
+  /// ```dart
+  /// "З'єднання між роутером і тарілкою погіршилося. Перевірте, чи кабель надійно вставлено і не пошкоджено."
+  /// ```
+  String get ut_alert_eth_slow_link__hint =>
+      """З'єднання між роутером і тарілкою погіршилося. Перевірте, чи кабель надійно вставлено і не пошкоджено.""";
+
+  /// ```dart
+  /// "Повільне Ethernet-з'єднання (100 Мбіт/с)"
+  /// ```
+  String get ut_alert_eth_slow_link_100 =>
+      """Повільне Ethernet-з'єднання (100 Мбіт/с)""";
+
+  /// ```dart
+  /// "З'єднання між роутером і тарілкою погіршилося. Перевірте, чи кабель надійно вставлено і не пошкоджено."
+  /// ```
+  String get ut_alert_eth_slow_link_100__hint =>
+      """З'єднання між роутером і тарілкою погіршилося. Перевірте, чи кабель надійно вставлено і не пошкоджено.""";
+
+  /// ```dart
+  /// "Втрати пінгу до PoP (IPv4)"
+  /// ```
+  String get router_pop_ipv4_ping_drop => """Втрати пінгу до PoP (IPv4)""";
+
+  /// ```dart
+  /// "Втрати пінгу до PoP (IPv6)"
+  /// ```
+  String get router_pop_ipv6_ping_drop => """Втрати пінгу до PoP (IPv6)""";
+
+  /// ```dart
+  /// "Великі втрати пакетів на пристрої"
+  /// ```
+  String get router_lan_eth_high_packet_loss =>
+      """Великі втрати пакетів на пристрої""";
+
+  /// ```dart
+  /// "Дротові пристрої в мережі мали великі втрати пакетів, можливо, через поганий кабель між роутером і пристроєм."
+  /// ```
+  String get router_lan_eth_high_packet_loss__hint =>
+      """Дротові пристрої в мережі мали великі втрати пакетів, можливо, через поганий кабель між роутером і пристроєм.""";
+
+  /// ```dart
+  /// "Великі втрати пакетів до тарілки"
+  /// ```
+  String get router_wan_eth_high_packet_loss =>
+      """Великі втрати пакетів до тарілки""";
+
+  /// ```dart
+  /// "Великі втрати пакетів на кабелі від роутера до тарілки."
+  /// ```
+  String get router_wan_eth_high_packet_loss__hint =>
+      """Великі втрати пакетів на кабелі від роутера до тарілки.""";
+
+  /// ```dart
+  /// "Збій DHCP-сервера"
+  /// ```
+  String get router_dhcp_server_fail_to_start => """Збій DHCP-сервера""";
+
+  /// ```dart
+  /// "Роутер не міг видавати IP-адреси пристроям. Перезавантаження роутера має це виправити."
+  /// ```
+  String get router_dhcp_server_fail_to_start__hint =>
+      """Роутер не міг видавати IP-адреси пристроям. Перезавантаження роутера має це виправити.""";
+
+  /// ```dart
+  /// "Закінчилися DHCP-адреси"
+  /// ```
+  String get router_dhcp_server_exhausted => """Закінчилися DHCP-адреси""";
+
+  /// ```dart
+  /// "У роутера закінчилися IP-адреси для нових пристроїв. Перезавантаження роутера має це виправити."
+  /// ```
+  String get router_dhcp_server_exhausted__hint =>
+      """У роутера закінчилися IP-адреси для нових пристроїв. Перезавантаження роутера має це виправити.""";
+
+  /// ```dart
+  /// "Збій DNS-сервера (IPv4)"
+  /// ```
+  String get router_dns_ipv4_server_fail_to_start =>
+      """Збій DNS-сервера (IPv4)""";
+
+  /// ```dart
+  /// "Без нього пристрої не можуть вийти в інтернет. Перезавантаження роутера має це виправити."
+  /// ```
+  String get router_dns_ipv4_server_fail_to_start__hint =>
+      """Без нього пристрої не можуть вийти в інтернет. Перезавантаження роутера має це виправити.""";
+
+  /// ```dart
+  /// "Збій DNS-сервера (IPv6)"
+  /// ```
+  String get router_dns_ipv6_server_fail_to_start =>
+      """Збій DNS-сервера (IPv6)""";
+
+  /// ```dart
+  /// "Без нього пристрої не можуть вийти в інтернет. Перезавантаження роутера має це виправити."
+  /// ```
+  String get router_dns_ipv6_server_fail_to_start__hint =>
+      """Без нього пристрої не можуть вийти в інтернет. Перезавантаження роутера має це виправити.""";
+
+  /// ```dart
+  /// "Власний DNS заборонено"
+  /// ```
+  String get router_set_custom_dns_disallowed => """Власний DNS заборонено""";
+
+  /// ```dart
+  /// "Власний DNS дозволено"
+  /// ```
+  String get router_set_custom_dns_allowed => """Власний DNS дозволено""";
+
+  /// ```dart
+  /// "Досягнуто ліміту пристроїв Wi-Fi"
+  /// ```
+  String get router_max_wireless_clients =>
+      """Досягнуто ліміту пристроїв Wi-Fi""";
+
+  /// ```dart
+  /// "Досягнуто ліміту пристроїв 5 ГГц (high)"
+  /// ```
+  String get router_max_5ghigh_wireless_clients =>
+      """Досягнуто ліміту пристроїв 5 ГГц (high)""";
+
+  /// ```dart
+  /// "Mesh часто змінюється"
+  /// ```
+  String get router_mesh_topology_changing_often => """Mesh часто змінюється""";
+
+  /// ```dart
+  /// "Забагато з'єднань"
+  /// ```
+  String get router_conntrack_full => """Забагато з'єднань""";
+
+  /// ```dart
+  /// "Роутер досяг ліміту відстежуваних з'єднань. З'єднання можуть обриватися або сповільнюватися, доки їх кількість не зменшиться."
+  /// ```
+  String get router_conntrack_full__hint =>
+      """Роутер досяг ліміту відстежуваних з'єднань. З'єднання можуть обриватися або сповільнюватися, доки їх кількість не зменшиться.""";
+
+  /// ```dart
+  /// "Втрати пінгу до тарілки"
+  /// ```
+  String get router_dish_ping_drop => """Втрати пінгу до тарілки""";
+
+  /// ```dart
+  /// "Пінги між роутером і тарілкою втрачалися."
+  /// ```
+  String get router_dish_ping_drop__hint =>
+      """Пінги між роутером і тарілкою втрачалися.""";
+
+  /// ```dart
+  /// "Тарілка в LAN-порту"
+  /// ```
+  String get router_ut_connected_to_lan => """Тарілка в LAN-порту""";
+
+  /// ```dart
+  /// "Пристрій часто перепідключається"
+  /// ```
+  String get client_reconnecting_often =>
+      """Пристрій часто перепідключається""";
+
+  /// ```dart
+  /// "Пристрій неодноразово від'єднувався, зазвичай через слабкий сигнал. Перемістіть його ближче до роутера."
+  /// ```
+  String get client_reconnecting_often__hint =>
+      """Пристрій неодноразово від'єднувався, зазвичай через слабкий сигнал. Перемістіть його ближче до роутера.""";
+
+  /// ```dart
+  /// "Пристрій змінив діапазон Wi-Fi"
+  /// ```
+  String get client_switching_band => """Пристрій змінив діапазон Wi-Fi""";
+
+  /// ```dart
+  /// "Звичайна оптимізація Wi-Fi, але може спричинити коротке переривання."
+  /// ```
+  String get client_switching_band__hint =>
+      """Звичайна оптимізація Wi-Fi, але може спричинити коротке переривання.""";
+
+  /// ```dart
+  /// "Пристрій перемикається між вузлами"
+  /// ```
+  String get client_switching_upstream_mac =>
+      """Пристрій перемикається між вузлами""";
+
+  /// ```dart
+  /// "Пристрій перемкнувся на інший роутер або mesh-вузол. Це нормально, але може спричинити коротке переривання."
+  /// ```
+  String get client_switching_upstream_mac__hint =>
+      """Пристрій перемкнувся на інший роутер або mesh-вузол. Це нормально, але може спричинити коротке переривання.""";
+
+  /// ```dart
+  /// "Mesh-з'єднання змінюється"
+  /// ```
+  String get router_mesh_connection_changing => """Mesh-з'єднання змінюється""";
+
+  /// ```dart
+  /// "Слабке mesh-з'єднання"
+  /// ```
+  String get mesh_backhaul_low_phy => """Слабке mesh-з'єднання""";
+
+  /// ```dart
+  /// "Mesh-вузол має слабкий зв'язок з основним роутером. Перемістіть його ближче або зменште перешкоди між ними."
+  /// ```
+  String get mesh_backhaul_low_phy__hint =>
+      """Mesh-вузол має слабкий зв'язок з основним роутером. Перемістіть його ближче або зменште перешкоди між ними.""";
+
+  /// ```dart
+  /// "Сильні перешкоди Wi-Fi"
+  /// ```
+  String get router_high_overlapping_bss => """Сильні перешкоди Wi-Fi""";
+
+  /// ```dart
+  /// "Сусідні мережі Wi-Fi використовують ті самі канали. Може допомогти зміна розташування роутера."
+  /// ```
+  String get router_high_overlapping_bss__hint =>
+      """Сусідні мережі Wi-Fi використовують ті самі канали. Може допомогти зміна розташування роутера.""";
+
+  /// ```dart
+  /// "Пристрій відкрив забагато з'єднань"
+  /// ```
+  String get client_excessive_network_connections =>
+      """Пристрій відкрив забагато з'єднань""";
+
+  /// ```dart
+  /// "Пристрій відкрив надто багато з'єднань, наприклад, через пірингові програми чи шкідливе ПЗ. Це може перевантажити роутер."
+  /// ```
+  String get client_excessive_network_connections__hint =>
+      """Пристрій відкрив надто багато з'єднань, наприклад, через пірингові програми чи шкідливе ПЗ. Це може перевантажити роутер.""";
+
+  /// ```dart
+  /// "Повільне з'єднання дротового пристрою"
+  /// ```
+  String get router_lan_eth_low_speed =>
+      """Повільне з'єднання дротового пристрою""";
+
+  /// ```dart
+  /// "Радіо вимкнено"
+  /// ```
+  String get outage_inhibit_rf => """Радіо вимкнено""";
+
+  /// ```dart
+  /// "Фазовану решітку тарілки вимкнено вручну (Inhibit RF)."
+  /// ```
+  String get outage_inhibit_rf__hint =>
+      """Фазовану решітку тарілки вимкнено вручну (Inhibit RF).""";
+
+  /// ```dart
+  /// "Нестабільне mesh-з'єднання"
+  /// ```
+  String get router_mesh_backhaul_flapping => """Нестабільне mesh-з'єднання""";
+
+  /// ```dart
+  /// "Зв'язок mesh-вузла з основним роутером нестабільний. Перезавантажте вузол або перемістіть його ближче."
+  /// ```
+  String get router_mesh_backhaul_flapping__hint =>
+      """Зв'язок mesh-вузла з основним роутером нестабільний. Перезавантажте вузол або перемістіть його ближче.""";
+
+  /// ```dart
+  /// "Повідомлено про проблему"
+  /// ```
+  String get ut_alert_user_reported_issue => """Повідомлено про проблему""";
+
+  /// ```dart
+  /// "Про проблему повідомили із застосунку Starlink."
+  /// ```
+  String get ut_alert_user_reported_issue__hint =>
+      """Про проблему повідомили із застосунку Starlink.""";
+
+  /// ```dart
+  /// "WAN-порт роутера не працює"
+  /// ```
+  String get router_wan_eth_down_fdir => """WAN-порт роутера не працює""";
+
+  /// ```dart
+  /// "Екстремальна температура акумулятора"
+  /// ```
+  String get ut_alert_battery_near_temp_shutdown =>
+      """Екстремальна температура акумулятора""";
+
+  /// ```dart
+  /// "Акумулятор наблизився до температурної межі; тарілка може вимкнутися, щоб захистити його. Уникайте прямого сонця та сильного холоду."
+  /// ```
+  String get ut_alert_battery_near_temp_shutdown__hint =>
+      """Акумулятор наблизився до температурної межі; тарілка може вимкнутися, щоб захистити його. Уникайте прямого сонця та сильного холоду.""";
+
+  /// ```dart
+  /// "Акумулятор не заряджається"
+  /// ```
+  String get ut_alert_battery_temp_charging_disabled =>
+      """Акумулятор не заряджається""";
+
+  /// ```dart
+  /// "Температура акумулятора поза межами діапазону заряджання. Заряджання відновиться, коли вона повернеться до норми."
+  /// ```
+  String get ut_alert_battery_temp_charging_disabled__hint =>
+      """Температура акумулятора поза межами діапазону заряджання. Заряджання відновиться, коли вона повернеться до норми.""";
+
+  /// ```dart
+  /// "Акумулятор заряджається повільно"
+  /// ```
+  String get ut_alert_battery_temp_charging_capped =>
+      """Акумулятор заряджається повільно""";
+
+  /// ```dart
+  /// "Заряджання сповільнено, щоб захистити акумулятор від високої температури."
+  /// ```
+  String get ut_alert_battery_temp_charging_capped__hint =>
+      """Заряджання сповільнено, щоб захистити акумулятор від високої температури.""";
+}
+
 Map<String, String> get messagesUkMap => {
   """general.lang""": """Українська""",
-  """general.app_name""": """Star Debug""",
+  """general.app_name""": """StarDebug""",
   """general.language""": """Мова""",
   """general.close""": """Закрити""",
   """general.cancel""": """Скасувати""",
@@ -3857,7 +4804,7 @@ Map<String, String> get messagesUkMap => {
   """general.inhibit_gps""": """Ігнорувати GPS""",
   """general.uninhibit_gps""": """Довіряти GPS""",
   """general.dump_created_time""": """Час створення дампу""",
-  """general.no_alerts""": """Немає попередженнь""",
+  """general.no_alerts""": """Немає попереджень""",
   """general.confirmation""": """Підтвердження""",
   """general.just_now""": """Щойно""",
   """general.should_not_be_empty""": """Має бути заповненим""",
@@ -3883,23 +4830,20 @@ Map<String, String> get messagesUkMap => {
   """settings.auto_store_dish_log_sub""":
       """Автоматично зберігати знімки з Starlink Live в Мої Старлінки""",
   """valkyrie.valkyrie_check""": """Перевірка від Valkyrie""",
-  """valkyrie.valkyrie_check_sub""":
-      """Перевіряє SSID роутера на наявність в базах від Valkyrie""",
+  """valkyrie.valkyrie_check_sub""": """Перевіряє BSSID роутера (MAC-адресу бездротового інтерфейсу) в базах Valkyrie.""",
   """valkyrie.found""": """Знайдено""",
   """valkyrie.not_found""": """Не знайдено""",
-  """valkyrie.hint""": """Перевіряє, чи BSSID (MAC-адреса бездротового інтерфейсу) маршрутизатора знайдена в базах даних від Valkyrie.
+  """valkyrie.hint""": """Перевіряє, чи є BSSID роутера (MAC-адреса бездротового інтерфейсу) в базах Valkyrie.
 
-Можливі варіанти:
+  - **Знайдено** - розташування роутера може бути видно в інтернеті.
+  - **Не знайдено** - BSSID немає в базі, принаймні поки що.
 
- - **Знайдено** - BSSID знайдена в базі даних Valkyrie. Це означає, що місцезнаходження роутера може бути опубліковане в Інтернеті.
- - **Не знайдено** - BSSID не знайдено в базі даних Valkyrie ... принаймні поки що.
-
-У будь-якому випадку, рекомендовано регулярно змінювати BSSID у роутерів, для яких безпека є важливою.
-Якщо цього не робити, можливо, це допоможе виявити місцезнаходження підключених пристроїв.
-Крім того, у випадку рухомого маршрутизатора, можна прослідкувати його маршрут.
+Відомий BSSID може видати, де знаходяться підключені пристрої, а також маршрут рухомого роутера.
+Якщо безпека важлива, змінюйте його регулярно: приблизно з січня 2023 року після скидання
+до заводських налаштувань роутер отримує новий випадковий BSSID.
 """,
   """wifi.setup""": """Налаштувати""",
-  """wifi.setup_wifi""": """Налаштувати Wifi""",
+  """wifi.setup_wifi""": """Налаштувати Wi-Fi""",
   """wifi.network_name""": """Назва мережі""",
   """wifi.password""": """Пароль""",
   """wifi.skip""": """Пропустити""",
@@ -3909,12 +4853,12 @@ Map<String, String> get messagesUkMap => {
   """wifi.keep_default_wifi_settings""": """STARLINK/без пароля""",
   """wifi.enable_bypass_mode""": """Увімкнути режим Bypass""",
   """wifi.setup_default""": """Ви вирішили залишити назву мережі за замовчуванням "STARLINK" і без пароля. Вірно?""",
-  """wifi.setup_bypass""": """Ви обрали активувати mypass mode. Роутер буде недоступний в цьому режимі аж до наступного апаратного скидання. Підтвердити?""",
+  """wifi.setup_bypass""": """Ви обрали режим bypass. У цьому режимі роутер буде недоступний до скидання до заводських налаштувань. Підтвердити?""",
   """wifi.more_8_chars""": """8 символів або більше""",
   """live.starlink_live""": """Starlink Live""",
   """live.check_update""": """Перевірити оновлення""",
   """live.outages""": """Відключення""",
-  """live.event_logs""": """Лог події""",
+  """live.event_logs""": """Журнал подій""",
   """live.event_device_id""": """ID пристрою""",
   """live.event_band""": """Діапазон""",
   """live.event_repeater_id""": """ID ретранслятора""",
@@ -3951,48 +4895,45 @@ Map<String, String> get messagesUkMap => {
   """tabs.app.platform_os""": """Операційна система платформи""",
   """tabs.app.platform_os_version""": """Версія операційної системи""",
   """tabs.app.device""": """Пристрій""",
-  """tabs.app.device_model""": """Модель присторю""",
+  """tabs.app.device_model""": """Модель пристрою""",
   """tabs.app.device_id""": """ID пристрою""",
-  """tabs.app.device_timestamp""": """Час роботи пристрою""",
-  """tabs.app.device_uptime""": """IP адреса WiFi""",
-  """tabs.app.wifi_ip_address""": """WiFi IP address""",
-  """tabs.app.local_connection_type""": """Local connection type""",
-  """tabs.app.local_connection_speed""": """Local connection speed""",
+  """tabs.app.device_timestamp""": """Час пристрою""",
+  """tabs.app.device_uptime""": """Час роботи пристрою""",
+  """tabs.app.wifi_ip_address""": """IP-адреса Wi-Fi""",
+  """tabs.app.local_connection_type""": """Тип локального з'єднання""",
+  """tabs.app.local_connection_speed""": """Швидкість локального з'єднання""",
   """tabs.app.is_vpn""": """Використовується VPN""",
   """tabs.app.is_connected""": """Підключено""",
   """tabs.app.internet_available""": """Інтернет присутній""",
   """tabs.app.connected_via_starlink""": """З'єднання через Starlink""",
-  """tabs.app.starlink_router_bypass_mode""": """Starlink router bypass mode""",
+  """tabs.app.starlink_router_bypass_mode""":
+      """Режим bypass роутера Starlink""",
   """tabs.app.local_ip_address""": """Локальна IP адреса""",
   """tabs.app.gateway_ip_address""": """IP адреса шлюзу""",
   """tabs.app.public_ip_address""": """Публічна IP адреса""",
-  """tabs.app.wifi_ssid""": """WiFi SSID""",
-  """tabs.app.wifi_bssid""": """WiFi BSSID""",
-  """tabs.app.wifi_frequency""": """Частота WiFi""",
-  """tabs.app.wifi_signal_strength""": """Рівень сигналу WiFi""",
+  """tabs.app.wifi_ssid""": """SSID Wi-Fi""",
+  """tabs.app.wifi_bssid""": """BSSID Wi-Fi""",
+  """tabs.app.wifi_frequency""": """Частота Wi-Fi""",
+  """tabs.app.wifi_signal_strength""": """Рівень сигналу Wi-Fi""",
   """tabs.app.sensors""": """Сенсори""",
   """tabs.app.available""": """Доступно""",
   """tabs.app.active""": """Активно""",
   """online.internet""": """Інтернет""",
   """online.starlink_internet""": """Інтернет через Starlink""",
-  """grpc.possible_options__hint""": """Можливі варіанти:
-
-- OTHER_OPTIONS
-""",
   """grpc.DeviceInfo.id""": """Id""",
   """grpc.DeviceInfo.hardware_version""": """Версія апаратна""",
   """grpc.DeviceInfo.software_version""": """Версія прошивки""",
   """grpc.DeviceInfo.country_code""": """Код країни""",
   """grpc.DeviceInfo.utc_offset_s""": """UTC зміщення, с""",
   """grpc.DeviceInfo.software_partitions_equal""":
-      """Software partitions equal""",
+      """Розділи прошивки однакові""",
   """grpc.DeviceInfo.is_dev""": """Development hardware""",
-  """grpc.DeviceInfo.bootcount""": """Boot count""",
+  """grpc.DeviceInfo.bootcount""": """Кількість завантажень""",
   """grpc.DeviceInfo.anti_rollback_version""": """Anti-Rollback version""",
   """grpc.DeviceInfo.is_hitl""": """is_hitl""",
   """grpc.DeviceInfo.manufactured_version""": """Версія прошивки (з заводу)""",
   """grpc.DeviceInfo.generation_number""": """generation_number""",
-  """grpc.DeviceInfo.dish_cohoused""": """Starlink cohoused""",
+  """grpc.DeviceInfo.dish_cohoused""": """Вбудований роутер""",
   """grpc.DeviceInfo.x_build_date""": """Дата прошивки""",
   """grpc.DeviceInfo.x_timezone""": """Часова зона""",
   """grpc.BootInfo.last_reason""": """Остання причина""",
@@ -4024,16 +4965,18 @@ Map<String, String> get messagesUkMap => {
   Не повинно висіти в такому стані занадто довго. Найбільше часу, зазвичай, займає пошук GPS.
 - **STOWED** - Тарілка складена для упаковки та зберігання.
 - **THERMAL_SHUTDOWN** - Тарілка перегріта. В режимі очікування до зниження температури.
-- **NO_SCHEDULE**
-- **NO_SATS** - Немає GPS сигналу.
-- **OBSTRUCTED** - Забагато перешкод. Переконайтеся, що антена має кут огляду неба 140°
-   (принаймні в тій частині, куди вона зазвичай орієнтована).
+- **NO_SCHEDULE** - Тарілці знадобилося більше часу, ніж очікувалося, щоб отримати
+  налаштування від мережі Starlink.
+- **NO_SATS** - Не було доступних супутників Starlink для зв'язку.
+- **OBSTRUCTED** - Забагато перешкод. Тарілці потрібен вільний огляд неба: конус 110° навколо
+  напрямку, куди вона дивиться (140° для тарілок High Performance).
 - **NO_DOWNLINK** - Канал передачі даних з супутників не ініціалізовано.
 - **NO_PINGS** - Тарілка не отримує пінгів від мережі.
 - **ACTUATOR_ACTIVITY** - Приводи тарілки рухаються (нахил або обертання).
 - **CABLE_TEST** - Тарілка виконує тест кабелю.
 - **SLEEPING** - Тарілка в режимі сну (енергозбереження).
 - **SKY_SEARCH** - Тарілка шукає супутники в небі.
+- **INHIBIT_RF** - Радіо тарілки (фазовану решітку) вимкнено вручну, наприклад, кнопкою Inhibit RF.
 """,
   """grpc.DishOutage.start_timestamp_ns""": """Start timestamp, ns""",
   """grpc.DishOutage.duration_ns""": """Duration, ns""",
@@ -4047,10 +4990,18 @@ Map<String, String> get messagesUkMap => {
   """grpc.DishGpsStats.no_sats_after_ttff""":
       """Немає супутників після першого фіксу""",
   """grpc.DishGpsStats.no_sats_after_ttff__hint""": """Чи було втрачено видимість GPS-супутників після першого фіксу (TTFF). Може вказувати на проблеми з GPS-антеною.""",
-  """grpc.DishGpsStats.inhibit_gps""": """Не довіряти GPS""",
-  """grpc.DishGpsStats.inhibit_gps__hint""": """Чи ігнорується внутрішній GPS тарілки на користь альтернативного джерела місцезнаходження.""",
+  """grpc.DishGpsStats.inhibit_gps""": """GPS ігнорується""",
+  """grpc.DishGpsStats.inhibit_gps__hint""": """Тарілка ігнорує власний GPS і використовує інше джерело розташування.""",
   """grpc.DishGpsStats.pnt_filter_convergence_state""":
       """Стан фільтра позиціонування""",
+  """grpc.DishGpsStats.pnt_filter_convergence_state__hint""": """Стан фільтра позиціювання, навігації та часу (PNT) тарілки. Можливі варіанти:
+
+- **FILTER_RESET** - Фільтр скинуто, оцінювання ще не почалося.
+- **FILTER_UNCONVERGED** - Працює, але ще не зійшовся.
+- **FILTER_CONVERGED** - Зійшовся; оцінка стабільна.
+- **FILTER_FAULTED** - Збій фільтра.
+- **FILTER_INVALID** - Некоректний стан.
+""",
   """grpc.DishBatteryStats.state_of_charge""": """Заряд батареї""",
   """grpc.DishBatteryStats.is_charging""": """Заряджання""",
   """grpc.DishBatteryStats.power_source""": """Джерело живлення""",
@@ -4083,42 +5034,42 @@ Map<String, String> get messagesUkMap => {
   """grpc.DishReadyStates.l1l2""": """Модем L1L2""",
   """grpc.DishReadyStates.xphy""": """Інтерфейс Xilinx XPHY""",
   """grpc.DishReadyStates.aap""": """Цифрові формувачі променя""",
-  """grpc.DishReadyStates.rf""": """RF front end""",
+  """grpc.DishReadyStates.rf""": """Радіочастотний тракт""",
   """grpc.DishInitDuration.attitudeInitialization""":
-      """Attitude initialization""",
-  """grpc.DishInitDuration.attitudeInitialization_hint""": """Термінал зміг зрозуміти своє початкове положення (де верх, де низ, як він нахилений).""",
-  """grpc.DishInitDuration.burstDetected""": """Burst  detected""",
+      """Визначення орієнтації""",
+  """grpc.DishInitDuration.attitudeInitialization_hint""": """Час, за який тарілка визначила свою орієнтацію (де верх і як вона нахилена).""",
+  """grpc.DishInitDuration.burstDetected""": """Перший сигнал супутника""",
   """grpc.DishInitDuration.burstDetected_hint""":
-      """Термінл почув сигнал супутника Starlink.""",
-  """grpc.DishInitDuration.ekfConverged""": """EKF converged""",
-  """grpc.DishInitDuration.ekfConverged_hint""": """Термінал зміг зрозуміти своє початкове положення (схоже на Attitude initialization), але вже стабільне, все зійшлось і термінал вже точно впевнений як він повернутий.""",
-  """grpc.DishInitDuration.firstCplane""": """First CPlane""",
-  """grpc.DishInitDuration.firstCplane_hint""":
-      """Термінал отримав перший контрольний пакет даних від супутника.""",
-  """grpc.DishInitDuration.firstPopPing""": """First PoP ping""",
+      """Час, за який тарілка вперше почула сигнал супутника Starlink.""",
+  """grpc.DishInitDuration.ekfConverged""": """Збіжність EKF""",
+  """grpc.DishInitDuration.ekfConverged_hint""": """Час, за який оцінка орієнтації тарілки (фільтр EKF) стала стабільною.""",
+  """grpc.DishInitDuration.firstCplane""": """Перший CPlane""",
+  """grpc.DishInitDuration.firstCplane_hint""": """Час, за який тарілка отримала від супутника перший пакет керування (control plane).""",
+  """grpc.DishInitDuration.firstPopPing""": """Перший пінг PoP""",
   """grpc.DishInitDuration.firstPopPing_hint""":
-      """Термінал вперше пропінгував Point of Presence на землі.""",
-  """grpc.DishInitDuration.gpsValid""": """GPS valid""",
+      """Час до першого пінгу до наземної точки присутності (PoP).""",
+  """grpc.DishInitDuration.gpsValid""": """GPS готовий""",
   """grpc.DishInitDuration.gpsValid_hint""":
-      """GPS став валідним та видав точну позицію.""",
-  """grpc.DishInitDuration.initialNetworkEntry""": """Initial network entry""",
-  """grpc.DishInitDuration.initialNetworkEntry_hint""": """Термінал вперше під'єднався до мережі Starlink та почав комунікацію.""",
-  """grpc.DishInitDuration.networkSchedule""": """Network schedule""",
-  """grpc.DishInitDuration.networkSchedule_hint""":
-      """Термінал отримав перший пакет даних з розкладом роботи соти.""",
-  """grpc.DishInitDuration.rfReady""": """RF ready""",
-  """grpc.DishInitDuration.rfReady_hint""": """Термінал виконав ініціалізацію антени без помилок по XPHY, RF, SCP, тощо.""",
-  """grpc.DishInitDuration.stableConnection""": """Stable connection""",
+      """Час, за який тарілка отримала коректну позицію GPS.""",
+  """grpc.DishInitDuration.initialNetworkEntry""":
+      """Перше входження в мережу""",
+  """grpc.DishInitDuration.initialNetworkEntry_hint""":
+      """Час, за який тарілка вперше приєдналася до мережі Starlink.""",
+  """grpc.DishInitDuration.networkSchedule""": """Розклад мережі""",
+  """grpc.DishInitDuration.networkSchedule_hint""": """Час, за який тарілка отримала перший розклад мережі (коли й з яким супутником працювати).""",
+  """grpc.DishInitDuration.rfReady""": """RF готовий""",
+  """grpc.DishInitDuration.rfReady_hint""": """Час, за який антена (RF, XPHY, SCP) завершила ініціалізацію без помилок.""",
+  """grpc.DishInitDuration.stableConnection""": """Стабільне з'єднання""",
   """grpc.DishInitDuration.stableConnection_hint""":
-      """Термінал отримав стабільне з'єднання за мережею.""",
-  """grpc.DishConfig.snow_melt_mode""": """Snow melt mode""",
+      """Час, за який з'єднання з мережею стало стабільним.""",
+  """grpc.DishConfig.snow_melt_mode""": """Танення снігу""",
   """grpc.DishConfig.snow_melt_mode__hint""": """Можливі варіанти:
 
-- **AUTO** - Тарілка автоматично розтоплює сніг при виявленні.
-- **ALWAYS_ON** - Нагрівач для танення снігу завжди увімкнений.
-- **ALWAYS_OFF** - Нагрівач для танення снігу завжди вимкнений.
+- **AUTO** - Автоматично: вмикає нагрівання, коли виявлено сніг.
+- **ALWAYS_ON** - Попереднє нагрівання: тримає тарілку теплою, щоб сніг не накопичувався; більше енергоспоживання.
+- **ALWAYS_OFF** - Вимкнено: не використовує додаткову енергію для танення снігу.
 """,
-  """grpc.DishConfig.location_request_mode""": """Location request mode""",
+  """grpc.DishConfig.location_request_mode""": """Режим запиту розташування""",
   """grpc.DishConfig.location_request_mode__hint""": """Можливі варіанти:
  - **NONE** - Starlink не публікує своє місцезнаходження в локальну мережу.
  - **LOCAL** - Starlink публікує своє місцезнаходження локальній мережі через DHCP та API.
@@ -4127,21 +5078,22 @@ Map<String, String> get messagesUkMap => {
 доступом до Інтернету та доступом до Starlink. Ви можете знайти це налаштування в
 *Advanced* -> *Debug Data* -> *Allow access on local network*.
 """,
-  """grpc.DishConfig.level_dish_mode""": """Level dish mode""",
+  """grpc.DishConfig.level_dish_mode""": """Режим вирівнювання""",
   """grpc.DishConfig.level_dish_mode__hint""": """Можливі варіанти:
 
-- **TILT_LIKE_NORMAL** - Тарілка нахиляється як зазвичай для відстеження супутників.
-- **FORCE_LEVEL** - Тарілка примусово залишається рівною (горизонтально).
+- **TILT_LIKE_NORMAL** - Автоматично (рекомендовано): тарілка сама націлюється для найкращої роботи.
+- **FORCE_LEVEL** - Плоский: найкраще, якщо тарілку часто вмикають під час руху. Вона може бути
+  не зовсім плоскою, щоб стікали сніг і дощ.
 """,
   """grpc.DishConfig.power_save_start_minutes""":
       """Power save start minutes""",
   """grpc.DishConfig.power_save_duration_minutes""":
       """Power save duration minutes""",
-  """grpc.DishConfig.power_save_mode""": """Power save mode""",
+  """grpc.DishConfig.power_save_mode""": """Режим сну""",
   """grpc.DishConfig.power_save_mode__hint""": """Для Starlink можна налаштувати режим сну. Starlink не надає Інтернет і не топить сніг під час сну.""",
   """grpc.DishConfig.swupdate_reboot_hour""":
       """Час перезавантаження для оновлення""",
-  """grpc.DishConfig.swupdate_reboot_hour__hint""": """Година за місцевим часом антени, коли вона перезавантажується, щоб встановити завантажені оновлення. Її можна вибрати в додатку Starlink; типово це близько 3:00.""",
+  """grpc.DishConfig.swupdate_reboot_hour__hint""": """Тарілка перезавантажується, щоб встановити завантажені оновлення, у проміжку близько цієї години за місцевим часом антени. Її можна вибрати в додатку Starlink; типово це близько 3:00.""",
   """grpc.DishConfig.loss_of_ext_power_auto_off""":
       """Автовимкнення після втрати зовнішнього живлення""",
   """grpc.DishConfig.loss_of_ext_power_auto_off__hint""": """Якщо ввімкнено, антена, що працює від акумулятора, вимикається, коли зовнішнього живлення немає протягом вказаного часу. Поведінку виведено з протоколу; причина перезавантаження після такого вимкнення — BATTERY_LOSS_OF_EXT_POWER_AUTO_OFF.""",
@@ -4199,6 +5151,13 @@ Map<String, String> get messagesUkMap => {
       """Обмеження швидкості (download)""",
   """grpc.DishGetStatus.ulBandwidthRestrictedReason""":
       """Обмеження швидкості (upload)""",
+  """grpc.DishGetStatus.bandwidth_restricted__hint""":
+      """Чому тарілка обмежує швидкість у цьому напрямку. Можливі варіанти:
+
+- **NO_LIMIT** - Без обмежень.
+- **OVERAGE_LIMIT** - Закінчився обсяг високошвидкісних даних.
+- **LOW_SPEED_POLICY_LIMIT** - Тарифний план з низькою швидкістю.
+""",
   """grpc.DishGetStatus.account_shard""": """Сегмент облікового запису""",
   """grpc.DishGetStatus.nat_flag""": """NAT""",
   """grpc.DishGetStatus.user_debug_mode_enabled""":
@@ -4210,10 +5169,10 @@ Map<String, String> get messagesUkMap => {
   """grpc.DishGetStatus.battery_ut_insufficient_power_rf_idle_active""":
       """Радіо в очікуванні: недостатньо живлення""",
   """grpc.DishGetStatus.battery_ut_insufficient_power_rf_idle_active__hint""": """Антена перевела радіо в режим очікування через недостатнє живлення, наприклад слабке джерело USB-C або низький заряд акумулятора. Значення виведено з назви поля.""",
-  """grpc.DishGetStatus.downlink_throughput_bps""": """Downlink Throughput""",
-  """grpc.DishGetStatus.uplink_throughput_bps""": """Uplink Throughput""",
-  """grpc.DishGetStatus.pop_ping_drop_rate""": """PoP ping drop rate""",
-  """grpc.DishGetStatus.pop_ping_latency_ms""": """PoP ping затримка""",
+  """grpc.DishGetStatus.downlink_throughput_bps""": """Швидкість отримання""",
+  """grpc.DishGetStatus.uplink_throughput_bps""": """Швидкість відправлення""",
+  """grpc.DishGetStatus.pop_ping_drop_rate""": """Втрати пінгу до PoP""",
+  """grpc.DishGetStatus.pop_ping_latency_ms""": """Затримка пінгу до PoP, мс""",
   """grpc.DishGetStatus.pop_ping__hint""":
       """Мережа Starlink, грубо кажучи, складається з таких компонентів:
 - Користувацькі термінали (UT)
@@ -4227,12 +5186,13 @@ Map<String, String> get messagesUkMap => {
 """,
   """grpc.DishGetStatus.stow_requested""": """Складання в процесі""",
   """grpc.DishGetStatus.stow_requested__hint""": """Чи було надіслано команду складання. У складеному стані тарілка згортається для зберігання або транспортування.""",
-  """grpc.DishGetStatus.boresight_azimuth_deg""": """Азимут осі панелі, град""",
+  """grpc.DishGetStatus.boresight_azimuth_deg""": """Азимут тарілки, град""",
   """grpc.DishGetStatus.boresight_azimuth_deg__hint""": """Горизонтальний кут компасу, в якому наразі спрямована антенна панель тарілки, в градусах.""",
   """grpc.DishGetStatus.boresight_elevation_deg""":
-      """Кут підйому панелі, град""",
+      """Кут підйому тарілки, град""",
   """grpc.DishGetStatus.boresight_elevation_deg__hint""": """Вертикальний кут, під яким наразі спрямована антенна панель тарілки відносно горизонту, в градусах.""",
   """grpc.DishGetStatus.eth_speed_mbps""": """Швидкість Ethernet, Mbps""",
+  """grpc.DishGetStatus.eth_speed_mbps__hint""": """Швидкість з'єднання між тарілкою і роутером. Очікується 1000 Мбіт/с; нижча швидкість зазвичай означає пошкоджений кабель або роз'єм.""",
   """grpc.DishGetStatus.mobility_class""": """Клас мобільності""",
   """grpc.DishGetStatus.mobility_class__hint""": """Можливі варіанти:
 
@@ -4293,7 +5253,8 @@ Map<String, String> get messagesUkMap => {
 
 - **UNKNOWN_STATE**
 - **OKAY** - Сервіс працює нормально.
-- **NO_ACTIVE_ACCOUNT** - Немає активного облікового запису Starlink для цієї тарілки.
+- **NO_ACTIVE_ACCOUNT** - Немає активного облікового запису Starlink для цієї тарілки. В Україні
+  це також може означати, що термінал не зареєстровано в органах державної влади.
 - **TOO_FAR_FROM_SERVICE_ADDRESS** - Тарілка занадто далеко від зареєстрованої адреси обслуговування.
 - **IN_OCEAN** - Розташування тарілки визначено як океан.
 - **BLOCKED_COUNTRY** - Сервіс Starlink недоступний у цій країні.
@@ -4301,10 +5262,11 @@ Map<String, String> get messagesUkMap => {
 - **CELL_IS_DISABLED** - Стільник Starlink, що обслуговує цю зону, вимкнено.
 - **ROAM_RESTRICTED** - Роумінг обмежений для цього плану або місця.
 - **UNKNOWN_LOCATION** - Тарілка не може визначити своє місцезнаходження.
-- **ACCOUNT_DISABLED** - Обліковий запис Starlink вимкнено.
+- **ACCOUNT_DISABLED** - Обліковий запис Starlink вимкнено. В Україні це також може означати,
+  що термінал не зареєстровано в органах державної влади.
 - **UNSUPPORTED_VERSION** - Версія прошивки тарілки більше не підтримується.
 - **MOVING_TOO_FAST_FOR_POLICY** - Тарілка рухається швидше, ніж дозволено планом обслуговування.
-- **UNDER_AVIATION_FLYOVER_LIMITS** - Нижче авіаційних обмежень висоти прольоту.
+- **UNDER_AVIATION_FLYOVER_LIMITS** - Нижче мінімальної висоти або швидкості для авіаційного обслуговування.
 - **BLOCKED_AREA** - Тарілка знаходиться в обмеженій або заблокованій зоні.
 - **OUTSIDE_HOME_REGION** - Обслуговування обмежено, оскільки тарілка перебуває поза домашнім регіоном.
 """,
@@ -4339,10 +5301,9 @@ Map<String, String> get messagesUkMap => {
   """grpc.AlignmentStats.has_actuators""": """has_actuators""",
   """grpc.AlignmentStats.actuator_state""": """actuator_state""",
   """grpc.AlignmentStats.tilt_angle_deg""": """tilt_angle_deg""",
-  """grpc.AlignmentStats.boresight_azimuth_deg""":
-      """Panel boresight Azimuth angle, deg""",
+  """grpc.AlignmentStats.boresight_azimuth_deg""": """Азимут тарілки, град""",
   """grpc.AlignmentStats.boresight_elevation_deg""":
-      """Panel boresight Elevation angle, deg""",
+      """Кут підйому тарілки, град""",
   """grpc.AlignmentStats.attitude_estimation_state""":
       """Attitude estimation state""",
   """grpc.AlignmentStats.attitude_estimation_state__hint""":
@@ -4357,10 +5318,10 @@ Map<String, String> get messagesUkMap => {
   """grpc.AlignmentStats.attitude_uncertainty_deg""":
       """Attitude uncertainty, deg""",
   """grpc.AlignmentStats.desired_boresight_azimuth_deg""":
-      """Desired boresight Azimuth angle, deg""",
+      """Цільовий азимут, град""",
   """grpc.AlignmentStats.desired_boresight_azimuth_deg__hint""": """Цільовий горизонтальний напрямок, в якому тарілка повинна бути спрямована для оптимального зв'язку з супутниками, в градусах.""",
   """grpc.AlignmentStats.desired_boresight_elevation_deg""":
-      """Desired boresight Elevation angle, deg""",
+      """Цільовий кут підйому, град""",
   """grpc.AlignmentStats.desired_boresight_elevation_deg__hint""": """Цільовий вертикальний кут, під яким тарілка повинна бути спрямована для оптимального зв'язку з супутниками, в градусах.""",
   """grpc.ClientName.mac_address""": """mac_address""",
   """grpc.ClientName.given_name""": """given_name""",
@@ -4455,14 +5416,14 @@ Map<String, String> get messagesUkMap => {
   """grpc.WifiClient.signal_strength""": """Рівень сигналу""",
   """grpc.WifiClient.rx_stats""": """rx_stats""",
   """grpc.WifiClient.tx_stats""": """tx_stats""",
-  """grpc.WifiClient.associated_time_s""": """Associated time, s""",
+  """grpc.WifiClient.associated_time_s""": """Час підключення, с""",
   """grpc.WifiClient.mode_str""": """mode_str""",
   """grpc.WifiClient.iface""": """Інтерфейс""",
   """grpc.WifiClient.snr""": """Співвідношення сигнал/шум""",
   """grpc.WifiClient.psmode""": """psmode""",
   """grpc.WifiClient.channel_width""": """channel_width""",
   """grpc.WifiClient.upstream_mac_address""": """upstream_mac_address""",
-  """grpc.WifiClient.role""": """Role""",
+  """grpc.WifiClient.role""": """Роль""",
   """grpc.WifiClient.device_id""": """device_id""",
   """grpc.WifiClient.swq_checks""": """swq_checks""",
   """grpc.WifiClient.swq_checks_non_empty""": """swq_checks_non_empty""",
@@ -4490,23 +5451,28 @@ Map<String, String> get messagesUkMap => {
   """grpc.WifiClient.api_version""": """api_version""",
   """grpc.WifiClient.ping_metrics""": """ping_metrics""",
   """grpc.WifiClient.ipv6_addresses""": """IPv6 адреси""",
-  """grpc.WifiClient.x_rx_bytes""": """Received""",
-  """grpc.WifiClient.x_tx_bytes""": """Transmitted""",
-  """grpc.WifiGetStatus.captive_portal_enabled""": """Captive portal enabled""",
+  """grpc.WifiClient.x_rx_bytes""": """Отримано""",
+  """grpc.WifiClient.x_tx_bytes""": """Передано""",
+  """grpc.WifiGetStatus.captive_portal_enabled""":
+      """Портал авторизації увімкнено""",
   """grpc.WifiGetStatus.uptime_s""": """Час після завантаження""",
   """grpc.WifiGetStatus.ipv4_wan_address""": """WAN IPv4""",
   """grpc.WifiGetStatus.public_ipv4""": """Публічна IPv4 адреса""",
   """grpc.WifiGetStatus.ping_drop_rate""": """Ping drop rate""",
-  """grpc.WifiGetStatus.ping_latency_ms""": """Ping latency, ms""",
-  """grpc.WifiGetStatus.is_aviation""": """Aviation""",
+  """grpc.WifiGetStatus.ping_latency_ms""": """Затримка пінгу в інтернет, мс""",
+  """grpc.WifiGetStatus.ping__hint""": """Роутер пінгує інтернет багато разів на хвилину. Деяка втрата пінгів є нормою і не впливає на з'єднання.""",
+  """grpc.WifiGetStatus.is_aviation""": """Авіаційний режим""",
   """grpc.WifiGetStatus.dish_ping_drop_rate""": """Dish ping drop rate""",
-  """grpc.WifiGetStatus.dish_ping_latency_ms""": """Dish ping latency, ms""",
+  """grpc.WifiGetStatus.dish_ping_latency_ms""":
+      """Затримка пінгу до тарілки, мс""",
+  """grpc.WifiGetStatus.dish_ping__hint""": """Пінги між роутером і тарілкою через кабель; у Starlink Mini - між вбудованим роутером і антеною. Високі значення вказують на проблему з кабелем або з'єднанням.""",
   """grpc.WifiGetStatus.pop_ping_drop_rate""": """PoP ping drop rate""",
-  """grpc.WifiGetStatus.pop_ping_latency_ms""": """PoP ping latency""",
-  """grpc.WifiGetStatus.is_aviation_conformed""": """Aviation conformed""",
+  """grpc.WifiGetStatus.pop_ping_latency_ms""": """Затримка пінгу до PoP, мс""",
+  """grpc.WifiGetStatus.is_aviation_conformed""":
+      """Відповідає авіаційним вимогам""",
   """grpc.WifiGetStatus.ipv6_wan_addresses""": """WAN IPv6""",
   """grpc.WifiGetStatus.dish_ping_drop_rate_5m""":
-      """Dish ping drop rate, 5m""",
+      """Втрати пінгу до тарілки, 5 хв""",
   """grpc.WifiGetStatus.has_client_index""": """has_client_index""",
   """grpc.WifiGetStatus.client_index""": """client_index""",
   """obstructions.title""": """Карта перешкод""",
@@ -4527,10 +5493,10 @@ Map<String, String> get messagesUkMap => {
   """obstructions.dish_frame_short""":
       """Карта відносно антени · компас недоступний""",
   """obstructions.dish_frame_oriented""":
-      """Проєкція півночі угорі · карта відносно антени · приблизний компас""",
-  """obstructions.dish_frame_hint""": """Компас і сектори — приблизні орієнтири за наданою орієнтацією антени. Вони не відновлюють попередні напрямки, якщо антена рухалася.""",
+      """Приблизно північ угорі · карта відносно антени""",
+  """obstructions.dish_frame_hint""": """Компас і сектори побудовано за азимутом антени, який вона повідомляє. Якщо антена рухалася або встановлена нестандартно (наприклад, повернута у власній площині), ці напрямки можуть бути неточними.""",
   """obstructions.dish_frame_oriented_short""":
-      """Проєкція півночі угорі · карта відносно антени""",
+      """Приблизно північ угорі · карта відносно антени""",
   """obstructions.arrow_guide""": """Біла стрілка — напрямок антени; золотиста пунктирна — цільовий. Коротша стрілка означає напрямок ближче до вертикалі; крапка — майже вертикальний. Недоступні напрямки приховано. Стрілки не показують положення супутників.""",
   """obstructions.looking_downward""": """Антена спрямована вниз, нижче горизонту. Перевірте її кріплення та орієнтацію.""",
   """obstructions.unknown_frame""": """Система координат карти невідома. Напрямки компасу та стрілки недоступні.""",
@@ -4613,7 +5579,7 @@ Map<String, String> get messagesUkMap => {
   """obstructions.reception_hint""": """Час отримання стосується відповідей із картою та станом, а не окремих спостережень у накопиченій карті.""",
   """obstructions.collection_hint""": """Карта заповнюється під час зв’язку антени із супутниками та продовжує оновлюватися. Початковий збір може тривати годинами; самі прогалини не свідчать про перешкоду.""",
   """obstructions.dish_frame_image""":
-      """Проєкція півночі угорі · карта відносно антени · приблизний компас""",
+      """Приблизно північ угорі · карта відносно антени""",
   """obstructions.arrow_legend""":
       """Біла стрілка — антена · золотиста пунктирна — ціль""",
   """obstructions.sector_legend""":
@@ -4660,4 +5626,205 @@ Map<String, String> get messagesUkMap => {
   """sharing.clients_label""": """Клієнти роутера""",
   """sharing.hidden""": """Приховано""",
   """sharing.included""": """Включено""",
+  """dishAlerts.motors_stuck""": """Мотори заклинило""",
+  """dishAlerts.motors_stuck__hint""":
+      """Перевірте, чи нічого не заважає руху тарілки.""",
+  """dishAlerts.thermal_shutdown""": """Starlink перегрівся""",
+  """dishAlerts.thermal_shutdown__hint""": """Тарілка вимкнулася, щоб охолонути, і знову під'єднається, щойно охолоне.""",
+  """dishAlerts.thermal_throttle""": """Висока температура Starlink""",
+  """dishAlerts.thermal_throttle__hint""":
+      """Тарілка гаряча і знижує продуктивність.""",
+  """dishAlerts.unexpected_location""": """Непередбачене місце розташування""",
+  """dishAlerts.unexpected_location__hint""":
+      """Використовуйте тарілку за зареєстрованою адресою.""",
+  """dishAlerts.mast_not_near_vertical""": """Щогла не вертикальна""",
+  """dishAlerts.mast_not_near_vertical__hint""":
+      """Переконайтеся, що щоглу встановлено належним чином.""",
+  """dishAlerts.slow_ethernet_speeds""": """Повільне Ethernet-з'єднання""",
+  """dishAlerts.slow_ethernet_speeds__hint""": """Ethernet-з'єднання тарілки повільніше за 1 Гбіт/с. З'єднання може бути нестабільним або повільним; перевірте кабель і роз'єми.""",
+  """dishAlerts.slow_ethernet_speeds_100""":
+      """Повільне Ethernet-з'єднання (100 Мбіт/с)""",
+  """dishAlerts.slow_ethernet_speeds_100__hint""": """Ethernet-з'єднання тарілки працює на 100 Мбіт/с або повільніше. З'єднання може бути нестабільним або повільним; перевірте кабель і роз'єми.""",
+  """dishAlerts.install_pending""": """Готово до оновлення""",
+  """dishAlerts.install_pending__hint""": """Оновлення програмного забезпечення готове і встановиться після перезавантаження.""",
+  """dishAlerts.is_heating""": """Нагрівання""",
+  """dishAlerts.is_heating__hint""":
+      """Тарілка нагрівається, щоб розтопити сніг.""",
+  """dishAlerts.power_supply_thermal_throttle""":
+      """Блок живлення перегрівся""",
+  """dishAlerts.is_power_save_idle""": """Starlink у режимі сну""",
+  """dishAlerts.is_power_save_idle__hint""": """Тарілка спить за розкладом сну. Інтернету й танення снігу не буде, доки вона не прокинеться.""",
+  """dishAlerts.dbf_telem_stale""": """Застаріла телеметрія бімформера""",
+  """dishAlerts.low_motor_current""": """Низький струм моторів""",
+  """dishAlerts.lower_signal_than_predicted""":
+      """Сигнал слабший за очікуваний""",
+  """dishAlerts.obstruction_map_reset""": """Карту перешкод скинуто""",
+  """dishAlerts.dish_water_detected""": """Виявлено воду (тарілка)""",
+  """dishAlerts.router_water_detected""": """Виявлено воду (роутер)""",
+  """dishAlerts.upsu_router_port_slow""": """Повільний порт роутера UPSU""",
+  """dishAlerts.no_ethernet_link""": """Немає Ethernet-з'єднання""",
+  """dishAlerts.no_ethernet_link__hint""": """На кабелі до тарілки немає сигналу. Переконайтеся, що кабель надійно вставлено, пристрої під'єднано до живлення і кабель не пошкоджено.""",
+  """routerAlerts.thermal_throttle""": """Роутер перегрівся""",
+  """routerAlerts.thermal_throttle__hint""": """Швидкість може бути нижчою за очікувану. Не ставте роутер під прямі сонячні промені.""",
+  """routerAlerts.install_pending""": """Готово до оновлення""",
+  """routerAlerts.install_pending__hint""": """Оновлення програмного забезпечення готове і встановиться після перезавантаження.""",
+  """routerAlerts.freshly_fused""": """Щойно прошито (fused)""",
+  """routerAlerts.lan_eth_slow_link_10""":
+      """Повільне LAN-з'єднання (10 Мбіт/с)""",
+  """routerAlerts.lan_eth_slow_link_100""":
+      """Повільне LAN-з'єднання (100 Мбіт/с)""",
+  """routerAlerts.wan_eth_poor_connection""": """Погане кабельне з'єднання""",
+  """routerAlerts.wan_eth_poor_connection__hint""": """Кабель до тарілки має погане з'єднання. Інтернет може бути нестабільним або дуже повільним.""",
+  """routerAlerts.mesh_topology_changing_often""": """Mesh часто змінюється""",
+  """routerAlerts.mesh_unreliable_backhaul""": """Ненадійне mesh-з'єднання""",
+  """routerAlerts.mesh_unreliable_backhaul__hint""": """Зв'язок mesh-вузла з основним роутером ненадійний. Перемістіть вузол ближче до основного роутера.""",
+  """routerAlerts.radius_missing_process""": """Немає процесу RADIUS""",
+  """routerAlerts.eth_switch_error""": """Апаратна проблема роутера""",
+  """routerAlerts.eth_switch_error__hint""":
+      """Схоже, всередині роутера виникла проблема зі зв'язком.""",
+  """routerAlerts.poe_on_dish_unreachable""":
+      """Тарілка недоступна через PoE""",
+  """routerAlerts.poe_fuse_blown""": """Запобіжник PoE перегорів""",
+  """routerAlerts.poe_router_overcurrent""":
+      """Перевантаження PoE за струмом""",
+  """routerAlerts.poe_off_current_nominal""":
+      """PoE вимкнено, струм номінальний""",
+  """routerAlerts.poe_vin_overvoltage""": """Завищена вхідна напруга PoE""",
+  """routerAlerts.poe_vin_undervoltage""": """Занижена вхідна напруга PoE""",
+  """routerAlerts.high_cable_ping_drop_rate""":
+      """Великі втрати пінгу по кабелю""",
+  """routerAlerts.high_cable_ping_drop_rate__hint""": """Багато пінгів між роутером і тарілкою втрачається. Перевірте кабель і роз'єми.""",
+  """routerAlerts.sandbox_disabled""": """Sandbox вимкнено""",
+  """routerAlerts.only_overflight_blocked""": """Вимкнено, поки не в польоті""",
+  """routerAlerts.only_overflight_blocked__hint""":
+      """У цьому регіоні Starlink вимкнено, поки літак не в польоті.""",
+  """routerAlerts.offline_networks_disabled""": """Мережу вимкнено""",
+  """routerAlerts.offline_networks_disabled__hint""": """Принаймні одну мережу Wi-Fi вимкнено, бо роутер не під'єднаний до інтернету.""",
+  """routerAlerts.wired_mesh_not_using_wan_iface""":
+      """Дротовий mesh не через WAN-порт""",
+  """events.unknown""": """Невідома подія""",
+  """events.unknown__hint""":
+      """Обладнання повідомило про подію, яку не вдалося класифікувати.""",
+  """events.outage_unknown""": """Невідомий збій""",
+  """events.outage_unknown__hint""": """Збій з невідомої причини.""",
+  """events.outage_booting""": """Завантаження Starlink""",
+  """events.outage_booting__hint""": """Тарілку увімкнено. Зв'язку не буде, доки вона не з'єднається із супутниками.""",
+  """events.outage_stowed""": """Складено""",
+  """events.outage_stowed__hint""": """Тарілка була в складеному стані.""",
+  """events.outage_thermal_shutdown""": """Вимкнення через перегрів""",
+  """events.outage_thermal_shutdown__hint""": """Тарілка перегрілася і вимкнулася, щоб запобігти пошкодженню обладнання.""",
+  """events.outage_no_schedule""": """Немає розкладу""",
+  """events.outage_no_schedule__hint""": """Тарілці знадобилося більше часу, ніж очікувалося, щоб отримати налаштування від мережі Starlink.""",
+  """events.outage_no_sats""": """Немає доступних супутників""",
+  """events.outage_no_sats__hint""":
+      """Не було доступних супутників для зв'язку.""",
+  """events.outage_obstructed""": """Перешкоди""",
+  """events.outage_obstructed__hint""": """Дерево, стовп, дах чи інший об'єкт закрив огляд супутників. Starlink потрібен вільний огляд неба.""",
+  """events.outage_no_downlink""": """Не вдалося зв'язатися із супутником""",
+  """events.outage_no_downlink__hint""": """Тарілка не змогла встановити зв'язок із супутником. Причини: тимчасові перешкоди, негода або проблеми із супутником.""",
+  """events.outage_no_pings""": """Переривання з'єднання""",
+  """events.outage_no_pings__hint""": """Втрачено з'єднання з інтернет-шлюзом. Короткі переривання зазвичай непомітні.""",
+  """events.outage_sleeping""": """Режим сну""",
+  """events.outage_sleeping__hint""": """Тарілка спала за розкладом сну.""",
+  """events.outage_moving_while_not_allowed""": """Рух заборонено""",
+  """events.outage_moving_while_not_allowed__hint""": """Тарілка рухалася швидше, ніж дозволяє тарифний план, тому обслуговування обмежено.""",
+  """events.high_downlink_packet_loss""":
+      """Великі втрати пакетів (downlink)""",
+  """events.router_factory_reset""": """Скидання роутера до заводських""",
+  """events.router_factory_reset__hint""":
+      """Налаштування роутера скинуто до заводських.""",
+  """events.router_reboot""": """Роутер перезавантажено""",
+  """events.router_reboot__hint""": """Роутер було перезавантажено.""",
+  """events.router_power_cycle""": """Роутер увімкнено""",
+  """events.router_power_cycle__hint""": """Роутер увімкнувся.""",
+  """events.router_config_update""": """Налаштування роутера змінено""",
+  """events.router_config_update__hint""": """Налаштування роутера оновлено. Це могло ненадовго вплинути на пристрої в мережі.""",
+  """events.router_software_update""": """Оновлення ПЗ роутера""",
+  """events.router_software_update__hint""": """Роутер встановив оновлення програмного забезпечення і перезавантажився.""",
+  """events.router_thermal_throttled""": """Роутер перегрівся""",
+  """events.router_thermal_throttled__hint""": """Роутер перегрівся і сповільнився. Не ставте його під прямі сонячні промені.""",
+  """events.outage_sky_search""": """Пошук супутників""",
+  """events.outage_sky_search__hint""":
+      """Тарілка шукала супутники для під'єднання.""",
+  """events.router_reboot_config_update""":
+      """Перезавантаження через налаштування""",
+  """events.router_public_ipv4_change""": """Публічну IP змінено""",
+  """events.router_public_ipv4_change__hint""": """Публічна IP-адреса змінилася. Деякі застосунки могли ненадовго перерватися.""",
+  """events.ut_alert_rain_snr_persistently_low""": """Перешкоди через погоду""",
+  """events.ut_alert_rain_snr_persistently_low__hint""": """Негода погіршила якість сигналу. Можливі зниження швидкості та короткі перебої.""",
+  """events.ut_alert_eth_no_link""": """Кабель від'єднано""",
+  """events.ut_alert_eth_no_link__hint""": """На кабелі до тарілки немає сигналу. Переконайтеся, що кабель надійно вставлено, пристрої під'єднано до живлення і кабель не пошкоджено.""",
+  """events.ut_alert_eth_slow_link""": """Повільне Ethernet-з'єднання""",
+  """events.ut_alert_eth_slow_link__hint""": """З'єднання між роутером і тарілкою погіршилося. Перевірте, чи кабель надійно вставлено і не пошкоджено.""",
+  """events.ut_alert_eth_slow_link_100""":
+      """Повільне Ethernet-з'єднання (100 Мбіт/с)""",
+  """events.ut_alert_eth_slow_link_100__hint""": """З'єднання між роутером і тарілкою погіршилося. Перевірте, чи кабель надійно вставлено і не пошкоджено.""",
+  """events.router_pop_ipv4_ping_drop""": """Втрати пінгу до PoP (IPv4)""",
+  """events.router_pop_ipv6_ping_drop""": """Втрати пінгу до PoP (IPv6)""",
+  """events.router_lan_eth_high_packet_loss""":
+      """Великі втрати пакетів на пристрої""",
+  """events.router_lan_eth_high_packet_loss__hint""": """Дротові пристрої в мережі мали великі втрати пакетів, можливо, через поганий кабель між роутером і пристроєм.""",
+  """events.router_wan_eth_high_packet_loss""":
+      """Великі втрати пакетів до тарілки""",
+  """events.router_wan_eth_high_packet_loss__hint""":
+      """Великі втрати пакетів на кабелі від роутера до тарілки.""",
+  """events.router_dhcp_server_fail_to_start""": """Збій DHCP-сервера""",
+  """events.router_dhcp_server_fail_to_start__hint""": """Роутер не міг видавати IP-адреси пристроям. Перезавантаження роутера має це виправити.""",
+  """events.router_dhcp_server_exhausted""": """Закінчилися DHCP-адреси""",
+  """events.router_dhcp_server_exhausted__hint""": """У роутера закінчилися IP-адреси для нових пристроїв. Перезавантаження роутера має це виправити.""",
+  """events.router_dns_ipv4_server_fail_to_start""":
+      """Збій DNS-сервера (IPv4)""",
+  """events.router_dns_ipv4_server_fail_to_start__hint""": """Без нього пристрої не можуть вийти в інтернет. Перезавантаження роутера має це виправити.""",
+  """events.router_dns_ipv6_server_fail_to_start""":
+      """Збій DNS-сервера (IPv6)""",
+  """events.router_dns_ipv6_server_fail_to_start__hint""": """Без нього пристрої не можуть вийти в інтернет. Перезавантаження роутера має це виправити.""",
+  """events.router_set_custom_dns_disallowed""": """Власний DNS заборонено""",
+  """events.router_set_custom_dns_allowed""": """Власний DNS дозволено""",
+  """events.router_max_wireless_clients""":
+      """Досягнуто ліміту пристроїв Wi-Fi""",
+  """events.router_max_5ghigh_wireless_clients""":
+      """Досягнуто ліміту пристроїв 5 ГГц (high)""",
+  """events.router_mesh_topology_changing_often""": """Mesh часто змінюється""",
+  """events.router_conntrack_full""": """Забагато з'єднань""",
+  """events.router_conntrack_full__hint""": """Роутер досяг ліміту відстежуваних з'єднань. З'єднання можуть обриватися або сповільнюватися, доки їх кількість не зменшиться.""",
+  """events.router_dish_ping_drop""": """Втрати пінгу до тарілки""",
+  """events.router_dish_ping_drop__hint""":
+      """Пінги між роутером і тарілкою втрачалися.""",
+  """events.router_ut_connected_to_lan""": """Тарілка в LAN-порту""",
+  """events.client_reconnecting_often""":
+      """Пристрій часто перепідключається""",
+  """events.client_reconnecting_often__hint""": """Пристрій неодноразово від'єднувався, зазвичай через слабкий сигнал. Перемістіть його ближче до роутера.""",
+  """events.client_switching_band""": """Пристрій змінив діапазон Wi-Fi""",
+  """events.client_switching_band__hint""": """Звичайна оптимізація Wi-Fi, але може спричинити коротке переривання.""",
+  """events.client_switching_upstream_mac""":
+      """Пристрій перемикається між вузлами""",
+  """events.client_switching_upstream_mac__hint""": """Пристрій перемкнувся на інший роутер або mesh-вузол. Це нормально, але може спричинити коротке переривання.""",
+  """events.router_mesh_connection_changing""": """Mesh-з'єднання змінюється""",
+  """events.mesh_backhaul_low_phy""": """Слабке mesh-з'єднання""",
+  """events.mesh_backhaul_low_phy__hint""": """Mesh-вузол має слабкий зв'язок з основним роутером. Перемістіть його ближче або зменште перешкоди між ними.""",
+  """events.router_high_overlapping_bss""": """Сильні перешкоди Wi-Fi""",
+  """events.router_high_overlapping_bss__hint""": """Сусідні мережі Wi-Fi використовують ті самі канали. Може допомогти зміна розташування роутера.""",
+  """events.client_excessive_network_connections""":
+      """Пристрій відкрив забагато з'єднань""",
+  """events.client_excessive_network_connections__hint""": """Пристрій відкрив надто багато з'єднань, наприклад, через пірингові програми чи шкідливе ПЗ. Це може перевантажити роутер.""",
+  """events.router_lan_eth_low_speed""":
+      """Повільне з'єднання дротового пристрою""",
+  """events.outage_inhibit_rf""": """Радіо вимкнено""",
+  """events.outage_inhibit_rf__hint""":
+      """Фазовану решітку тарілки вимкнено вручну (Inhibit RF).""",
+  """events.router_mesh_backhaul_flapping""": """Нестабільне mesh-з'єднання""",
+  """events.router_mesh_backhaul_flapping__hint""": """Зв'язок mesh-вузла з основним роутером нестабільний. Перезавантажте вузол або перемістіть його ближче.""",
+  """events.ut_alert_user_reported_issue""": """Повідомлено про проблему""",
+  """events.ut_alert_user_reported_issue__hint""":
+      """Про проблему повідомили із застосунку Starlink.""",
+  """events.router_wan_eth_down_fdir""": """WAN-порт роутера не працює""",
+  """events.ut_alert_battery_near_temp_shutdown""":
+      """Екстремальна температура акумулятора""",
+  """events.ut_alert_battery_near_temp_shutdown__hint""": """Акумулятор наблизився до температурної межі; тарілка може вимкнутися, щоб захистити його. Уникайте прямого сонця та сильного холоду.""",
+  """events.ut_alert_battery_temp_charging_disabled""":
+      """Акумулятор не заряджається""",
+  """events.ut_alert_battery_temp_charging_disabled__hint""": """Температура акумулятора поза межами діапазону заряджання. Заряджання відновиться, коли вона повернеться до норми.""",
+  """events.ut_alert_battery_temp_charging_capped""":
+      """Акумулятор заряджається повільно""",
+  """events.ut_alert_battery_temp_charging_capped__hint""": """Заряджання сповільнено, щоб захистити акумулятор від високої температури.""",
 };

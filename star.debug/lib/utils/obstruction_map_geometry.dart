@@ -58,19 +58,15 @@ class ObstructionMapGeometry {
   );
 
   /// Eight display-plane cuts at geographic bearings 0, 45, ... 315.
-  late final List<Offset>? sectorBoundaries = _hasSectorBasis
+  late final List<Offset>? sectorBoundaries = _determinant != null
       ? List<Offset>.unmodifiable([
           for (var i = 0; i < 8; i++) horizontalDirection(i * 45.0)!,
         ])
       : null;
 
-  // A vertical panel collapses horizontal compass directions onto a line.
-  // Avoid dividing by numerical residue at this geometric singularity.
-  bool get _hasSectorBasis => _determinant != null && _determinant.abs() > 1e-6;
-
   /// Classify a cell offset from the grid center using equal pitch on both
-  /// axes. Invert the unnormalized projected basis so counts match the cuts.
-  /// The center has no bearing and is excluded from directional counts.
+  /// axes. Both frames use an orthonormal North/East basis, so its inverse
+  /// matches the drawn cuts. The center has no bearing and is excluded.
   int? sectorIndex(Offset cell) {
     final north = _north;
     final east = _east;
@@ -78,7 +74,6 @@ class ObstructionMapGeometry {
     if (north == null ||
         east == null ||
         determinant == null ||
-        determinant.abs() <= 1e-6 ||
         !cell.dx.isFinite ||
         !cell.dy.isFinite ||
         cell == Offset.zero) {
@@ -90,38 +85,17 @@ class ObstructionMapGeometry {
     return (bearing / 45).floor() % 8;
   }
 
-  /// Stylized actual heading: map-reference direction and cos(elevation)
-  /// length, with the projected-Down limit when its direction vanishes.
-  Offset? actualHeadingProjection(double? bearing, double? elevation) =>
-      _headingProjection(bearing, elevation, allowActualFallback: true);
-
-  /// Stylized target heading with the same direction and length convention.
-  /// An undefined nonzero direction is omitted; a vertical target is a dot.
-  Offset? targetHeadingProjection(double? bearing, double? elevation) =>
-      _headingProjection(bearing, elevation, allowActualFallback: false);
-
-  Offset? _headingProjection(
-    double? bearing,
-    double? elevation, {
-    required bool allowActualFallback,
-  }) {
+  /// Stylized heading for the dish or its target: the bearing's direction on
+  /// the map with cos(elevation) length. A vertical heading is a dot.
+  Offset? headingProjection(double? bearing, double? elevation) {
     if (!DishOrientation.canProject(bearing, elevation)) return null;
-    final attitude = orientation.attitude;
     if (!northUp &&
-        (frame != ObstructionMapReferenceFrame.FRAME_UT || attitude == null))
+        (frame != ObstructionMapReferenceFrame.FRAME_UT ||
+            orientation.attitude == null))
       return null;
     final fraction = DishOrientation.horizontalFraction(elevation)!;
     if (fraction == 0) return Offset.zero;
-    var direction = horizontalDirection(bearing!);
-    if (direction == null && attitude != null && allowActualFallback) {
-      // At a horizontal panel normal, the ground heading is perpendicular to
-      // the panel and its projection vanishes. The projected Down vector is
-      // the tangent toward lower elevation: use the upward-side limit at zero
-      // elevation, and reverse it for a below-horizon heading.
-      final tangent = Offset(attitude.down.dx, -attitude.down.dy);
-      if (tangent.distanceSquared <= 1e-12) return null;
-      direction = tangent / tangent.distance * (elevation! < 0 ? -1 : 1);
-    }
+    final direction = horizontalDirection(bearing!);
     return direction == null ? null : direction * fraction;
   }
 }
@@ -200,61 +174,42 @@ class ObstructionMapLayout {
   }
 }
 
-/// Hamilton quaternion rotating dish axes into North-East-Down coordinates.
-/// Despite the telemetry name, R(q)'s +Z column gives the reported boresight.
-/// Dish +X points right and +Y toward the panel top. Canvas rows increase
-/// downward, so the projected Y coordinate changes sign for display.
+/// Geographic references for a dish-relative (UT) grid, as the Starlink app
+/// and the dish web interface orient it: the source grid bottom faces the
+/// reported boresight azimuth and its right column faces azimuth + 90 degrees.
+/// Bearings use the azimuth alone: tilt, roll and the attitude quaternion do
+/// not change them (the app only uses elevation to tip its 3D sphere, which
+/// StarDebug's flat, rotated grid does not need). Display mirrors the
+/// grid columns ([ObstructionMapData.mirrored]), so in displayed coordinates
+/// the right side faces azimuth - 90 degrees. Vectors use Y up; canvas rows
+/// increase downward, so the Y coordinate changes sign for display.
 class DishAttitude {
   final Offset north;
   final Offset east;
-  final Offset down;
 
-  const DishAttitude._(this.north, this.east, this.down);
+  const DishAttitude._(this.north, this.east);
 
-  static DishAttitude? fromQuaternion(Quaternion quaternion) {
-    if (!quaternion.hasQScalar() ||
-        !quaternion.hasQX() ||
-        !quaternion.hasQY() ||
-        !quaternion.hasQZ())
-      return null;
-    final values = [
-      quaternion.qScalar,
-      quaternion.qX,
-      quaternion.qY,
-      quaternion.qZ,
-    ];
-    if (values.any((value) => !value.isFinite)) return null;
-    final norm = math.sqrt(
-      values.fold<double>(0, (sum, value) => sum + value * value),
-    );
-    // Accept float telemetry rounding, not arbitrary non-unit rotations.
-    if ((norm - 1).abs() > 0.001) return null;
-    final w = values[0] / norm;
-    final x = values[1] / norm;
-    final y = values[2] / norm;
-    final z = values[3] / norm;
-    // R(q)^T maps geographic vectors into the dish frame. Its first two
-    // coordinates are the orthogonal projection onto the displayed plane.
-    return DishAttitude._(
-      Offset(1 - 2 * (y * y + z * z), 2 * (x * y - z * w)),
-      Offset(2 * (x * y + z * w), 1 - 2 * (x * x + z * z)),
-      Offset(2 * (x * z - y * w), 2 * (y * z + x * w)),
-    );
+  static DishAttitude? fromBoresightAzimuth(double azimuth) {
+    if (!azimuth.isFinite) return null;
+    final radians = (azimuth % 360) * math.pi / 180;
+    final sine = math.sin(radians);
+    final cosine = math.cos(radians);
+    // A level, unforeshortened basis: bearing b is drawn at angle b - azimuth
+    // from the bottom, turning toward the displayed left (a map view).
+    return DishAttitude._(Offset(sine, -cosine), Offset(-cosine, -sine));
   }
 
   Offset? horizontalDirection(double bearing) {
     if (!bearing.isFinite) return null;
     final radians = (bearing % 360) * math.pi / 180;
-    final projected = north * math.cos(radians) + east * math.sin(radians);
-    // A direction normal to the panel has no in-plane direction. The bound
-    // only handles floating-point residue at this geometric singularity.
-    if (projected.distanceSquared <= 1e-12) return null;
-    return Offset(projected.dx, -projected.dy) / projected.distance;
+    // North and East are orthonormal, so every bearing has a unit direction.
+    final direction = north * math.cos(radians) + east * math.sin(radians);
+    return Offset(direction.dx, -direction.dy);
   }
 }
 
-/// Reported orientation only: a dish-relative map cannot be geographically
-/// aligned by simply rotating its grid, because tilt changes its projection.
+/// Reported orientation. Dish-relative maps are aligned by boresight azimuth
+/// alone, like the official tools; tilt and roll are not modelled.
 class DishOrientation {
   final double? azimuth;
   final double? elevation;
@@ -277,17 +232,18 @@ class DishOrientation {
         alignment?.hasAttitudeEstimationState() != true ||
         alignment!.attitudeEstimationState ==
             AttitudeEstimationState.FILTER_CONVERGED;
-    return DishOrientation(
-      attitude: attitudeReady && status.hasNed2dishQuaternion()
-          ? DishAttitude.fromQuaternion(status.ned2dishQuaternion)
+    final azimuth = _bearing(
+      alignment?.hasBoresightAzimuthDeg() == true
+          ? alignment!.boresightAzimuthDeg
+          : status.hasBoresightAzimuthDeg()
+          ? status.boresightAzimuthDeg
           : null,
-      azimuth: _bearing(
-        alignment?.hasBoresightAzimuthDeg() == true
-            ? alignment!.boresightAzimuthDeg
-            : status.hasBoresightAzimuthDeg()
-            ? status.boresightAzimuthDeg
-            : null,
-      ),
+    );
+    return DishOrientation(
+      attitude: attitudeReady && azimuth != null
+          ? DishAttitude.fromBoresightAzimuth(azimuth)
+          : null,
+      azimuth: azimuth,
       elevation: _elevation(
         alignment?.hasBoresightElevationDeg() == true
             ? alignment!.boresightElevationDeg

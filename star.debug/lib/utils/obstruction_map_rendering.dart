@@ -27,7 +27,8 @@ class ObstructionMapPalette {
   }
 }
 
-/// One pixel per source cell, without orientation or presentation overlays.
+/// One pixel per source cell, without rotation or presentation overlays.
+/// Columns of a dish-relative grid are reversed (see [ObstructionMapData.mirrored]).
 /// The caller owns and must dispose the returned image.
 Image generateObstructionBitmap(ObstructionMapData map) {
   final recorder = PictureRecorder();
@@ -39,7 +40,12 @@ Image generateObstructionBitmap(ObstructionMapData map) {
         map.signal[row * map.cols + col],
       );
       canvas.drawRect(
-        Rect.fromLTWH(col.toDouble(), row.toDouble(), 1, 1),
+        Rect.fromLTWH(
+          (map.mirrored ? map.cols - 1 - col : col).toDouble(),
+          row.toDouble(),
+          1,
+          1,
+        ),
         paint,
       );
     }
@@ -52,7 +58,8 @@ Image generateObstructionBitmap(ObstructionMapData map) {
   }
 }
 
-/// Raster export uses the same signal colors as the in-app 2D map.
+/// Raster export uses the same signal colors as the in-app 2D map, in source
+/// cell order: it is neither rotated nor mirrored.
 Future<Uint8List> generateObstructionImgFromMap(
   DishGetObstructionMapResponse resp,
 ) async {

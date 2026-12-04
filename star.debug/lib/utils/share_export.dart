@@ -198,6 +198,7 @@ class ShareExport {
     ShareIdentifiers identifiers = const ShareIdentifiers(),
     required String appVersion,
     MapSourceMode sourceMode = MapSourceMode.stored,
+    bool forPreview = false,
   }) {
     if (format == ShareFormat.screenshot) {
       throw ArgumentError('Screenshot rendering belongs to the report widget.');
@@ -214,8 +215,9 @@ class ShareExport {
     String? plainText;
     final String name;
     if (format == ShareFormat.json) {
+      final data = _jsonData(redacted, appVersion);
       text = const JsonEncoder.withIndent('  ')
-          .convert(_jsonData(redacted, appVersion));
+          .convert(forPreview ? _withoutSatelliteSlot(data) : data);
       name = 'debug-data';
     } else if (format == ShareFormat.inventoryText) {
       String identifier(String value) => options.hideIds ? '[hidden]' : value;
@@ -261,7 +263,10 @@ class ShareExport {
         if (_privacyDescription(options).isNotEmpty)
           'Privacy': _privacyDescription(options),
       });
-      void section(String title, Object? value) => report.section(title, value);
+      void section(String title, Object? value) => report.section(
+        title,
+        forPreview ? _withoutSatelliteSlot(value) : value,
+      );
 
       section('Capture metadata', {
         'dishStatusTimestamp': _time(redacted.dishTs),
@@ -587,6 +592,19 @@ class ShareExport {
 
   static String _key(String key) =>
       key.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
+
+  static Object? _withoutSatelliteSlot(Object? value) {
+    if (value is Map) {
+      return {
+        for (final entry in value.entries)
+          if (_key('${entry.key}') != 'secondstofirstnonemptyslot')
+            entry.key: _withoutSatelliteSlot(entry.value),
+      };
+    }
+    if (value is List)
+      return [for (final item in value) _withoutSatelliteSlot(item)];
+    return value;
+  }
 
   static String _fieldKey(String key) =>
       _key(key).replaceFirst(RegExp(r'(list|map)$'), '');

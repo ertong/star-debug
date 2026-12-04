@@ -78,38 +78,50 @@ Reception age does not establish device ownership or date individual accumulated
 
 ## Direction references and arrows
 
-EARTH grids have north at the top. UT grids with usable attitude rotate so projected north points
-up; compass marks, cuts, and arrows rotate with them. Unknown frames and invalid UT attitude keep
-raw orientation without geographic references. Rotation padding uses the unobserved color and
-adds no samples; raw PNG export remains unrotated.
+EARTH grids have north at the top and east on the right. UT (dish-relative) grids are oriented
+the way the official Starlink app and the dish's own web interface orient them
+([evidence](obstruction_map_sources.md#official-rendering)): the source grid's bottom faces the
+reported boresight azimuth and its right column faces azimuth + 90°. Like the web interface,
+StarDebug rotates the flat grid by azimuth; roll and `ned2dishQuaternion` are not used. The
+app's elevation-based tip of its 3D sphere changes the view, not bearings, so StarDebug has no
+counterpart. That is the opposite handedness to an EARTH grid, so
+`ObstructionMapData.mirrored` reverses UT columns in the displayed bitmap and in sector counts.
+The displayed grid is then a map view with the azimuth at the bottom, and it is rotated so north
+points up; compass marks, cuts, and arrows rotate with it. Raw PNG export remains unrotated and
+unmirrored. Rotation padding uses the unobserved color and adds no samples.
 
-`DishAttitude.fromQuaternion()` currently requires all four component presence flags, finite
-values, and unit norm within 0.001. Explicit attitude-filter state must be converged; older status
-without that field remains supported. Bearing is never substituted for missing attitude.
-Inverse Hamilton rotation projects geographic vectors onto dish XY (+X right, +Y panel top), then
-flips Y for canvas rows. Quaternion sign does not affect the result. Perpendicular directions
-have no label; overlapping labels are grouped using measured text bounds.
+`DishOrientation.fromStatus()` takes the azimuth from `alignmentStats`, then from status, and
+builds the UT basis with `DishAttitude.fromBoresightAzimuth()`. A missing or nonfinite azimuth,
+or an explicit attitude-filter state other than converged, leaves a UT grid in source orientation
+(columns still reversed) without geographic references; older status without the filter state
+remains supported. The target bearing is never a substitute.
 
-These are current-attitude display-plane references. Tilt changes spacing and handedness; latest
-status cannot recover historical attitudes of a moving terminal's accumulated samples. Applying
-this basis at the raw UT grid midpoint remains an uncalibrated projection assumption.
+`FRAME_UNKNOWN`, which is also what an omitted proto3 frame decodes to, is treated as UT when the
+map response's API version is at least 15, as the Starlink app does. The web interface instead
+treats every frame except `FRAME_UT` as earth-relative; StarDebug follows the app. With an older
+or unknown API version the frame stays unknown and has no references.
+
+StarDebug deliberately matches the official display rather than the measured attitude. The
+official orientation assumes the panel top is opposite the facing direction; for a dish mounted
+with unusual roll it may not be geographically exact (a live Mini with roll near 180° was
+checked). Boresight azimuth is also unstable near a level panel, and the latest status cannot
+recover past bearings of a moving terminal's accumulated samples.
 
 Details show eight wedges beginning at north, bounded at 0, 45, … 315 degrees. Counts exclude
-unknown cells and the center cell. UT counting inverts the unnormalized projected North/East
-basis so counts match drawn cuts. A singular basis (vertical panel) has no sectors. Colliding or
-small badges are omitted. The minimap has no sectors.
+unknown cells and the center cell. UT counting uses the same azimuth basis as the drawn cuts.
+Colliding or small badges are omitted. The minimap has no sectors.
 
 Arrows prefer `alignmentStats` angles. Elevation must be finite and within −90..90 degrees;
 azimuth must be finite, except an
-exactly vertical direction needs only elevation. Length follows `cos(elevation)`; vertical is a
+exactly vertical direction needs only elevation on an EARTH grid (a UT grid has no references
+without azimuth). Length follows `cos(elevation)`; vertical is a
 center dot, horizontal full length. Actual is solid white; desired is dashed gold in details.
 Absolute elevation above 75 degrees retains an uncertainty note; negative elevation shows a
 downward-facing warning. These are stylized pointing indicators, not satellite positions.
 
-`actualHeadingProjection()` uses projected Down as the limit when horizontal projection vanishes,
-reversing below the horizon. `targetHeadingProjection()` omits undefined horizontal projections
-(squared magnitude at most 1e-12), while numeric desired angles remain visible. Exactly vertical
-targets retain the center-dot convention.
+Both arrows use one projection (`ObstructionMapGeometry.headingProjection()`): the bearing's
+direction on the map, whatever the sign of the elevation, so on a UT grid the actual arrow points
+at the grid bottom before rotation. Exactly vertical headings are center dots.
 
 ## Import, export, and storage
 
@@ -133,14 +145,14 @@ rows preserve maps in debug JSON, which takes precedence over native columns on 
 
 ## Rendering caches and image lifetime
 
-Each mounted widget normalizes and creates one unrotated one-pixel-per-cell bitmap when the
-protobuf map object changes. Minimap and dialog share it. Status, age, heading, theme, and size
+Each mounted widget normalizes and creates one unrotated one-pixel-per-cell bitmap (columns
+reversed for UT) when the protobuf map object or its API version changes. Minimap and dialog share it. Status, age, heading, theme, and size
 updates reuse it; painting applies nearest-neighbor scaling, rotation, clipping, padding, and
 separate overlays. PNG sharing creates its own two-pixels-per-cell image on demand.
 
 A one-entry `ObstructionSectorCache` retains the normalized map, frame, and effective unnormalized
 UT North/East basis, including a missing overlay. EARTH ignores attitude. Map replacement clears
-the entry; changed UT basis or freshness filtering recomputes it. Age-only and heading-only
+the entry; a changed UT basis (boresight azimuth) or freshness filtering recomputes it. Age-only and EARTH heading-only
 updates retain overlay identity and can avoid painting when other inputs are unchanged.
 
 `generateObstructionBitmap()` records cells once and returns a synchronous image handle through
@@ -174,9 +186,6 @@ establish command-recording costs in that environment, not supported-device perf
 
 ## Known limitations and regression coverage
 
-- **Wire compatibility:** ordinary proto3 zeros may be omitted. The all-component presence policy
-  rejects valid unit quaternions, for example bytes `1d 00 00 80 3f` encoding `(0,0,1,0)`. UT
-  overlays disappear although the quaternion is valid; explicit zero fields are accepted.
 - **Ownership:** identity changes clear the cache, but map responses have no device ID and are
   accepted unconditionally. A delayed old response cannot independently prove its ownership.
 - **Accessibility:** canvas semantics expose aggregate counts only; individual sector results
@@ -186,8 +195,11 @@ establish command-recording costs in that environment, not supported-device perf
   shown; both still affect presentation. Dish-reported `mapValid` is shown but does not gate the
   map. Proto3 omits `false` on the wire, so live data can confirm a valid map but cannot
   distinguish an invalid map from firmware that does not report the flag.
-- **Calibration:** synthetic tests and a captured quaternion do not establish a vendor
-  pixel-to-angle transform. No complete simultaneous real map/status calibration fixture exists.
+- **Calibration:** UT orientation and the frame fallback follow the official app and web
+  interface, not the measured attitude; see the roll caveat above. No complete simultaneous real map/status calibration fixture
+  exists, and the app's azimuthal-equidistant sampling is not reproduced: the grid is drawn flat.
+- **Blocked threshold:** only exact zero counts as blocked, while the Starlink app marks samples
+  below about 0.63 as obstructed ([evidence](obstruction_map_sources.md#official-rendering)).
 
 Focused tests cover [connection identity/polling](../star.debug/test/dish_obstruction_connection_test.dart),
 [geometry](../star.debug/test/obstruction_map_geometry_test.dart),

@@ -61,16 +61,20 @@ class _RouterWidgetState extends State<RouterWidget> with TickerProviderStateMix
           b.kv(M.grpc.WifiGetStatus.ipv6_wan_addresses, status.ipv6WanAddresses.join("\n"), hide: opts.hideIp);
 
         if (status.hasPingLatencyMs())
-          b.kv(M.grpc.WifiGetStatus.ping_latency_ms, status.pingLatencyMs.toStringAsFixed(2));
+          b.kv(M.grpc.WifiGetStatus.ping_latency_ms, status.pingLatencyMs.toStringAsFixed(2),
+              hint: M.grpc.WifiGetStatus.ping__hint);
 
         if (status.hasDishPingLatencyMs())
-          b.kv(M.grpc.WifiGetStatus.dish_ping_latency_ms, status.dishPingLatencyMs.toStringAsFixed(4));
+          b.kv(M.grpc.WifiGetStatus.dish_ping_latency_ms, status.dishPingLatencyMs.toStringAsFixed(2),
+              hint: M.grpc.WifiGetStatus.dish_ping__hint);
 
         if (status.hasDishPingDropRate5m())
-          b.kv(M.grpc.WifiGetStatus.dish_ping_drop_rate_5m, status.dishPingDropRate5m.toStringAsFixed(2));
+          b.kv(M.grpc.WifiGetStatus.dish_ping_drop_rate_5m, Format.percent(status.dishPingDropRate5m),
+              hint: M.grpc.WifiGetStatus.dish_ping__hint);
 
         if (status.hasPopPingLatencyMs())
-          b.kv(M.grpc.WifiGetStatus.pop_ping_latency_ms, status.popPingLatencyMs);
+          b.kv(M.grpc.WifiGetStatus.pop_ping_latency_ms, status.popPingLatencyMs.toStringAsFixed(2),
+              hint: M.grpc.DishGetStatus.pop_ping__hint);
 
         // grpc-deprecated(dish API 28, proto dump 2024-11-06): WifiGetStatusResponse
         // captive_portal_enabled. Remove this row.
@@ -100,7 +104,7 @@ class _RouterWidgetState extends State<RouterWidget> with TickerProviderStateMix
       }
 
       if (status.hasAlerts())
-        rows.addAll(buildAlertsWidget(context, theme, status.alerts.toProto3Json() as Map<String, dynamic>));
+        rows.addAll(buildAlertsWidget(context, theme, status.alerts, prefix: "routerAlerts"));
 
       if (status.hasDeviceInfo())
         rows.addAll(buildDeviceInfoWidget(context, theme, status.deviceInfo, apiVersion: widget.snap.routerApiVersion, opts: opts));
@@ -173,12 +177,13 @@ class _RouterWidgetState extends State<RouterWidget> with TickerProviderStateMix
           var b = KVWidgetBuilder(context, theme);
           b.header(M.header.boot);
           if (boot.hasLastReason())
-            b.kv(M.grpc.BootInfo.last_reason, boot.lastReason);
+            b.kv(M.grpc.BootInfo.last_reason, boot.lastReason,
+                hint: Format.formatEnumHint(M.grpc.BootInfo.last_reason__hint, BootReason.values));
           var counts = boot.countByReason.entries.toList();
           counts.sort((a, b) => a.key - b.key);
           for (var e in counts) {
             var reason = BootReason.valueOf(e.key);
-            b.kv("$reason cnt", e.value);
+            b.kv(M.grpc.BootInfo.reason_count(reason != null ? Format.enumName(reason) : "${e.key}"), e.value);
           }
           rows.addAll(b.widgets);
         }

@@ -13,119 +13,38 @@ void _expectOffset(Offset? actual, Offset expected) {
   expect(actual.dy, closeTo(expected.dy, 1e-10));
 }
 
-ObstructionMapGeometry _tiltedGeometry(double tilt) => ObstructionMapGeometry(
+ObstructionMapGeometry _utGeometry(double azimuth) => ObstructionMapGeometry(
   ObstructionMapReferenceFrame.FRAME_UT,
-  DishOrientation(
-    attitude: DishAttitude.fromQuaternion(
-      Quaternion(
-        qScalar: math.cos(tilt / 2),
-        qX: math.sin(tilt / 2),
-        qY: 0,
-        qZ: 0,
-      ),
+  DishOrientation.fromStatus(
+    DishGetStatusResponse(
+      boresightAzimuthDeg: azimuth,
+      boresightElevationDeg: 60,
     ),
   ),
 );
 
-ObstructionMapGeometry _eastFacingGeometry(double elevation) {
-  final tilt = (90 - elevation) * math.pi / 360;
-  return ObstructionMapGeometry(
-    ObstructionMapReferenceFrame.FRAME_UT,
-    DishOrientation.fromStatus(
-      DishGetStatusResponse(
-        boresightAzimuthDeg: 90,
-        boresightElevationDeg: elevation,
-        ned2dishQuaternion: Quaternion(
-          qScalar: 0,
-          qX: 0,
-          qY: math.cos(tilt),
-          qZ: math.sin(tilt),
-        ),
-      ),
-    ),
-  );
-}
-
 void main() {
-  group('actual and target heading policies', () {
-    test(
-      'undefined targets are omitted for parallel and opposite bearings',
-      () {
-        final geometry = _eastFacingGeometry(0);
-        for (final panelElevation in [0.0, 0.00001, -0.00001]) {
-          final singular = _eastFacingGeometry(panelElevation);
-          for (final bearing in [90.0, 270.0]) {
-            for (final elevation in [-40.0, 0.0, 40.0]) {
-              expect(
-                singular.targetHeadingProjection(bearing, elevation),
-                isNull,
-              );
-            }
-          }
-        }
-        // Preserve the actual-panel limit, including the below-horizon convention.
-        _expectOffset(
-          geometry.actualHeadingProjection(90, 0),
-          const Offset(0, -1),
-        );
-        _expectOffset(
-          geometry.actualHeadingProjection(90, -40),
-          Offset(0, math.cos(40 * math.pi / 180)),
-        );
-        // Other bearings still have a direction even though the panel is vertical.
-        _expectOffset(
-          geometry.targetHeadingProjection(0, 0),
-          const Offset(-1, 0),
-        );
-        _expectOffset(
-          geometry.targetHeadingProjection(180, 0),
-          const Offset(1, 0),
-        );
-      },
-    );
-
-    test('targets follow their projected bearing on either side of zero', () {
-      final fraction = math.cos(40 * math.pi / 180);
-      for (final panelElevation in [0.001, -0.001]) {
-        final geometry = _eastFacingGeometry(panelElevation);
-        // Here projected east is (0, -sin(panelElevation)); west is opposite.
-        for (final targetElevation in [40.0, -40.0]) {
-          final eastY = panelElevation > 0 ? -fraction : fraction;
-          _expectOffset(
-            geometry.targetHeadingProjection(90, targetElevation),
-            Offset(0, eastY),
-          );
-          _expectOffset(
-            geometry.targetHeadingProjection(270, targetElevation),
-            Offset(0, -eastY),
-          );
-        }
-      }
-    });
-
+  group('heading projections', () {
     test('vertical targets are dots without a required bearing', () {
       for (final geometry in [
-        _eastFacingGeometry(0),
+        _utGeometry(90),
         ObstructionMapGeometry(
           ObstructionMapReferenceFrame.FRAME_EARTH,
           const DishOrientation(),
         ),
       ]) {
         for (final elevation in [-90.0, 90.0]) {
-          expect(
-            geometry.targetHeadingProjection(null, elevation),
-            Offset.zero,
-          );
-          expect(geometry.targetHeadingProjection(270, elevation), Offset.zero);
+          expect(geometry.headingProjection(null, elevation), Offset.zero);
+          expect(geometry.headingProjection(270, elevation), Offset.zero);
         }
       }
     });
 
-    test('targets require valid angles, a known frame and UT attitude', () {
+    test('headings require valid angles, a known frame and UT attitude', () {
       for (final frame in ObstructionMapReferenceFrame.values) {
         final geometry = ObstructionMapGeometry(
           frame,
-          _eastFacingGeometry(60).orientation,
+          _utGeometry(90).orientation,
         );
         for (final elevation in [
           null,
@@ -134,14 +53,14 @@ void main() {
           -91.0,
           91.0,
         ]) {
-          expect(geometry.targetHeadingProjection(90, elevation), isNull);
+          expect(geometry.headingProjection(90, elevation), isNull);
         }
-        expect(geometry.targetHeadingProjection(null, 60), isNull);
-        expect(geometry.targetHeadingProjection(double.nan, 60), isNull);
-        expect(geometry.targetHeadingProjection(double.infinity, 60), isNull);
+        expect(geometry.headingProjection(null, 60), isNull);
+        expect(geometry.headingProjection(double.nan, 60), isNull);
+        expect(geometry.headingProjection(double.infinity, 60), isNull);
         if (frame == ObstructionMapReferenceFrame.FRAME_UNKNOWN) {
-          expect(geometry.targetHeadingProjection(90, 60), isNull);
-          expect(geometry.targetHeadingProjection(null, 90), isNull);
+          expect(geometry.headingProjection(90, 60), isNull);
+          expect(geometry.headingProjection(null, 90), isNull);
         }
       }
       for (final frame in [
@@ -149,17 +68,14 @@ void main() {
         ObstructionMapReferenceFrame.FRAME_UT,
       ]) {
         final geometry = ObstructionMapGeometry(frame, const DishOrientation());
-        expect(geometry.targetHeadingProjection(90, 60), isNull);
-        expect(geometry.targetHeadingProjection(null, 90), isNull);
+        expect(geometry.headingProjection(90, 60), isNull);
+        expect(geometry.headingProjection(null, 90), isNull);
       }
       final earth = ObstructionMapGeometry(
         ObstructionMapReferenceFrame.FRAME_EARTH,
         const DishOrientation(),
       );
-      _expectOffset(
-        earth.targetHeadingProjection(90, 60),
-        const Offset(0.5, 0),
-      );
+      _expectOffset(earth.headingProjection(90, 60), const Offset(0.5, 0));
     });
   });
 
@@ -300,68 +216,132 @@ void main() {
     });
   });
 
-  group('projected sectors', () {
-    test('tilt preserves relative lengths when inverting north and east', () {
-      final geometry = _tiltedGeometry(math.pi / 3);
-      // A 60-degree X tilt projects N to (1, 0), E to (0, -1/2).
-      // Thus (3, -2) means 3 N + 4 E: 53.1 degrees, in NE-to-E.
-      // Normalizing N and E separately would put it at 33.7 degrees instead.
-      expect(geometry.sectorIndex(const Offset(3, -2)), 1);
-      expect(geometry.sectorIndex(const Offset(-3, 2)), 5);
-      expect(geometry.sectorIndex(Offset.zero), isNull);
-      _expectOffset(
-        geometry.sectorBoundaries![1],
-        Offset(2 / math.sqrt(5), -1 / math.sqrt(5)),
+  group('UT sectors', () {
+    test('sector indices match the dish web interface bearings', () {
+      // Independent oracle from the dish web interface: source rows are
+      // drawn along canvas x and columns along canvas y, then the canvas is
+      // turned clockwise by azimuth - 90 degrees under a north-up compass.
+      for (final (rows, cols) in [(7, 7), (8, 8), (9, 12)]) {
+        for (final azimuth in [0.0, 82.6, 135.0, 270.0, 359.0]) {
+          final geometry = _utGeometry(azimuth);
+          var checked = 0;
+          for (var cell = 0; cell < rows * cols; cell++) {
+            final gu = cell % cols + 0.5 - cols / 2;
+            final gv = cell ~/ cols + 0.5 - rows / 2;
+            if (gu == 0 && gv == 0) continue;
+            final bearing =
+                (math.atan2(gv, -gu) * 180 / math.pi + azimuth - 90) % 360;
+            final wedge = bearing / 45;
+            if ((wedge - wedge.round()).abs() < 1e-6) continue;
+            final signal = List<double>.filled(rows * cols, -1);
+            signal[cell] = 0;
+            final map = ObstructionMapData.fromResponse(
+              DishGetObstructionMapResponse(
+                numRows: rows,
+                numCols: cols,
+                snr: signal,
+                mapReferenceFrame: ObstructionMapReferenceFrame.FRAME_UT,
+              ),
+            )!;
+            final sectors = ObstructionSectorOverlay.fromMap(
+              map,
+              geometry,
+            )!.sectors.where((sector) => sector.observed > 0);
+            expect(
+              sectors.single.index,
+              wedge.floor() % 8,
+              reason: '${rows}x$cols azimuth $azimuth cell $cell',
+            );
+            checked++;
+          }
+          // Axes and diagonals lie on wedge boundaries at some azimuths.
+          expect(checked, greaterThan(rows * cols ~/ 3));
+        }
+      }
+    });
+
+    test('the right source column faces azimuth + 90 degrees', () {
+      // Live check: azimuth 82.6 put the right column at 172.6 degrees.
+      final signal = List<double>.filled(49, -1);
+      signal[3 * 7 + 6] = 0; // Right column, middle row.
+      signal[6 * 7 + 3] = 1; // Bottom row, middle column: the azimuth.
+      signal[3 * 7 + 3] = 0; // Center has no direction.
+      DishGetObstructionMapResponse response(
+        ObstructionMapReferenceFrame frame,
+      ) => DishGetObstructionMapResponse(
+        numRows: 7,
+        numCols: 7,
+        snr: signal,
+        mapReferenceFrame: frame,
       );
-      expect(geometry.northRotation, closeTo(-math.pi / 2, 1e-10));
+      final geometry = _utGeometry(82.6);
+      for (final map in [
+        ObstructionMapData.fromResponse(
+          response(ObstructionMapReferenceFrame.FRAME_UT),
+        )!,
+        // An unknown or omitted frame is dish-relative from API 15.
+        ObstructionMapData.fromResponse(
+          response(ObstructionMapReferenceFrame.FRAME_UNKNOWN),
+          apiVersion: 15,
+        )!,
+      ]) {
+        expect(map.frame, ObstructionMapReferenceFrame.FRAME_UT);
+        expect(map.blocked, 2);
+        final sectors = ObstructionSectorOverlay.fromMap(
+          map,
+          geometry,
+        )!.sectors;
+        expect(sectors[3].observed, 1); // 135..180 holds 172.6.
+        expect(sectors[3].blockedFraction, 1);
+        expect(sectors[1].observed, 1); // 45..90 holds 82.6.
+        expect(sectors[1].blocked, 0);
+        expect(sectors.map((s) => s.observed).reduce((a, b) => a + b), 2);
+        expect(sectors[0].blockedFraction, isNull);
+      }
+      // The displayed grid has its columns reversed: bottom is the azimuth,
+      // right is azimuth - 90, and north-up display turns it accordingly.
+      _expectOffset(geometry.horizontalDirection(82.6), const Offset(0, 1));
+      _expectOffset(geometry.horizontalDirection(352.6), const Offset(1, 0));
       _expectOffset(
         geometry.rotate(geometry.horizontalDirection(0)!),
         const Offset(0, -1),
       );
+      _expectOffset(
+        geometry.rotate(geometry.horizontalDirection(90)!),
+        const Offset(1, 0),
+      );
+
+      // Without a known API version an unknown frame keeps no references.
+      for (final apiVersion in [null, 14]) {
+        final unknown = ObstructionMapData.fromResponse(
+          response(ObstructionMapReferenceFrame.FRAME_UNKNOWN),
+          apiVersion: apiVersion,
+        )!;
+        expect(unknown.frame, ObstructionMapReferenceFrame.FRAME_UNKNOWN);
+        expect(unknown.mirrored, isFalse);
+      }
     });
 
-    test('sector aggregation uses tilted geometry and excludes center', () {
-      final signal = List<double>.filled(49, -1);
-      signal[1 * 7 + 6] = 0; // Offset (3, -2).
-      signal[3 * 7 + 3] = 0; // Center has no direction.
-      final map = ObstructionMapData.fromResponse(
-        DishGetObstructionMapResponse(
-          numRows: 7,
-          numCols: 7,
-          snr: signal,
-          mapReferenceFrame: ObstructionMapReferenceFrame.FRAME_UT,
+    test('unknown frames and missing azimuth hide sectors', () {
+      for (final geometry in [
+        ObstructionMapGeometry(
+          ObstructionMapReferenceFrame.FRAME_UNKNOWN,
+          _utGeometry(90).orientation,
         ),
-      )!;
-      final overlay = ObstructionSectorOverlay.fromMap(
-        map,
-        _tiltedGeometry(math.pi / 3),
-      )!;
-      expect(map.blocked, 2);
-      expect(overlay.sectors[1].observed, 1);
-      expect(overlay.sectors[1].blocked, 1);
-      expect(overlay.sectors[1].blockedFraction, 1);
-      expect(overlay.sectors.map((s) => s.observed).reduce((a, b) => a + b), 1);
-      expect(overlay.sectors[0].blockedFraction, isNull);
+        ObstructionMapGeometry(
+          ObstructionMapReferenceFrame.FRAME_UT,
+          const DishOrientation(),
+        ),
+        ObstructionMapGeometry(
+          ObstructionMapReferenceFrame.FRAME_UT,
+          DishOrientation.fromStatus(
+            DishGetStatusResponse(boresightElevationDeg: 60),
+          ),
+        ),
+      ]) {
+        expect(geometry.sectorBoundaries, isNull);
+        expect(geometry.sectorIndex(const Offset(1, -1)), isNull);
+      }
     });
-
-    test(
-      'unknown frames, missing attitude and vertical panels hide sectors',
-      () {
-        for (final geometry in [
-          ObstructionMapGeometry(
-            ObstructionMapReferenceFrame.FRAME_UNKNOWN,
-            const DishOrientation(),
-          ),
-          ObstructionMapGeometry(
-            ObstructionMapReferenceFrame.FRAME_UT,
-            const DishOrientation(),
-          ),
-          _tiltedGeometry(math.pi / 2),
-        ]) {
-          expect(geometry.sectorBoundaries, isNull);
-          expect(geometry.sectorIndex(const Offset(1, -1)), isNull);
-        }
-      },
-    );
   });
 }

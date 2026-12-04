@@ -65,33 +65,63 @@ void main() {
     }
   });
 
-  testWidgets('bitmap ignores reference frames', (tester) async {
-    Uint8List? firstPixels;
-    for (final frame in [
-      ObstructionMapReferenceFrame.FRAME_EARTH,
-      ObstructionMapReferenceFrame.FRAME_UT,
-      ObstructionMapReferenceFrame.FRAME_UNKNOWN,
-    ]) {
+  testWidgets('bitmap reverses columns of dish-relative grids only', (
+    tester,
+  ) async {
+    Future<Uint8List> pixels(
+      List<double> snr,
+      ObstructionMapReferenceFrame frame, {
+      int? apiVersion,
+    }) async {
       final map = ObstructionMapData.fromResponse(
         DishGetObstructionMapResponse(
           numRows: 2,
           numCols: 3,
-          snr: [-1, 0, 0.5, 1, 0.25, 0.75],
+          snr: snr,
           mapReferenceFrame: frame,
         ),
+        apiVersion: apiVersion,
       )!;
       final image = generateObstructionBitmap(map);
       try {
-        final pixels = await _pixels(tester, image);
-        if (firstPixels == null) {
-          firstPixels = pixels;
-        } else {
-          expect(pixels, firstPixels);
-        }
+        return await _pixels(tester, image);
       } finally {
         image.dispose();
       }
     }
+
+    const snr = [-1.0, 0.0, 0.5, 1.0, 0.25, 0.75];
+    const reversed = [0.5, 0.0, -1.0, 0.75, 0.25, 1.0];
+    final earth = await pixels(snr, ObstructionMapReferenceFrame.FRAME_EARTH);
+    expect(
+      await pixels(snr, ObstructionMapReferenceFrame.FRAME_UNKNOWN),
+      earth,
+    );
+    expect(
+      await pixels(
+        snr,
+        ObstructionMapReferenceFrame.FRAME_UNKNOWN,
+        apiVersion: 14,
+      ),
+      earth,
+    );
+    expect(
+      await pixels(reversed, ObstructionMapReferenceFrame.FRAME_UT),
+      earth,
+    );
+    // An unknown or omitted frame is dish-relative from API 15.
+    expect(
+      await pixels(
+        reversed,
+        ObstructionMapReferenceFrame.FRAME_UNKNOWN,
+        apiVersion: 15,
+      ),
+      earth,
+    );
+    expect(
+      await pixels(snr, ObstructionMapReferenceFrame.FRAME_UT),
+      isNot(earth),
+    );
   });
 
   test('bitmap returns a synchronous image and disposes its picture', () {

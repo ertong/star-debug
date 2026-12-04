@@ -49,11 +49,9 @@ class ObstructionSectorOverlay {
     for (var i = 0; i < map.signal.length; i++) {
       final cell = ObstructionMapData.classify(map.signal[i]);
       if (cell == ObstructionCell.unknown) continue;
+      final dx = i % map.cols + 0.5 - map.cols / 2;
       final index = geometry.sectorIndex(
-        Offset(
-          i % map.cols + 0.5 - map.cols / 2,
-          i ~/ map.cols + 0.5 - map.rows / 2,
-        ),
+        Offset(map.mirrored ? -dx : dx, i ~/ map.cols + 0.5 - map.rows / 2),
       );
       if (index == null) continue;
       observed[index]++;

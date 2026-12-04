@@ -76,6 +76,9 @@ class Messages {
   GrpcMessages get grpc => GrpcMessages(this);
   ObstructionsMessages get obstructions => ObstructionsMessages(this);
   SharingMessages get sharing => SharingMessages(this);
+  DishAlertsMessages get dishAlerts => DishAlertsMessages(this);
+  RouterAlertsMessages get routerAlerts => RouterAlertsMessages(this);
+  EventsMessages get events => EventsMessages(this);
 }
 
 class GeneralMessages {
@@ -88,9 +91,9 @@ class GeneralMessages {
   String get lang => """English""";
 
   /// ```dart
-  /// "Star Debug"
+  /// "StarDebug"
   /// ```
-  String get app_name => """Star Debug""";
+  String get app_name => """StarDebug""";
 
   /// ```dart
   /// "Language"
@@ -253,24 +256,24 @@ class GeneralMessages {
   String get charts => """Charts""";
 
   /// ```dart
-  /// "Save Debug Data"
+  /// "Save debug data"
   /// ```
-  String get save_debug_data => """Save Debug Data""";
+  String get save_debug_data => """Save debug data""";
 
   /// ```dart
-  /// "To Clipboard"
+  /// "To clipboard"
   /// ```
-  String get to_clipboard => """To Clipboard""";
+  String get to_clipboard => """To clipboard""";
 
   /// ```dart
-  /// "To File"
+  /// "To file"
   /// ```
-  String get to_file => """To File""";
+  String get to_file => """To file""";
 
   /// ```dart
-  /// "Save As"
+  /// "Save as"
   /// ```
-  String get save_as => """Save As""";
+  String get save_as => """Save as""";
 
   /// ```dart
   /// "Share"
@@ -506,28 +509,24 @@ class ValkyrieMessages {
 
   /// ```dart
   /// """
-  /// Checks whether router BSSID (wireless MAC address) is found in databases from Valkyrie.
+  /// Checks whether the router BSSID (wireless MAC address) is in the Valkyrie databases.
   ///
-  /// The possible options are:
+  ///   - **Found** - the router's location may be visible online.
+  ///   - **Not found** - not in the database, at least not yet.
   ///
-  ///   - **Found** - BSSID is found in the Valkyrie database. It means its location can be exposed online.
-  ///   - **Not found** - BSSID is not found in the Valkyrie database ... at least not yet.
-  ///
-  /// In any case, it is recommended to change BSSID regularly for security-critical usage.
-  /// If not, it may help to expose the location of connected devices.
-  /// Moreover, in the case of a moving router, its route can be followed.
+  /// A known BSSID can reveal where connected devices are, and the route of a moving router.
+  /// For security-critical use, change it regularly: since about January 2023, a factory reset
+  /// gives the router a new random BSSID.
   /// """
   /// ```
-  String get hint => """Checks whether router BSSID (wireless MAC address) is found in databases from Valkyrie.
+  String get hint => """Checks whether the router BSSID (wireless MAC address) is in the Valkyrie databases.
 
-The possible options are:
+  - **Found** - the router's location may be visible online.
+  - **Not found** - not in the database, at least not yet.
 
-  - **Found** - BSSID is found in the Valkyrie database. It means its location can be exposed online. 
-  - **Not found** - BSSID is not found in the Valkyrie database ... at least not yet.   
-
-In any case, it is recommended to change BSSID regularly for security-critical usage. 
-If not, it may help to expose the location of connected devices. 
-Moreover, in the case of a moving router, its route can be followed.
+A known BSSID can reveal where connected devices are, and the route of a moving router.
+For security-critical use, change it regularly: since about January 2023, a factory reset
+gives the router a new random BSSID.
 """;
 }
 
@@ -541,9 +540,9 @@ class WifiMessages {
   String get setup => """Setup""";
 
   /// ```dart
-  /// "Setup Wifi"
+  /// "Set up Wi-Fi"
   /// ```
-  String get setup_wifi => """Setup Wifi""";
+  String get setup_wifi => """Set up Wi-Fi""";
 
   /// ```dart
   /// "Network name"
@@ -571,9 +570,9 @@ class WifiMessages {
   String get bypass => """Bypass""";
 
   /// ```dart
-  /// "Setup SSID and password"
+  /// "Set up SSID and password"
   /// ```
-  String get setup_ssid_and_password => """Setup SSID and password""";
+  String get setup_ssid_and_password => """Set up SSID and password""";
 
   /// ```dart
   /// "STARLINK/no password"
@@ -598,10 +597,10 @@ class WifiMessages {
       """You have selected to leave the default network name "STARLINK" and no password. Confirm?""";
 
   /// ```dart
-  /// "You have selected to enable bypass mode. The router will be not accessible in this mode until the next hardware reset. Confirm?"
+  /// "You have selected to enable bypass mode. The router will not be accessible in this mode until a factory reset. Confirm?"
   /// ```
   String get setup_bypass =>
-      """You have selected to enable bypass mode. The router will be not accessible in this mode until the next hardware reset. Confirm?""";
+      """You have selected to enable bypass mode. The router will not be accessible in this mode until a factory reset. Confirm?""";
 
   /// ```dart
   /// "8 chars or more"
@@ -619,9 +618,9 @@ class LiveMessages {
   String get starlink_live => """Starlink Live""";
 
   /// ```dart
-  /// "Check Update"
+  /// "Check update"
   /// ```
-  String get check_update => """Check Update""";
+  String get check_update => """Check update""";
 
   /// ```dart
   /// "Outages"
@@ -629,9 +628,9 @@ class LiveMessages {
   String get outages => """Outages""";
 
   /// ```dart
-  /// "Event Logs"
+  /// "Event log"
   /// ```
-  String get event_logs => """Event Logs""";
+  String get event_logs => """Event log""";
 
   /// ```dart
   /// "... $n records before ..."
@@ -719,9 +718,9 @@ class HeaderMessages {
   String get alerts => """Alerts""";
 
   /// ```dart
-  /// "Device Info"
+  /// "Device info"
   /// ```
-  String get device_info => """Device Info""";
+  String get device_info => """Device info""";
 
   /// ```dart
   /// "Config"
@@ -729,9 +728,9 @@ class HeaderMessages {
   String get config => """Config""";
 
   /// ```dart
-  /// "GNSS Stats"
+  /// "GNSS stats"
   /// ```
-  String get gnss_stats => """GNSS Stats""";
+  String get gnss_stats => """GNSS stats""";
 
   /// ```dart
   /// "Antenna"
@@ -739,9 +738,9 @@ class HeaderMessages {
   String get antenna => """Antenna""";
 
   /// ```dart
-  /// "Ready States"
+  /// "Ready states"
   /// ```
-  String get ready_states => """Ready States""";
+  String get ready_states => """Ready states""";
 
   /// ```dart
   /// "Initialization duration (sec)"
@@ -865,9 +864,9 @@ class AppTabsMessages {
   String get device_uptime => """Device uptime""";
 
   /// ```dart
-  /// "WiFi IP address"
+  /// "Wi-Fi IP address"
   /// ```
-  String get wifi_ip_address => """WiFi IP address""";
+  String get wifi_ip_address => """Wi-Fi IP address""";
 
   /// ```dart
   /// "Local connection type"
@@ -920,24 +919,24 @@ class AppTabsMessages {
   String get public_ip_address => """Public IP address""";
 
   /// ```dart
-  /// "WiFi SSID"
+  /// "Wi-Fi SSID"
   /// ```
-  String get wifi_ssid => """WiFi SSID""";
+  String get wifi_ssid => """Wi-Fi SSID""";
 
   /// ```dart
-  /// "WiFi BSSID"
+  /// "Wi-Fi BSSID"
   /// ```
-  String get wifi_bssid => """WiFi BSSID""";
+  String get wifi_bssid => """Wi-Fi BSSID""";
 
   /// ```dart
-  /// "WiFi frequency"
+  /// "Wi-Fi frequency"
   /// ```
-  String get wifi_frequency => """WiFi frequency""";
+  String get wifi_frequency => """Wi-Fi frequency""";
 
   /// ```dart
-  /// "WiFi signal strength"
+  /// "Wi-Fi signal strength"
   /// ```
-  String get wifi_signal_strength => """WiFi signal strength""";
+  String get wifi_signal_strength => """Wi-Fi signal strength""";
 
   /// ```dart
   /// "Sensors"
@@ -973,18 +972,6 @@ class OnlineMessages {
 class GrpcMessages {
   final Messages _parent;
   const GrpcMessages(this._parent);
-
-  /// ```dart
-  /// """
-  /// The possible options are:
-  ///
-  /// - OTHER_OPTIONS
-  /// """
-  /// ```
-  String get possible_options__hint => """The possible options are:
-
-- OTHER_OPTIONS
-""";
   DeviceInfoGrpcMessages get DeviceInfo => DeviceInfoGrpcMessages(this);
   BootInfoGrpcMessages get BootInfo => BootInfoGrpcMessages(this);
   DishOutageGrpcMessages get DishOutage => DishOutageGrpcMessages(this);
@@ -1081,9 +1068,9 @@ class DeviceInfoGrpcMessages {
   String get generation_number => """Generation number""";
 
   /// ```dart
-  /// "Starlink cohoused"
+  /// "Built-in router"
   /// ```
-  String get dish_cohoused => """Starlink cohoused""";
+  String get dish_cohoused => """Built-in router""";
 
   /// ```dart
   /// "Build date"
@@ -1146,6 +1133,11 @@ class BootInfoGrpcMessages {
 - **HARDWARE_WATCHDOG** - Reboot triggered by hardware watchdog.
 - **REPEATER_UNTRUSTED_FDIR** - Reboot triggered by untrusted repeater fault detection.
 """;
+
+  /// ```dart
+  /// "$reason, times"
+  /// ```
+  String reason_count(reason) => """$reason, times""";
 }
 
 class DishOutageGrpcMessages {
@@ -1166,16 +1158,18 @@ class DishOutageGrpcMessages {
   ///   Should not hang in this state for too long. Most of the time, it is waiting for GPS.
   /// - **STOWED** - The dish is stowed to be packaged for storage.
   /// - **THERMAL_SHUTDOWN** - Dish is overheated. Waiting to cool down.
-  /// - **NO_SCHEDULE**
-  /// - **NO_SATS** - No enough GPS signal received.
-  /// - **OBSTRUCTED** - Too many signal obstructions. Ensure the dish has a 140° view of the sky
-  ///   (at least in the part, where it is usually oriented).
+  /// - **NO_SCHEDULE** - The dish took longer than expected to get its configuration from the
+  ///   Starlink network.
+  /// - **NO_SATS** - No Starlink satellites were available to communicate with.
+  /// - **OBSTRUCTED** - Too many obstructions. The dish needs a clear view of the sky: a 110° cone
+  ///   around where it points (140° for High Performance dishes).
   /// - **NO_DOWNLINK** - No downlink from satellites is established.
   /// - **NO_PINGS** - The dish is not receiving any pings from the network.
   /// - **ACTUATOR_ACTIVITY** - The dish actuators are moving (tilting or rotating).
   /// - **CABLE_TEST** - The dish is performing a cable diagnostics test.
   /// - **SLEEPING** - The dish is in power save (sleep) mode.
   /// - **SKY_SEARCH** - The dish is searching the sky for satellites.
+  /// - **INHIBIT_RF** - The dish radio (phased array) was disabled manually, e.g. with Inhibit RF.
   /// """
   /// ```
   String get cause__hint =>
@@ -1186,16 +1180,18 @@ class DishOutageGrpcMessages {
   Should not hang in this state for too long. Most of the time, it is waiting for GPS.
 - **STOWED** - The dish is stowed to be packaged for storage.
 - **THERMAL_SHUTDOWN** - Dish is overheated. Waiting to cool down.
-- **NO_SCHEDULE**
-- **NO_SATS** - No enough GPS signal received.
-- **OBSTRUCTED** - Too many signal obstructions. Ensure the dish has a 140° view of the sky
-  (at least in the part, where it is usually oriented).
+- **NO_SCHEDULE** - The dish took longer than expected to get its configuration from the
+  Starlink network.
+- **NO_SATS** - No Starlink satellites were available to communicate with.
+- **OBSTRUCTED** - Too many obstructions. The dish needs a clear view of the sky: a 110° cone
+  around where it points (140° for High Performance dishes).
 - **NO_DOWNLINK** - No downlink from satellites is established.
 - **NO_PINGS** - The dish is not receiving any pings from the network.
 - **ACTUATOR_ACTIVITY** - The dish actuators are moving (tilting or rotating).
 - **CABLE_TEST** - The dish is performing a cable diagnostics test.
 - **SLEEPING** - The dish is in power save (sleep) mode.
 - **SKY_SEARCH** - The dish is searching the sky for satellites.
+- **INHIBIT_RF** - The dish radio (phased array) was disabled manually, e.g. with Inhibit RF.
 """;
 
   /// ```dart
@@ -1252,20 +1248,40 @@ class DishGpsStatsGrpcMessages {
       """Whether GPS satellite visibility was lost after Time To First Fix (TTFF). May indicate GPS antenna issues.""";
 
   /// ```dart
-  /// "Don't trust Dishy's GPS"
+  /// "GPS inhibited"
   /// ```
-  String get inhibit_gps => """Don't trust Dishy's GPS""";
+  String get inhibit_gps => """GPS inhibited""";
 
   /// ```dart
-  /// "Whether the dish's internal GPS is being ignored in favor of an alternative location source."
+  /// "The dish ignores its own GPS and uses another location source."
   /// ```
   String get inhibit_gps__hint =>
-      """Whether the dish's internal GPS is being ignored in favor of an alternative location source.""";
+      """The dish ignores its own GPS and uses another location source.""";
 
   /// ```dart
   /// "Position filter state"
   /// ```
   String get pnt_filter_convergence_state => """Position filter state""";
+
+  /// ```dart
+  /// """
+  /// State of the dish's position, navigation and timing (PNT) filter. The possible options are:
+  ///
+  /// - **FILTER_RESET** - The filter was reset and is not estimating yet.
+  /// - **FILTER_UNCONVERGED** - Running, but not converged yet.
+  /// - **FILTER_CONVERGED** - Converged; the estimate is stable.
+  /// - **FILTER_FAULTED** - The filter has faulted.
+  /// - **FILTER_INVALID** - The state is invalid.
+  /// """
+  /// ```
+  String get pnt_filter_convergence_state__hint => """State of the dish's position, navigation and timing (PNT) filter. The possible options are:
+
+- **FILTER_RESET** - The filter was reset and is not estimating yet.
+- **FILTER_UNCONVERGED** - Running, but not converged yet.
+- **FILTER_CONVERGED** - Converged; the estimate is stable.
+- **FILTER_FAULTED** - The filter has faulted.
+- **FILTER_INVALID** - The state is invalid.
+""";
 }
 
 class DishBatteryStatsGrpcMessages {
@@ -1434,10 +1450,10 @@ class DishInitDurationGrpcMessages {
   String get attitudeInitialization => """Attitude initialization""";
 
   /// ```dart
-  /// "The terminal was able to understand its initial position (where is the top, where is the bottom, how it is tilted)."
+  /// "Time until the dish determined its orientation (which way is up and how it is tilted)."
   /// ```
   String get attitudeInitialization_hint =>
-      """The terminal was able to understand its initial position (where is the top, where is the bottom, how it is tilted).""";
+      """Time until the dish determined its orientation (which way is up and how it is tilted).""";
 
   /// ```dart
   /// "Burst detected"
@@ -1445,10 +1461,10 @@ class DishInitDurationGrpcMessages {
   String get burstDetected => """Burst detected""";
 
   /// ```dart
-  /// "The terminal heard the signal of the Starlink satellite."
+  /// "Time until the dish first heard a Starlink satellite signal."
   /// ```
   String get burstDetected_hint =>
-      """The terminal heard the signal of the Starlink satellite.""";
+      """Time until the dish first heard a Starlink satellite signal.""";
 
   /// ```dart
   /// "EKF converged"
@@ -1456,10 +1472,10 @@ class DishInitDurationGrpcMessages {
   String get ekfConverged => """EKF converged""";
 
   /// ```dart
-  /// "The terminal was able to understand its initial position (similar to Attitude initialization), but it is already stable, everything has converged and the terminal is already sure how it is turned."
+  /// "Time until the dish's orientation estimate (EKF filter) became stable."
   /// ```
   String get ekfConverged_hint =>
-      """The terminal was able to understand its initial position (similar to Attitude initialization), but it is already stable, everything has converged and the terminal is already sure how it is turned.""";
+      """Time until the dish's orientation estimate (EKF filter) became stable.""";
 
   /// ```dart
   /// "First CPlane"
@@ -1467,10 +1483,10 @@ class DishInitDurationGrpcMessages {
   String get firstCplane => """First CPlane""";
 
   /// ```dart
-  /// "The terminal received the first control data packet from the satellite."
+  /// "Time until the dish received its first control-plane packet from a satellite."
   /// ```
   String get firstCplane_hint =>
-      """The terminal received the first control data packet from the satellite.""";
+      """Time until the dish received its first control-plane packet from a satellite.""";
 
   /// ```dart
   /// "First PoP ping"
@@ -1478,10 +1494,10 @@ class DishInitDurationGrpcMessages {
   String get firstPopPing => """First PoP ping""";
 
   /// ```dart
-  /// "The terminal pinged the Point of Presence on the ground for the first time."
+  /// "Time until the first ping to the Point of Presence (PoP) on the ground."
   /// ```
   String get firstPopPing_hint =>
-      """The terminal pinged the Point of Presence on the ground for the first time.""";
+      """Time until the first ping to the Point of Presence (PoP) on the ground.""";
 
   /// ```dart
   /// "GPS valid"
@@ -1489,10 +1505,10 @@ class DishInitDurationGrpcMessages {
   String get gpsValid => """GPS valid""";
 
   /// ```dart
-  /// "GPS became a valid GPS and gave an accurate position."
+  /// "Time until the dish got a valid GPS position."
   /// ```
   String get gpsValid_hint =>
-      """GPS became a valid GPS and gave an accurate position.""";
+      """Time until the dish got a valid GPS position.""";
 
   /// ```dart
   /// "Initial network entry"
@@ -1500,10 +1516,10 @@ class DishInitDurationGrpcMessages {
   String get initialNetworkEntry => """Initial network entry""";
 
   /// ```dart
-  /// "The terminal has connected to the Starlink network for the first time and started communication."
+  /// "Time until the dish first joined the Starlink network."
   /// ```
   String get initialNetworkEntry_hint =>
-      """The terminal has connected to the Starlink network for the first time and started communication.""";
+      """Time until the dish first joined the Starlink network.""";
 
   /// ```dart
   /// "Network schedule"
@@ -1511,10 +1527,10 @@ class DishInitDurationGrpcMessages {
   String get networkSchedule => """Network schedule""";
 
   /// ```dart
-  /// "The terminal has received the first data packet with the cell schedule."
+  /// "Time until the dish received its first network schedule (when to talk to which satellite)."
   /// ```
   String get networkSchedule_hint =>
-      """The terminal has received the first data packet with the cell schedule.""";
+      """Time until the dish received its first network schedule (when to talk to which satellite).""";
 
   /// ```dart
   /// "RF ready"
@@ -1522,10 +1538,10 @@ class DishInitDurationGrpcMessages {
   String get rfReady => """RF ready""";
 
   /// ```dart
-  /// "The terminal has completed antenna initialization without errors in XPHY, RF, SCP, etc."
+  /// "Time until the antenna (RF, XPHY, SCP) finished initializing without errors."
   /// ```
   String get rfReady_hint =>
-      """The terminal has completed antenna initialization without errors in XPHY, RF, SCP, etc.""";
+      """Time until the antenna (RF, XPHY, SCP) finished initializing without errors.""";
 
   /// ```dart
   /// "Stable connection"
@@ -1533,10 +1549,10 @@ class DishInitDurationGrpcMessages {
   String get stableConnection => """Stable connection""";
 
   /// ```dart
-  /// "The terminal has received a stable connection to the network."
+  /// "Time until the connection to the network became stable."
   /// ```
   String get stableConnection_hint =>
-      """The terminal has received a stable connection to the network.""";
+      """Time until the connection to the network became stable.""";
 }
 
 class DishConfigGrpcMessages {
@@ -1552,16 +1568,16 @@ class DishConfigGrpcMessages {
   /// """
   /// The possible options are:
   ///
-  /// - **AUTO** - The dish automatically melts snow when detected.
-  /// - **ALWAYS_ON** - Snow melting heater is always on.
-  /// - **ALWAYS_OFF** - Snow melting heater is always off.
+  /// - **AUTO** - Automatic: heats up when snow is detected.
+  /// - **ALWAYS_ON** - Pre-heat: keeps warm to resist snow build-up; uses more power.
+  /// - **ALWAYS_OFF** - Off: never uses extra power to melt snow.
   /// """
   /// ```
   String get snow_melt_mode__hint => """The possible options are:
 
-- **AUTO** - The dish automatically melts snow when detected.
-- **ALWAYS_ON** - Snow melting heater is always on.
-- **ALWAYS_OFF** - Snow melting heater is always off.
+- **AUTO** - Automatic: heats up when snow is detected.
+- **ALWAYS_ON** - Pre-heat: keeps warm to resist snow build-up; uses more power.
+- **ALWAYS_OFF** - Off: never uses extra power to melt snow.
 """;
 
   /// ```dart
@@ -1598,14 +1614,16 @@ with internet access and dish access. You can find this setting in
   /// """
   /// The possible options are:
   ///
-  /// - **TILT_LIKE_NORMAL** - The dish tilts normally to track satellites.
-  /// - **FORCE_LEVEL** - The dish is forced to stay level (horizontal).
+  /// - **TILT_LIKE_NORMAL** - Automatic (recommended): the dish aligns itself for best performance.
+  /// - **FORCE_LEVEL** - Flat: best if the dish is often used while moving. It may not be
+  ///   completely flat, so snow and rain can run off.
   /// """
   /// ```
   String get level_dish_mode__hint => """The possible options are:
 
-- **TILT_LIKE_NORMAL** - The dish tilts normally to track satellites.
-- **FORCE_LEVEL** - The dish is forced to stay level (horizontal).
+- **TILT_LIKE_NORMAL** - Automatic (recommended): the dish aligns itself for best performance.
+- **FORCE_LEVEL** - Flat: best if the dish is often used while moving. It may not be
+  completely flat, so snow and rain can run off.
 """;
 
   /// ```dart
@@ -1635,10 +1653,10 @@ with internet access and dish access. You can find this setting in
   String get swupdate_reboot_hour => """Software update reboot time""";
 
   /// ```dart
-  /// "Hour, in the dish's local time, at which the dish reboots to install downloaded software updates. You can select it in the Starlink app; the default is around 3:00."
+  /// "The dish reboots to install downloaded software updates in a window around this hour, in the dish's local time. You can select it in the Starlink app; the default is around 3:00."
   /// ```
   String get swupdate_reboot_hour__hint =>
-      """Hour, in the dish's local time, at which the dish reboots to install downloaded software updates. You can select it in the Starlink app; the default is around 3:00.""";
+      """The dish reboots to install downloaded software updates in a window around this hour, in the dish's local time. You can select it in the Starlink app; the default is around 3:00.""";
 
   /// ```dart
   /// "Auto-off after losing external power"
@@ -1860,6 +1878,23 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
       """Bandwidth restriction (upload)""";
 
   /// ```dart
+  /// """
+  /// Why the dish limits speed in this direction. The possible options are:
+  ///
+  /// - **NO_LIMIT** - No restriction.
+  /// - **OVERAGE_LIMIT** - Out of high-speed data.
+  /// - **LOW_SPEED_POLICY_LIMIT** - Low-speed plan.
+  /// """
+  /// ```
+  String get bandwidth_restricted__hint =>
+      """Why the dish limits speed in this direction. The possible options are:
+
+- **NO_LIMIT** - No restriction.
+- **OVERAGE_LIMIT** - Out of high-speed data.
+- **LOW_SPEED_POLICY_LIMIT** - Low-speed plan.
+""";
+
+  /// ```dart
   /// "Account shard"
   /// ```
   String get account_shard => """Account shard""";
@@ -1904,14 +1939,14 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
       """The dish has idled its radio because the available power is insufficient, for example a weak USB-C source or a low battery. The meaning is inferred from the field name.""";
 
   /// ```dart
-  /// "Downlink Throughput"
+  /// "Downlink throughput"
   /// ```
-  String get downlink_throughput_bps => """Downlink Throughput""";
+  String get downlink_throughput_bps => """Downlink throughput""";
 
   /// ```dart
-  /// "Uplink Throughput"
+  /// "Uplink throughput"
   /// ```
-  String get uplink_throughput_bps => """Uplink Throughput""";
+  String get uplink_throughput_bps => """Uplink throughput""";
 
   /// ```dart
   /// "PoP ping drop rate"
@@ -1919,9 +1954,9 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
   String get pop_ping_drop_rate => """PoP ping drop rate""";
 
   /// ```dart
-  /// "PoP ping latency"
+  /// "PoP ping latency, ms"
   /// ```
-  String get pop_ping_latency_ms => """PoP ping latency""";
+  String get pop_ping_latency_ms => """PoP ping latency, ms""";
 
   /// ```dart
   /// """
@@ -1960,9 +1995,9 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
       """Whether a stow command has been sent. When stowed, the dish folds flat for storage or transport.""";
 
   /// ```dart
-  /// "Panel boresight Azimuth angle, deg"
+  /// "Dish azimuth, deg"
   /// ```
-  String get boresight_azimuth_deg => """Panel boresight Azimuth angle, deg""";
+  String get boresight_azimuth_deg => """Dish azimuth, deg""";
 
   /// ```dart
   /// "The horizontal compass direction the dish antenna panel is currently pointing, in degrees."
@@ -1971,10 +2006,9 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
       """The horizontal compass direction the dish antenna panel is currently pointing, in degrees.""";
 
   /// ```dart
-  /// "Panel boresight Elevation angle, deg"
+  /// "Dish elevation, deg"
   /// ```
-  String get boresight_elevation_deg =>
-      """Panel boresight Elevation angle, deg""";
+  String get boresight_elevation_deg => """Dish elevation, deg""";
 
   /// ```dart
   /// "The vertical angle the dish antenna panel is currently pointing above the horizon, in degrees."
@@ -1986,6 +2020,12 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
   /// "Ethernet speed, Mbps"
   /// ```
   String get eth_speed_mbps => """Ethernet speed, Mbps""";
+
+  /// ```dart
+  /// "Link speed between the dish and the router. 1000 Mbps is expected; a lower speed usually means a damaged cable or connector."
+  /// ```
+  String get eth_speed_mbps__hint =>
+      """Link speed between the dish and the router. 1000 Mbps is expected; a lower speed usually means a damaged cable or connector.""";
 
   /// ```dart
   /// "Mobility class"
@@ -2159,7 +2199,8 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
   ///
   /// - **UNKNOWN_STATE**
   /// - **OKAY** - Service is operating normally.
-  /// - **NO_ACTIVE_ACCOUNT** - No active Starlink account is associated with this dish.
+  /// - **NO_ACTIVE_ACCOUNT** - No active Starlink account is associated with this dish. In Ukraine,
+  ///   this may also mean the terminal is not registered with the government.
   /// - **TOO_FAR_FROM_SERVICE_ADDRESS** - The dish is too far from the registered service address.
   /// - **IN_OCEAN** - The dish location is detected as being in the ocean.
   /// - **BLOCKED_COUNTRY** - Starlink service is not available in this country.
@@ -2167,10 +2208,11 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
   /// - **CELL_IS_DISABLED** - The Starlink cell serving this area is disabled.
   /// - **ROAM_RESTRICTED** - Roaming is restricted for this plan or location.
   /// - **UNKNOWN_LOCATION** - The dish cannot determine its location.
-  /// - **ACCOUNT_DISABLED** - The Starlink account has been disabled.
+  /// - **ACCOUNT_DISABLED** - The Starlink account has been disabled. In Ukraine, this may also mean
+  ///   the terminal is not registered with the government.
   /// - **UNSUPPORTED_VERSION** - The dish software version is no longer supported.
   /// - **MOVING_TOO_FAST_FOR_POLICY** - The dish is moving faster than allowed by the service plan.
-  /// - **UNDER_AVIATION_FLYOVER_LIMITS** - Under aviation flyover altitude limits.
+  /// - **UNDER_AVIATION_FLYOVER_LIMITS** - Below the minimum height or speed for aviation service.
   /// - **BLOCKED_AREA** - The dish is in a restricted or blocked area.
   /// - **OUTSIDE_HOME_REGION** - Service is restricted because the dish is outside its home region.
   /// """
@@ -2179,7 +2221,8 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
 
 - **UNKNOWN_STATE**
 - **OKAY** - Service is operating normally.
-- **NO_ACTIVE_ACCOUNT** - No active Starlink account is associated with this dish.
+- **NO_ACTIVE_ACCOUNT** - No active Starlink account is associated with this dish. In Ukraine,
+  this may also mean the terminal is not registered with the government.
 - **TOO_FAR_FROM_SERVICE_ADDRESS** - The dish is too far from the registered service address.
 - **IN_OCEAN** - The dish location is detected as being in the ocean.
 - **BLOCKED_COUNTRY** - Starlink service is not available in this country.
@@ -2187,10 +2230,11 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
 - **CELL_IS_DISABLED** - The Starlink cell serving this area is disabled.
 - **ROAM_RESTRICTED** - Roaming is restricted for this plan or location.
 - **UNKNOWN_LOCATION** - The dish cannot determine its location.
-- **ACCOUNT_DISABLED** - The Starlink account has been disabled.
+- **ACCOUNT_DISABLED** - The Starlink account has been disabled. In Ukraine, this may also mean
+  the terminal is not registered with the government.
 - **UNSUPPORTED_VERSION** - The dish software version is no longer supported.
 - **MOVING_TOO_FAST_FOR_POLICY** - The dish is moving faster than allowed by the service plan.
-- **UNDER_AVIATION_FLYOVER_LIMITS** - Under aviation flyover altitude limits.
+- **UNDER_AVIATION_FLYOVER_LIMITS** - Below the minimum height or speed for aviation service.
 - **BLOCKED_AREA** - The dish is in a restricted or blocked area.
 - **OUTSIDE_HOME_REGION** - Service is restricted because the dish is outside its home region.
 """;
@@ -2279,15 +2323,14 @@ class AlignmentStatsGrpcMessages {
   String get tilt_angle_deg => """tilt_angle_deg""";
 
   /// ```dart
-  /// "Panel boresight Azimuth angle, deg"
+  /// "Dish azimuth, deg"
   /// ```
-  String get boresight_azimuth_deg => """Panel boresight Azimuth angle, deg""";
+  String get boresight_azimuth_deg => """Dish azimuth, deg""";
 
   /// ```dart
-  /// "Panel boresight Elevation angle, deg"
+  /// "Dish elevation, deg"
   /// ```
-  String get boresight_elevation_deg =>
-      """Panel boresight Elevation angle, deg""";
+  String get boresight_elevation_deg => """Dish elevation, deg""";
 
   /// ```dart
   /// "Attitude estimation state"
@@ -2320,10 +2363,9 @@ class AlignmentStatsGrpcMessages {
   String get attitude_uncertainty_deg => """Attitude uncertainty, deg""";
 
   /// ```dart
-  /// "Desired boresight Azimuth angle, deg"
+  /// "Target azimuth, deg"
   /// ```
-  String get desired_boresight_azimuth_deg =>
-      """Desired boresight Azimuth angle, deg""";
+  String get desired_boresight_azimuth_deg => """Target azimuth, deg""";
 
   /// ```dart
   /// "The target horizontal direction the dish should point to for optimal satellite communication, in degrees."
@@ -2332,10 +2374,9 @@ class AlignmentStatsGrpcMessages {
       """The target horizontal direction the dish should point to for optimal satellite communication, in degrees.""";
 
   /// ```dart
-  /// "Desired boresight Elevation angle, deg"
+  /// "Target elevation, deg"
   /// ```
-  String get desired_boresight_elevation_deg =>
-      """Desired boresight Elevation angle, deg""";
+  String get desired_boresight_elevation_deg => """Target elevation, deg""";
 
   /// ```dart
   /// "The target vertical angle the dish should point to for optimal satellite communication, in degrees."
@@ -3019,9 +3060,15 @@ class WifiGetStatusGrpcMessages {
   String get ping_drop_rate => """Ping drop rate""";
 
   /// ```dart
-  /// "Ping latency, ms"
+  /// "Internet ping latency, ms"
   /// ```
-  String get ping_latency_ms => """Ping latency, ms""";
+  String get ping_latency_ms => """Internet ping latency, ms""";
+
+  /// ```dart
+  /// "The router pings the internet many times per minute. Some dropped pings are normal and do not affect the connection."
+  /// ```
+  String get ping__hint =>
+      """The router pings the internet many times per minute. Some dropped pings are normal and do not affect the connection.""";
 
   /// ```dart
   /// "Aviation"
@@ -3039,14 +3086,20 @@ class WifiGetStatusGrpcMessages {
   String get dish_ping_latency_ms => """Dish ping latency, ms""";
 
   /// ```dart
+  /// "Pings between the router and the dish over the cable; in a Starlink Mini, between its built-in router and antenna. High values point to a cable or connection problem."
+  /// ```
+  String get dish_ping__hint =>
+      """Pings between the router and the dish over the cable; in a Starlink Mini, between its built-in router and antenna. High values point to a cable or connection problem.""";
+
+  /// ```dart
   /// "PoP ping drop rate"
   /// ```
   String get pop_ping_drop_rate => """PoP ping drop rate""";
 
   /// ```dart
-  /// "PoP ping latency"
+  /// "PoP ping latency, ms"
   /// ```
-  String get pop_ping_latency_ms => """PoP ping latency""";
+  String get pop_ping_latency_ms => """PoP ping latency, ms""";
 
   /// ```dart
   /// "Aviation conformed"
@@ -3152,22 +3205,22 @@ class ObstructionsMessages {
   String get dish_frame_short => """Dish-relative map · compass unavailable""";
 
   /// ```dart
-  /// "Projected north up · dish-relative map · approximate compass"
+  /// "Approximate north up · dish-relative map"
   /// ```
   String get dish_frame_oriented =>
-      """Projected north up · dish-relative map · approximate compass""";
+      """Approximate north up · dish-relative map""";
 
   /// ```dart
-  /// "Compass and sectors are approximate references based on the supplied dish orientation. They cannot recover past bearings if the dish moved."
+  /// "Compass and sectors use the dish-reported boresight azimuth. If the dish moved, or is mounted unusually (for example, rotated in its own plane), these bearings can be inaccurate."
   /// ```
   String get dish_frame_hint =>
-      """Compass and sectors are approximate references based on the supplied dish orientation. They cannot recover past bearings if the dish moved.""";
+      """Compass and sectors use the dish-reported boresight azimuth. If the dish moved, or is mounted unusually (for example, rotated in its own plane), these bearings can be inaccurate.""";
 
   /// ```dart
-  /// "Projected north up · dish-relative map"
+  /// "Approximate north up · dish-relative map"
   /// ```
   String get dish_frame_oriented_short =>
-      """Projected north up · dish-relative map""";
+      """Approximate north up · dish-relative map""";
 
   /// ```dart
   /// "White: dish direction. Dashed gold: target direction. Shorter arrows point closer to vertical; a dot is near vertical. Unavailable directions are hidden. Arrows do not show satellite positions."
@@ -3573,10 +3626,9 @@ class ObstructionsMessages {
       """The map fills as the dish communicates with satellites and continues to update. Initial collection can take hours; gaps alone do not show an obstruction.""";
 
   /// ```dart
-  /// "Projected north up · dish-relative map · approximate compass"
+  /// "Approximate north up · dish-relative map"
   /// ```
-  String get dish_frame_image =>
-      """Projected north up · dish-relative map · approximate compass""";
+  String get dish_frame_image => """Approximate north up · dish-relative map""";
 
   /// ```dart
   /// "White: dish · dashed gold: target"
@@ -3806,9 +3858,889 @@ class SharingMessages {
   String include_field(field) => """Include $field in exports""";
 }
 
+class DishAlertsMessages {
+  final Messages _parent;
+  const DishAlertsMessages(this._parent);
+
+  /// ```dart
+  /// "Motors stuck"
+  /// ```
+  String get motors_stuck => """Motors stuck""";
+
+  /// ```dart
+  /// "Check for anything preventing the dish from moving."
+  /// ```
+  String get motors_stuck__hint =>
+      """Check for anything preventing the dish from moving.""";
+
+  /// ```dart
+  /// "Starlink overheated"
+  /// ```
+  String get thermal_shutdown => """Starlink overheated""";
+
+  /// ```dart
+  /// "The dish shut down to cool off and will reconnect after cooling down."
+  /// ```
+  String get thermal_shutdown__hint =>
+      """The dish shut down to cool off and will reconnect after cooling down.""";
+
+  /// ```dart
+  /// "High Starlink temperature"
+  /// ```
+  String get thermal_throttle => """High Starlink temperature""";
+
+  /// ```dart
+  /// "The dish is hot and reduces its performance."
+  /// ```
+  String get thermal_throttle__hint =>
+      """The dish is hot and reduces its performance.""";
+
+  /// ```dart
+  /// "Unexpected location"
+  /// ```
+  String get unexpected_location => """Unexpected location""";
+
+  /// ```dart
+  /// "Use the dish at its registered location."
+  /// ```
+  String get unexpected_location__hint =>
+      """Use the dish at its registered location.""";
+
+  /// ```dart
+  /// "Mast not vertical"
+  /// ```
+  String get mast_not_near_vertical => """Mast not vertical""";
+
+  /// ```dart
+  /// "Make sure the mast is mounted properly."
+  /// ```
+  String get mast_not_near_vertical__hint =>
+      """Make sure the mast is mounted properly.""";
+
+  /// ```dart
+  /// "Slow Ethernet link"
+  /// ```
+  String get slow_ethernet_speeds => """Slow Ethernet link""";
+
+  /// ```dart
+  /// "The dish Ethernet link is slower than 1 Gbps. The connection may be unstable or slow; check the cable and connectors."
+  /// ```
+  String get slow_ethernet_speeds__hint =>
+      """The dish Ethernet link is slower than 1 Gbps. The connection may be unstable or slow; check the cable and connectors.""";
+
+  /// ```dart
+  /// "Slow Ethernet link (100 Mbps)"
+  /// ```
+  String get slow_ethernet_speeds_100 => """Slow Ethernet link (100 Mbps)""";
+
+  /// ```dart
+  /// "The dish Ethernet link runs at 100 Mbps or less. The connection may be unstable or slow; check the cable and connectors."
+  /// ```
+  String get slow_ethernet_speeds_100__hint =>
+      """The dish Ethernet link runs at 100 Mbps or less. The connection may be unstable or slow; check the cable and connectors.""";
+
+  /// ```dart
+  /// "Update ready"
+  /// ```
+  String get install_pending => """Update ready""";
+
+  /// ```dart
+  /// "A software update is ready and will be installed after a reboot."
+  /// ```
+  String get install_pending__hint =>
+      """A software update is ready and will be installed after a reboot.""";
+
+  /// ```dart
+  /// "Heating"
+  /// ```
+  String get is_heating => """Heating""";
+
+  /// ```dart
+  /// "The dish is heating to melt snow."
+  /// ```
+  String get is_heating__hint => """The dish is heating to melt snow.""";
+
+  /// ```dart
+  /// "Power supply overheated"
+  /// ```
+  String get power_supply_thermal_throttle => """Power supply overheated""";
+
+  /// ```dart
+  /// "Starlink sleeping"
+  /// ```
+  String get is_power_save_idle => """Starlink sleeping""";
+
+  /// ```dart
+  /// "The dish is sleeping on its sleep schedule. No internet or snow melt until it wakes up."
+  /// ```
+  String get is_power_save_idle__hint =>
+      """The dish is sleeping on its sleep schedule. No internet or snow melt until it wakes up.""";
+
+  /// ```dart
+  /// "Beamformer telemetry stale"
+  /// ```
+  String get dbf_telem_stale => """Beamformer telemetry stale""";
+
+  /// ```dart
+  /// "Low motor current"
+  /// ```
+  String get low_motor_current => """Low motor current""";
+
+  /// ```dart
+  /// "Lower signal than predicted"
+  /// ```
+  String get lower_signal_than_predicted => """Lower signal than predicted""";
+
+  /// ```dart
+  /// "Obstruction map reset"
+  /// ```
+  String get obstruction_map_reset => """Obstruction map reset""";
+
+  /// ```dart
+  /// "Water detected (dish)"
+  /// ```
+  String get dish_water_detected => """Water detected (dish)""";
+
+  /// ```dart
+  /// "Water detected (router)"
+  /// ```
+  String get router_water_detected => """Water detected (router)""";
+
+  /// ```dart
+  /// "UPSU router port slow"
+  /// ```
+  String get upsu_router_port_slow => """UPSU router port slow""";
+
+  /// ```dart
+  /// "No Ethernet link"
+  /// ```
+  String get no_ethernet_link => """No Ethernet link""";
+
+  /// ```dart
+  /// "No signal on the cable to the dish. Check that the cable is seated, the devices are powered and the cable is undamaged."
+  /// ```
+  String get no_ethernet_link__hint =>
+      """No signal on the cable to the dish. Check that the cable is seated, the devices are powered and the cable is undamaged.""";
+}
+
+class RouterAlertsMessages {
+  final Messages _parent;
+  const RouterAlertsMessages(this._parent);
+
+  /// ```dart
+  /// "Router overheated"
+  /// ```
+  String get thermal_throttle => """Router overheated""";
+
+  /// ```dart
+  /// "Speeds may be slower than expected. Keep the router out of direct sunlight."
+  /// ```
+  String get thermal_throttle__hint =>
+      """Speeds may be slower than expected. Keep the router out of direct sunlight.""";
+
+  /// ```dart
+  /// "Update ready"
+  /// ```
+  String get install_pending => """Update ready""";
+
+  /// ```dart
+  /// "A software update is ready and will be installed after a reboot."
+  /// ```
+  String get install_pending__hint =>
+      """A software update is ready and will be installed after a reboot.""";
+
+  /// ```dart
+  /// "Freshly fused"
+  /// ```
+  String get freshly_fused => """Freshly fused""";
+
+  /// ```dart
+  /// "Slow LAN link (10 Mbps)"
+  /// ```
+  String get lan_eth_slow_link_10 => """Slow LAN link (10 Mbps)""";
+
+  /// ```dart
+  /// "Slow LAN link (100 Mbps)"
+  /// ```
+  String get lan_eth_slow_link_100 => """Slow LAN link (100 Mbps)""";
+
+  /// ```dart
+  /// "Poor cable connection"
+  /// ```
+  String get wan_eth_poor_connection => """Poor cable connection""";
+
+  /// ```dart
+  /// "The cable to the dish has a poor connection. Internet may be unstable or very slow."
+  /// ```
+  String get wan_eth_poor_connection__hint =>
+      """The cable to the dish has a poor connection. Internet may be unstable or very slow.""";
+
+  /// ```dart
+  /// "Mesh changing often"
+  /// ```
+  String get mesh_topology_changing_often => """Mesh changing often""";
+
+  /// ```dart
+  /// "Unreliable mesh link"
+  /// ```
+  String get mesh_unreliable_backhaul => """Unreliable mesh link""";
+
+  /// ```dart
+  /// "A mesh node's link to the main router is unreliable. Move the node closer to the main router."
+  /// ```
+  String get mesh_unreliable_backhaul__hint =>
+      """A mesh node's link to the main router is unreliable. Move the node closer to the main router.""";
+
+  /// ```dart
+  /// "RADIUS process missing"
+  /// ```
+  String get radius_missing_process => """RADIUS process missing""";
+
+  /// ```dart
+  /// "Router hardware issue"
+  /// ```
+  String get eth_switch_error => """Router hardware issue""";
+
+  /// ```dart
+  /// "There appears to be a communication issue inside the router."
+  /// ```
+  String get eth_switch_error__hint =>
+      """There appears to be a communication issue inside the router.""";
+
+  /// ```dart
+  /// "Dish unreachable over PoE"
+  /// ```
+  String get poe_on_dish_unreachable => """Dish unreachable over PoE""";
+
+  /// ```dart
+  /// "PoE fuse blown"
+  /// ```
+  String get poe_fuse_blown => """PoE fuse blown""";
+
+  /// ```dart
+  /// "PoE overcurrent"
+  /// ```
+  String get poe_router_overcurrent => """PoE overcurrent""";
+
+  /// ```dart
+  /// "PoE off, current nominal"
+  /// ```
+  String get poe_off_current_nominal => """PoE off, current nominal""";
+
+  /// ```dart
+  /// "PoE input overvoltage"
+  /// ```
+  String get poe_vin_overvoltage => """PoE input overvoltage""";
+
+  /// ```dart
+  /// "PoE input undervoltage"
+  /// ```
+  String get poe_vin_undervoltage => """PoE input undervoltage""";
+
+  /// ```dart
+  /// "High cable ping loss"
+  /// ```
+  String get high_cable_ping_drop_rate => """High cable ping loss""";
+
+  /// ```dart
+  /// "Many pings between the router and the dish are lost. Check the cable and connectors."
+  /// ```
+  String get high_cable_ping_drop_rate__hint =>
+      """Many pings between the router and the dish are lost. Check the cable and connectors.""";
+
+  /// ```dart
+  /// "Sandbox disabled"
+  /// ```
+  String get sandbox_disabled => """Sandbox disabled""";
+
+  /// ```dart
+  /// "Disabled when not flying"
+  /// ```
+  String get only_overflight_blocked => """Disabled when not flying""";
+
+  /// ```dart
+  /// "Starlink is disabled in this location unless the aircraft is flying."
+  /// ```
+  String get only_overflight_blocked__hint =>
+      """Starlink is disabled in this location unless the aircraft is flying.""";
+
+  /// ```dart
+  /// "Network disabled"
+  /// ```
+  String get offline_networks_disabled => """Network disabled""";
+
+  /// ```dart
+  /// "At least one Wi-Fi network is disabled because the router is offline."
+  /// ```
+  String get offline_networks_disabled__hint =>
+      """At least one Wi-Fi network is disabled because the router is offline.""";
+
+  /// ```dart
+  /// "Wired mesh not on WAN port"
+  /// ```
+  String get wired_mesh_not_using_wan_iface => """Wired mesh not on WAN port""";
+}
+
+class EventsMessages {
+  final Messages _parent;
+  const EventsMessages(this._parent);
+
+  /// ```dart
+  /// "Unknown"
+  /// ```
+  String get unknown => """Unknown""";
+
+  /// ```dart
+  /// "The hardware reported an event that could not be classified."
+  /// ```
+  String get unknown__hint =>
+      """The hardware reported an event that could not be classified.""";
+
+  /// ```dart
+  /// "Unknown outage"
+  /// ```
+  String get outage_unknown => """Unknown outage""";
+
+  /// ```dart
+  /// "An outage without a known reason."
+  /// ```
+  String get outage_unknown__hint => """An outage without a known reason.""";
+
+  /// ```dart
+  /// "Starlink booting"
+  /// ```
+  String get outage_booting => """Starlink booting""";
+
+  /// ```dart
+  /// "The dish powered on. No service until it connects to satellites."
+  /// ```
+  String get outage_booting__hint =>
+      """The dish powered on. No service until it connects to satellites.""";
+
+  /// ```dart
+  /// "Stowed"
+  /// ```
+  String get outage_stowed => """Stowed""";
+
+  /// ```dart
+  /// "The dish was stowed."
+  /// ```
+  String get outage_stowed__hint => """The dish was stowed.""";
+
+  /// ```dart
+  /// "Thermal shutdown"
+  /// ```
+  String get outage_thermal_shutdown => """Thermal shutdown""";
+
+  /// ```dart
+  /// "The dish overheated and shut down to protect the hardware."
+  /// ```
+  String get outage_thermal_shutdown__hint =>
+      """The dish overheated and shut down to protect the hardware.""";
+
+  /// ```dart
+  /// "No schedule"
+  /// ```
+  String get outage_no_schedule => """No schedule""";
+
+  /// ```dart
+  /// "The dish took longer than expected to get its configuration from the Starlink network."
+  /// ```
+  String get outage_no_schedule__hint =>
+      """The dish took longer than expected to get its configuration from the Starlink network.""";
+
+  /// ```dart
+  /// "No satellites available"
+  /// ```
+  String get outage_no_sats => """No satellites available""";
+
+  /// ```dart
+  /// "No satellites were available to communicate with."
+  /// ```
+  String get outage_no_sats__hint =>
+      """No satellites were available to communicate with.""";
+
+  /// ```dart
+  /// "Obstructed"
+  /// ```
+  String get outage_obstructed => """Obstructed""";
+
+  /// ```dart
+  /// "An object such as a tree, pole or roof blocked the view of the satellites. Starlink needs a clear view of the sky."
+  /// ```
+  String get outage_obstructed__hint =>
+      """An object such as a tree, pole or roof blocked the view of the satellites. Starlink needs a clear view of the sky.""";
+
+  /// ```dart
+  /// "Unable to reach satellite"
+  /// ```
+  String get outage_no_downlink => """Unable to reach satellite""";
+
+  /// ```dart
+  /// "The dish could not establish a link with the satellite overhead. Causes include transient obstructions, severe weather or a satellite issue."
+  /// ```
+  String get outage_no_downlink__hint =>
+      """The dish could not establish a link with the satellite overhead. Causes include transient obstructions, severe weather or a satellite issue.""";
+
+  /// ```dart
+  /// "Network interruption"
+  /// ```
+  String get outage_no_pings => """Network interruption""";
+
+  /// ```dart
+  /// "The connection to the internet gateway was lost. Short interruptions usually go unnoticed."
+  /// ```
+  String get outage_no_pings__hint =>
+      """The connection to the internet gateway was lost. Short interruptions usually go unnoticed.""";
+
+  /// ```dart
+  /// "Sleeping"
+  /// ```
+  String get outage_sleeping => """Sleeping""";
+
+  /// ```dart
+  /// "The dish was sleeping on its sleep schedule."
+  /// ```
+  String get outage_sleeping__hint =>
+      """The dish was sleeping on its sleep schedule.""";
+
+  /// ```dart
+  /// "Moving when not allowed"
+  /// ```
+  String get outage_moving_while_not_allowed => """Moving when not allowed""";
+
+  /// ```dart
+  /// "The dish moved faster than the service plan allows, so service was restricted."
+  /// ```
+  String get outage_moving_while_not_allowed__hint =>
+      """The dish moved faster than the service plan allows, so service was restricted.""";
+
+  /// ```dart
+  /// "High downlink packet loss"
+  /// ```
+  String get high_downlink_packet_loss => """High downlink packet loss""";
+
+  /// ```dart
+  /// "Router factory reset"
+  /// ```
+  String get router_factory_reset => """Router factory reset""";
+
+  /// ```dart
+  /// "The router was factory reset."
+  /// ```
+  String get router_factory_reset__hint => """The router was factory reset.""";
+
+  /// ```dart
+  /// "Router rebooted"
+  /// ```
+  String get router_reboot => """Router rebooted""";
+
+  /// ```dart
+  /// "The router was rebooted."
+  /// ```
+  String get router_reboot__hint => """The router was rebooted.""";
+
+  /// ```dart
+  /// "Router powered on"
+  /// ```
+  String get router_power_cycle => """Router powered on""";
+
+  /// ```dart
+  /// "The router powered on."
+  /// ```
+  String get router_power_cycle__hint => """The router powered on.""";
+
+  /// ```dart
+  /// "Router settings updated"
+  /// ```
+  String get router_config_update => """Router settings updated""";
+
+  /// ```dart
+  /// "The router settings were updated. Devices may have been briefly affected."
+  /// ```
+  String get router_config_update__hint =>
+      """The router settings were updated. Devices may have been briefly affected.""";
+
+  /// ```dart
+  /// "Router software update"
+  /// ```
+  String get router_software_update => """Router software update""";
+
+  /// ```dart
+  /// "The router applied a software update and rebooted."
+  /// ```
+  String get router_software_update__hint =>
+      """The router applied a software update and rebooted.""";
+
+  /// ```dart
+  /// "Router overheated"
+  /// ```
+  String get router_thermal_throttled => """Router overheated""";
+
+  /// ```dart
+  /// "The router overheated and slowed down. Keep it out of direct sunlight."
+  /// ```
+  String get router_thermal_throttled__hint =>
+      """The router overheated and slowed down. Keep it out of direct sunlight.""";
+
+  /// ```dart
+  /// "Sky search"
+  /// ```
+  String get outage_sky_search => """Sky search""";
+
+  /// ```dart
+  /// "The dish was searching for satellites to connect to."
+  /// ```
+  String get outage_sky_search__hint =>
+      """The dish was searching for satellites to connect to.""";
+
+  /// ```dart
+  /// "Router rebooted for settings"
+  /// ```
+  String get router_reboot_config_update => """Router rebooted for settings""";
+
+  /// ```dart
+  /// "Public IP changed"
+  /// ```
+  String get router_public_ipv4_change => """Public IP changed""";
+
+  /// ```dart
+  /// "The public IP address changed. Some apps may have been briefly interrupted."
+  /// ```
+  String get router_public_ipv4_change__hint =>
+      """The public IP address changed. Some apps may have been briefly interrupted.""";
+
+  /// ```dart
+  /// "Weather interference"
+  /// ```
+  String get ut_alert_rain_snr_persistently_low => """Weather interference""";
+
+  /// ```dart
+  /// "Bad weather reduced the signal quality. Speeds may drop and short interruptions may occur."
+  /// ```
+  String get ut_alert_rain_snr_persistently_low__hint =>
+      """Bad weather reduced the signal quality. Speeds may drop and short interruptions may occur.""";
+
+  /// ```dart
+  /// "Cable disconnected"
+  /// ```
+  String get ut_alert_eth_no_link => """Cable disconnected""";
+
+  /// ```dart
+  /// "No signal on the cable to the dish. Check that the cable is seated, the devices are powered and the cable is undamaged."
+  /// ```
+  String get ut_alert_eth_no_link__hint =>
+      """No signal on the cable to the dish. Check that the cable is seated, the devices are powered and the cable is undamaged.""";
+
+  /// ```dart
+  /// "Slow Ethernet link"
+  /// ```
+  String get ut_alert_eth_slow_link => """Slow Ethernet link""";
+
+  /// ```dart
+  /// "The router-dish connection is degraded. Check that the cable is seated and undamaged."
+  /// ```
+  String get ut_alert_eth_slow_link__hint =>
+      """The router-dish connection is degraded. Check that the cable is seated and undamaged.""";
+
+  /// ```dart
+  /// "Slow Ethernet link (100 Mbps)"
+  /// ```
+  String get ut_alert_eth_slow_link_100 => """Slow Ethernet link (100 Mbps)""";
+
+  /// ```dart
+  /// "The router-dish connection is degraded. Check that the cable is seated and undamaged."
+  /// ```
+  String get ut_alert_eth_slow_link_100__hint =>
+      """The router-dish connection is degraded. Check that the cable is seated and undamaged.""";
+
+  /// ```dart
+  /// "PoP ping loss (IPv4)"
+  /// ```
+  String get router_pop_ipv4_ping_drop => """PoP ping loss (IPv4)""";
+
+  /// ```dart
+  /// "PoP ping loss (IPv6)"
+  /// ```
+  String get router_pop_ipv6_ping_drop => """PoP ping loss (IPv6)""";
+
+  /// ```dart
+  /// "High device packet loss"
+  /// ```
+  String get router_lan_eth_high_packet_loss => """High device packet loss""";
+
+  /// ```dart
+  /// "Wired devices on the network had high packet loss, possibly from a bad cable between the router and the device."
+  /// ```
+  String get router_lan_eth_high_packet_loss__hint =>
+      """Wired devices on the network had high packet loss, possibly from a bad cable between the router and the device.""";
+
+  /// ```dart
+  /// "High packet loss to dish"
+  /// ```
+  String get router_wan_eth_high_packet_loss => """High packet loss to dish""";
+
+  /// ```dart
+  /// "High packet loss on the router's cable to the dish."
+  /// ```
+  String get router_wan_eth_high_packet_loss__hint =>
+      """High packet loss on the router's cable to the dish.""";
+
+  /// ```dart
+  /// "DHCP server failed"
+  /// ```
+  String get router_dhcp_server_fail_to_start => """DHCP server failed""";
+
+  /// ```dart
+  /// "The router could not give IP addresses to devices. Rebooting the router should fix it."
+  /// ```
+  String get router_dhcp_server_fail_to_start__hint =>
+      """The router could not give IP addresses to devices. Rebooting the router should fix it.""";
+
+  /// ```dart
+  /// "DHCP addresses exhausted"
+  /// ```
+  String get router_dhcp_server_exhausted => """DHCP addresses exhausted""";
+
+  /// ```dart
+  /// "The router ran out of IP addresses for new devices. Rebooting the router should fix it."
+  /// ```
+  String get router_dhcp_server_exhausted__hint =>
+      """The router ran out of IP addresses for new devices. Rebooting the router should fix it.""";
+
+  /// ```dart
+  /// "DNS server failed (IPv4)"
+  /// ```
+  String get router_dns_ipv4_server_fail_to_start =>
+      """DNS server failed (IPv4)""";
+
+  /// ```dart
+  /// "Without it, devices cannot reach the internet. Rebooting the router should fix it."
+  /// ```
+  String get router_dns_ipv4_server_fail_to_start__hint =>
+      """Without it, devices cannot reach the internet. Rebooting the router should fix it.""";
+
+  /// ```dart
+  /// "DNS server failed (IPv6)"
+  /// ```
+  String get router_dns_ipv6_server_fail_to_start =>
+      """DNS server failed (IPv6)""";
+
+  /// ```dart
+  /// "Without it, devices cannot reach the internet. Rebooting the router should fix it."
+  /// ```
+  String get router_dns_ipv6_server_fail_to_start__hint =>
+      """Without it, devices cannot reach the internet. Rebooting the router should fix it.""";
+
+  /// ```dart
+  /// "Custom DNS not allowed"
+  /// ```
+  String get router_set_custom_dns_disallowed => """Custom DNS not allowed""";
+
+  /// ```dart
+  /// "Custom DNS allowed"
+  /// ```
+  String get router_set_custom_dns_allowed => """Custom DNS allowed""";
+
+  /// ```dart
+  /// "Wi-Fi device limit reached"
+  /// ```
+  String get router_max_wireless_clients => """Wi-Fi device limit reached""";
+
+  /// ```dart
+  /// "5 GHz-high device limit reached"
+  /// ```
+  String get router_max_5ghigh_wireless_clients =>
+      """5 GHz-high device limit reached""";
+
+  /// ```dart
+  /// "Mesh changing often"
+  /// ```
+  String get router_mesh_topology_changing_often => """Mesh changing often""";
+
+  /// ```dart
+  /// "Too many connections"
+  /// ```
+  String get router_conntrack_full => """Too many connections""";
+
+  /// ```dart
+  /// "The router reached its limit of tracked connections. Connections may drop or slow down until the number goes down."
+  /// ```
+  String get router_conntrack_full__hint =>
+      """The router reached its limit of tracked connections. Connections may drop or slow down until the number goes down.""";
+
+  /// ```dart
+  /// "Dish ping loss"
+  /// ```
+  String get router_dish_ping_drop => """Dish ping loss""";
+
+  /// ```dart
+  /// "Pings between the router and the dish were lost."
+  /// ```
+  String get router_dish_ping_drop__hint =>
+      """Pings between the router and the dish were lost.""";
+
+  /// ```dart
+  /// "Dish on a LAN port"
+  /// ```
+  String get router_ut_connected_to_lan => """Dish on a LAN port""";
+
+  /// ```dart
+  /// "Device reconnecting often"
+  /// ```
+  String get client_reconnecting_often => """Device reconnecting often""";
+
+  /// ```dart
+  /// "A device disconnected repeatedly, usually because of a weak signal. Move it closer to the router."
+  /// ```
+  String get client_reconnecting_often__hint =>
+      """A device disconnected repeatedly, usually because of a weak signal. Move it closer to the router.""";
+
+  /// ```dart
+  /// "Device switched Wi-Fi band"
+  /// ```
+  String get client_switching_band => """Device switched Wi-Fi band""";
+
+  /// ```dart
+  /// "Normal Wi-Fi optimization, but it may cause a brief interruption."
+  /// ```
+  String get client_switching_band__hint =>
+      """Normal Wi-Fi optimization, but it may cause a brief interruption.""";
+
+  /// ```dart
+  /// "Device roaming between nodes"
+  /// ```
+  String get client_switching_upstream_mac =>
+      """Device roaming between nodes""";
+
+  /// ```dart
+  /// "The device switched to another router or mesh node. Normal, but it may cause a brief interruption."
+  /// ```
+  String get client_switching_upstream_mac__hint =>
+      """The device switched to another router or mesh node. Normal, but it may cause a brief interruption.""";
+
+  /// ```dart
+  /// "Mesh connection changing"
+  /// ```
+  String get router_mesh_connection_changing => """Mesh connection changing""";
+
+  /// ```dart
+  /// "Weak mesh connection"
+  /// ```
+  String get mesh_backhaul_low_phy => """Weak mesh connection""";
+
+  /// ```dart
+  /// "A mesh node has a weak link to the main router. Move it closer or reduce obstacles between them."
+  /// ```
+  String get mesh_backhaul_low_phy__hint =>
+      """A mesh node has a weak link to the main router. Move it closer or reduce obstacles between them.""";
+
+  /// ```dart
+  /// "Heavy Wi-Fi interference"
+  /// ```
+  String get router_high_overlapping_bss => """Heavy Wi-Fi interference""";
+
+  /// ```dart
+  /// "Nearby Wi-Fi networks use the same channels. Moving the router may help."
+  /// ```
+  String get router_high_overlapping_bss__hint =>
+      """Nearby Wi-Fi networks use the same channels. Moving the router may help.""";
+
+  /// ```dart
+  /// "Device using too many connections"
+  /// ```
+  String get client_excessive_network_connections =>
+      """Device using too many connections""";
+
+  /// ```dart
+  /// "A device opened an unusually high number of connections, for example peer-to-peer file sharing or malware. This can overload the router."
+  /// ```
+  String get client_excessive_network_connections__hint =>
+      """A device opened an unusually high number of connections, for example peer-to-peer file sharing or malware. This can overload the router.""";
+
+  /// ```dart
+  /// "Slow wired device link"
+  /// ```
+  String get router_lan_eth_low_speed => """Slow wired device link""";
+
+  /// ```dart
+  /// "Radio disabled"
+  /// ```
+  String get outage_inhibit_rf => """Radio disabled""";
+
+  /// ```dart
+  /// "The dish's phased array was disabled manually (Inhibit RF)."
+  /// ```
+  String get outage_inhibit_rf__hint =>
+      """The dish's phased array was disabled manually (Inhibit RF).""";
+
+  /// ```dart
+  /// "Unstable mesh connection"
+  /// ```
+  String get router_mesh_backhaul_flapping => """Unstable mesh connection""";
+
+  /// ```dart
+  /// "A mesh node's link to the main router is unstable. Reboot the node or move it closer."
+  /// ```
+  String get router_mesh_backhaul_flapping__hint =>
+      """A mesh node's link to the main router is unstable. Reboot the node or move it closer.""";
+
+  /// ```dart
+  /// "Problem reported"
+  /// ```
+  String get ut_alert_user_reported_issue => """Problem reported""";
+
+  /// ```dart
+  /// "A problem was reported from the Starlink app."
+  /// ```
+  String get ut_alert_user_reported_issue__hint =>
+      """A problem was reported from the Starlink app.""";
+
+  /// ```dart
+  /// "Router WAN port down"
+  /// ```
+  String get router_wan_eth_down_fdir => """Router WAN port down""";
+
+  /// ```dart
+  /// "Extreme battery temperature"
+  /// ```
+  String get ut_alert_battery_near_temp_shutdown =>
+      """Extreme battery temperature""";
+
+  /// ```dart
+  /// "The battery neared its temperature limit; the dish may shut down to protect it. Keep it out of direct sun and extreme cold."
+  /// ```
+  String get ut_alert_battery_near_temp_shutdown__hint =>
+      """The battery neared its temperature limit; the dish may shut down to protect it. Keep it out of direct sun and extreme cold.""";
+
+  /// ```dart
+  /// "Battery not charging"
+  /// ```
+  String get ut_alert_battery_temp_charging_disabled =>
+      """Battery not charging""";
+
+  /// ```dart
+  /// "The battery temperature is outside the charging range. Charging resumes when it returns to normal."
+  /// ```
+  String get ut_alert_battery_temp_charging_disabled__hint =>
+      """The battery temperature is outside the charging range. Charging resumes when it returns to normal.""";
+
+  /// ```dart
+  /// "Battery charging slowly"
+  /// ```
+  String get ut_alert_battery_temp_charging_capped =>
+      """Battery charging slowly""";
+
+  /// ```dart
+  /// "Charging slowed down to protect the battery from high temperature."
+  /// ```
+  String get ut_alert_battery_temp_charging_capped__hint =>
+      """Charging slowed down to protect the battery from high temperature.""";
+}
+
 Map<String, String> get messagesMap => {
   """general.lang""": """English""",
-  """general.app_name""": """Star Debug""",
+  """general.app_name""": """StarDebug""",
   """general.language""": """Language""",
   """general.close""": """Close""",
   """general.cancel""": """Cancel""",
@@ -3841,10 +4773,10 @@ Map<String, String> get messagesMap => {
   """general.online""": """Online""",
   """general.version""": """Version""",
   """general.charts""": """Charts""",
-  """general.save_debug_data""": """Save Debug Data""",
-  """general.to_clipboard""": """To Clipboard""",
-  """general.to_file""": """To File""",
-  """general.save_as""": """Save As""",
+  """general.save_debug_data""": """Save debug data""",
+  """general.to_clipboard""": """To clipboard""",
+  """general.to_file""": """To file""",
+  """general.save_as""": """Save as""",
   """general.share""": """Share""",
   """general.view_in_app""": """View in the app""",
   """general.reboot""": """Reboot""",
@@ -3883,34 +4815,32 @@ the russian aggressor is trying to turn cities into ashes.
   """valkyrie.valkyrie_check_sub""": """Checks whether router BSSID (wireless MAC address) is found in databases from Valkyrie.""",
   """valkyrie.found""": """Found""",
   """valkyrie.not_found""": """Not found""",
-  """valkyrie.hint""": """Checks whether router BSSID (wireless MAC address) is found in databases from Valkyrie.
+  """valkyrie.hint""": """Checks whether the router BSSID (wireless MAC address) is in the Valkyrie databases.
 
-The possible options are:
+  - **Found** - the router's location may be visible online.
+  - **Not found** - not in the database, at least not yet.
 
-  - **Found** - BSSID is found in the Valkyrie database. It means its location can be exposed online. 
-  - **Not found** - BSSID is not found in the Valkyrie database ... at least not yet.   
-
-In any case, it is recommended to change BSSID regularly for security-critical usage. 
-If not, it may help to expose the location of connected devices. 
-Moreover, in the case of a moving router, its route can be followed.
+A known BSSID can reveal where connected devices are, and the route of a moving router.
+For security-critical use, change it regularly: since about January 2023, a factory reset
+gives the router a new random BSSID.
 """,
   """wifi.setup""": """Setup""",
-  """wifi.setup_wifi""": """Setup Wifi""",
+  """wifi.setup_wifi""": """Set up Wi-Fi""",
   """wifi.network_name""": """Network name""",
   """wifi.password""": """Network password""",
   """wifi.skip""": """Skip""",
   """wifi.apply""": """Apply""",
   """wifi.bypass""": """Bypass""",
-  """wifi.setup_ssid_and_password""": """Setup SSID and password""",
+  """wifi.setup_ssid_and_password""": """Set up SSID and password""",
   """wifi.keep_default_wifi_settings""": """STARLINK/no password""",
   """wifi.enable_bypass_mode""": """Enable bypass mode""",
   """wifi.setup_default""": """You have selected to leave the default network name "STARLINK" and no password. Confirm?""",
-  """wifi.setup_bypass""": """You have selected to enable bypass mode. The router will be not accessible in this mode until the next hardware reset. Confirm?""",
+  """wifi.setup_bypass""": """You have selected to enable bypass mode. The router will not be accessible in this mode until a factory reset. Confirm?""",
   """wifi.more_8_chars""": """8 chars or more""",
   """live.starlink_live""": """Starlink Live""",
-  """live.check_update""": """Check Update""",
+  """live.check_update""": """Check update""",
   """live.outages""": """Outages""",
-  """live.event_logs""": """Event Logs""",
+  """live.event_logs""": """Event log""",
   """live.event_device_id""": """Device ID""",
   """live.event_band""": """Band""",
   """live.event_repeater_id""": """Repeater ID""",
@@ -3924,11 +4854,11 @@ Moreover, in the case of a moving router, its route can be followed.
   """header.signal""": """Signal""",
   """header.network""": """Network""",
   """header.alerts""": """Alerts""",
-  """header.device_info""": """Device Info""",
+  """header.device_info""": """Device info""",
   """header.config""": """Config""",
-  """header.gnss_stats""": """GNSS Stats""",
+  """header.gnss_stats""": """GNSS stats""",
   """header.antenna""": """Antenna""",
-  """header.ready_states""": """Ready States""",
+  """header.ready_states""": """Ready states""",
   """header.init_duration""": """Initialization duration (sec)""",
   """header.networks""": """Networks""",
   """header.boot""": """Boot""",
@@ -3951,7 +4881,7 @@ Moreover, in the case of a moving router, its route can be followed.
   """tabs.app.device_id""": """Device id""",
   """tabs.app.device_timestamp""": """Device timestamp""",
   """tabs.app.device_uptime""": """Device uptime""",
-  """tabs.app.wifi_ip_address""": """WiFi IP address""",
+  """tabs.app.wifi_ip_address""": """Wi-Fi IP address""",
   """tabs.app.local_connection_type""": """Local connection type""",
   """tabs.app.local_connection_speed""": """Local connection speed""",
   """tabs.app.is_vpn""": """Is VPN""",
@@ -3962,19 +4892,15 @@ Moreover, in the case of a moving router, its route can be followed.
   """tabs.app.local_ip_address""": """Local IP address""",
   """tabs.app.gateway_ip_address""": """Gateway IP address""",
   """tabs.app.public_ip_address""": """Public IP address""",
-  """tabs.app.wifi_ssid""": """WiFi SSID""",
-  """tabs.app.wifi_bssid""": """WiFi BSSID""",
-  """tabs.app.wifi_frequency""": """WiFi frequency""",
-  """tabs.app.wifi_signal_strength""": """WiFi signal strength""",
+  """tabs.app.wifi_ssid""": """Wi-Fi SSID""",
+  """tabs.app.wifi_bssid""": """Wi-Fi BSSID""",
+  """tabs.app.wifi_frequency""": """Wi-Fi frequency""",
+  """tabs.app.wifi_signal_strength""": """Wi-Fi signal strength""",
   """tabs.app.sensors""": """Sensors""",
   """tabs.app.available""": """Available""",
   """tabs.app.active""": """Active""",
   """online.internet""": """Internet""",
   """online.starlink_internet""": """Starlink Internet""",
-  """grpc.possible_options__hint""": """The possible options are:
-
-- OTHER_OPTIONS
-""",
   """grpc.DeviceInfo.id""": """Id""",
   """grpc.DeviceInfo.hardware_version""": """Hardware revision""",
   """grpc.DeviceInfo.software_version""": """Software version""",
@@ -3989,7 +4915,7 @@ Moreover, in the case of a moving router, its route can be followed.
   """grpc.DeviceInfo.manufactured_version""":
       """Software version (manufactured)""",
   """grpc.DeviceInfo.generation_number""": """Generation number""",
-  """grpc.DeviceInfo.dish_cohoused""": """Starlink cohoused""",
+  """grpc.DeviceInfo.dish_cohoused""": """Built-in router""",
   """grpc.DeviceInfo.x_build_date""": """Build date""",
   """grpc.DeviceInfo.x_timezone""": """Timezone""",
   """grpc.BootInfo.last_reason""": """Last reason""",
@@ -4021,16 +4947,18 @@ Moreover, in the case of a moving router, its route can be followed.
   Should not hang in this state for too long. Most of the time, it is waiting for GPS.
 - **STOWED** - The dish is stowed to be packaged for storage.
 - **THERMAL_SHUTDOWN** - Dish is overheated. Waiting to cool down.
-- **NO_SCHEDULE**
-- **NO_SATS** - No enough GPS signal received.
-- **OBSTRUCTED** - Too many signal obstructions. Ensure the dish has a 140° view of the sky
-  (at least in the part, where it is usually oriented).
+- **NO_SCHEDULE** - The dish took longer than expected to get its configuration from the
+  Starlink network.
+- **NO_SATS** - No Starlink satellites were available to communicate with.
+- **OBSTRUCTED** - Too many obstructions. The dish needs a clear view of the sky: a 110° cone
+  around where it points (140° for High Performance dishes).
 - **NO_DOWNLINK** - No downlink from satellites is established.
 - **NO_PINGS** - The dish is not receiving any pings from the network.
 - **ACTUATOR_ACTIVITY** - The dish actuators are moving (tilting or rotating).
 - **CABLE_TEST** - The dish is performing a cable diagnostics test.
 - **SLEEPING** - The dish is in power save (sleep) mode.
 - **SKY_SEARCH** - The dish is searching the sky for satellites.
+- **INHIBIT_RF** - The dish radio (phased array) was disabled manually, e.g. with Inhibit RF.
 """,
   """grpc.DishOutage.start_timestamp_ns""": """Start timestamp, ns""",
   """grpc.DishOutage.duration_ns""": """Duration, ns""",
@@ -4044,10 +4972,19 @@ Moreover, in the case of a moving router, its route can be followed.
   """grpc.DishGpsStats.no_sats_after_ttff""":
       """No GPS satellites after a first fix""",
   """grpc.DishGpsStats.no_sats_after_ttff__hint""": """Whether GPS satellite visibility was lost after Time To First Fix (TTFF). May indicate GPS antenna issues.""",
-  """grpc.DishGpsStats.inhibit_gps""": """Don't trust Dishy's GPS""",
-  """grpc.DishGpsStats.inhibit_gps__hint""": """Whether the dish's internal GPS is being ignored in favor of an alternative location source.""",
+  """grpc.DishGpsStats.inhibit_gps""": """GPS inhibited""",
+  """grpc.DishGpsStats.inhibit_gps__hint""":
+      """The dish ignores its own GPS and uses another location source.""",
   """grpc.DishGpsStats.pnt_filter_convergence_state""":
       """Position filter state""",
+  """grpc.DishGpsStats.pnt_filter_convergence_state__hint""": """State of the dish's position, navigation and timing (PNT) filter. The possible options are:
+
+- **FILTER_RESET** - The filter was reset and is not estimating yet.
+- **FILTER_UNCONVERGED** - Running, but not converged yet.
+- **FILTER_CONVERGED** - Converged; the estimate is stable.
+- **FILTER_FAULTED** - The filter has faulted.
+- **FILTER_INVALID** - The state is invalid.
+""",
   """grpc.DishBatteryStats.state_of_charge""": """Battery charge""",
   """grpc.DishBatteryStats.is_charging""": """Charging""",
   """grpc.DishBatteryStats.power_source""": """Power source""",
@@ -4081,34 +5018,35 @@ Moreover, in the case of a moving router, its route can be followed.
   """grpc.DishReadyStates.rf""": """RF front end""",
   """grpc.DishInitDuration.attitudeInitialization""":
       """Attitude initialization""",
-  """grpc.DishInitDuration.attitudeInitialization_hint""": """The terminal was able to understand its initial position (where is the top, where is the bottom, how it is tilted).""",
+  """grpc.DishInitDuration.attitudeInitialization_hint""": """Time until the dish determined its orientation (which way is up and how it is tilted).""",
   """grpc.DishInitDuration.burstDetected""": """Burst detected""",
   """grpc.DishInitDuration.burstDetected_hint""":
-      """The terminal heard the signal of the Starlink satellite.""",
+      """Time until the dish first heard a Starlink satellite signal.""",
   """grpc.DishInitDuration.ekfConverged""": """EKF converged""",
-  """grpc.DishInitDuration.ekfConverged_hint""": """The terminal was able to understand its initial position (similar to Attitude initialization), but it is already stable, everything has converged and the terminal is already sure how it is turned.""",
+  """grpc.DishInitDuration.ekfConverged_hint""": """Time until the dish's orientation estimate (EKF filter) became stable.""",
   """grpc.DishInitDuration.firstCplane""": """First CPlane""",
-  """grpc.DishInitDuration.firstCplane_hint""": """The terminal received the first control data packet from the satellite.""",
+  """grpc.DishInitDuration.firstCplane_hint""": """Time until the dish received its first control-plane packet from a satellite.""",
   """grpc.DishInitDuration.firstPopPing""": """First PoP ping""",
-  """grpc.DishInitDuration.firstPopPing_hint""": """The terminal pinged the Point of Presence on the ground for the first time.""",
+  """grpc.DishInitDuration.firstPopPing_hint""": """Time until the first ping to the Point of Presence (PoP) on the ground.""",
   """grpc.DishInitDuration.gpsValid""": """GPS valid""",
   """grpc.DishInitDuration.gpsValid_hint""":
-      """GPS became a valid GPS and gave an accurate position.""",
+      """Time until the dish got a valid GPS position.""",
   """grpc.DishInitDuration.initialNetworkEntry""": """Initial network entry""",
-  """grpc.DishInitDuration.initialNetworkEntry_hint""": """The terminal has connected to the Starlink network for the first time and started communication.""",
+  """grpc.DishInitDuration.initialNetworkEntry_hint""":
+      """Time until the dish first joined the Starlink network.""",
   """grpc.DishInitDuration.networkSchedule""": """Network schedule""",
-  """grpc.DishInitDuration.networkSchedule_hint""": """The terminal has received the first data packet with the cell schedule.""",
+  """grpc.DishInitDuration.networkSchedule_hint""": """Time until the dish received its first network schedule (when to talk to which satellite).""",
   """grpc.DishInitDuration.rfReady""": """RF ready""",
-  """grpc.DishInitDuration.rfReady_hint""": """The terminal has completed antenna initialization without errors in XPHY, RF, SCP, etc.""",
+  """grpc.DishInitDuration.rfReady_hint""": """Time until the antenna (RF, XPHY, SCP) finished initializing without errors.""",
   """grpc.DishInitDuration.stableConnection""": """Stable connection""",
   """grpc.DishInitDuration.stableConnection_hint""":
-      """The terminal has received a stable connection to the network.""",
+      """Time until the connection to the network became stable.""",
   """grpc.DishConfig.snow_melt_mode""": """Snow melt mode""",
   """grpc.DishConfig.snow_melt_mode__hint""": """The possible options are:
 
-- **AUTO** - The dish automatically melts snow when detected.
-- **ALWAYS_ON** - Snow melting heater is always on.
-- **ALWAYS_OFF** - Snow melting heater is always off.
+- **AUTO** - Automatic: heats up when snow is detected.
+- **ALWAYS_ON** - Pre-heat: keeps warm to resist snow build-up; uses more power.
+- **ALWAYS_OFF** - Off: never uses extra power to melt snow.
 """,
   """grpc.DishConfig.location_request_mode""": """Location request mode""",
   """grpc.DishConfig.location_request_mode__hint""":
@@ -4123,8 +5061,9 @@ with internet access and dish access. You can find this setting in
   """grpc.DishConfig.level_dish_mode""": """Level dish mode""",
   """grpc.DishConfig.level_dish_mode__hint""": """The possible options are:
 
-- **TILT_LIKE_NORMAL** - The dish tilts normally to track satellites.
-- **FORCE_LEVEL** - The dish is forced to stay level (horizontal).
+- **TILT_LIKE_NORMAL** - Automatic (recommended): the dish aligns itself for best performance.
+- **FORCE_LEVEL** - Flat: best if the dish is often used while moving. It may not be
+  completely flat, so snow and rain can run off.
 """,
   """grpc.DishConfig.power_save_start_minutes""":
       """Power save start minutes""",
@@ -4133,7 +5072,7 @@ with internet access and dish access. You can find this setting in
   """grpc.DishConfig.power_save_mode""": """Power save mode""",
   """grpc.DishConfig.power_save_mode__hint""": """You can set a sleep mode for your Starlink. Starlink won't provide Internet or melt snow while sleeping.""",
   """grpc.DishConfig.swupdate_reboot_hour""": """Software update reboot time""",
-  """grpc.DishConfig.swupdate_reboot_hour__hint""": """Hour, in the dish's local time, at which the dish reboots to install downloaded software updates. You can select it in the Starlink app; the default is around 3:00.""",
+  """grpc.DishConfig.swupdate_reboot_hour__hint""": """The dish reboots to install downloaded software updates in a window around this hour, in the dish's local time. You can select it in the Starlink app; the default is around 3:00.""",
   """grpc.DishConfig.loss_of_ext_power_auto_off""":
       """Auto-off after losing external power""",
   """grpc.DishConfig.loss_of_ext_power_auto_off__hint""": """When enabled, a dish running on its battery turns off after external power has been lost for the shown time. The behavior is inferred from the protocol; the reboot reason after such a shutdown is BATTERY_LOSS_OF_EXT_POWER_AUTO_OFF.""",
@@ -4192,6 +5131,13 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
       """Bandwidth restriction (download)""",
   """grpc.DishGetStatus.ulBandwidthRestrictedReason""":
       """Bandwidth restriction (upload)""",
+  """grpc.DishGetStatus.bandwidth_restricted__hint""":
+      """Why the dish limits speed in this direction. The possible options are:
+
+- **NO_LIMIT** - No restriction.
+- **OVERAGE_LIMIT** - Out of high-speed data.
+- **LOW_SPEED_POLICY_LIMIT** - Low-speed plan.
+""",
   """grpc.DishGetStatus.account_shard""": """Account shard""",
   """grpc.DishGetStatus.nat_flag""": """NAT""",
   """grpc.DishGetStatus.user_debug_mode_enabled""": """User debug mode""",
@@ -4202,10 +5148,10 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
   """grpc.DishGetStatus.battery_ut_insufficient_power_rf_idle_active""":
       """Radio idle, insufficient power""",
   """grpc.DishGetStatus.battery_ut_insufficient_power_rf_idle_active__hint""": """The dish has idled its radio because the available power is insufficient, for example a weak USB-C source or a low battery. The meaning is inferred from the field name.""",
-  """grpc.DishGetStatus.downlink_throughput_bps""": """Downlink Throughput""",
-  """grpc.DishGetStatus.uplink_throughput_bps""": """Uplink Throughput""",
+  """grpc.DishGetStatus.downlink_throughput_bps""": """Downlink throughput""",
+  """grpc.DishGetStatus.uplink_throughput_bps""": """Uplink throughput""",
   """grpc.DishGetStatus.pop_ping_drop_rate""": """PoP ping drop rate""",
-  """grpc.DishGetStatus.pop_ping_latency_ms""": """PoP ping latency""",
+  """grpc.DishGetStatus.pop_ping_latency_ms""": """PoP ping latency, ms""",
   """grpc.DishGetStatus.pop_ping__hint""":
       """The Starlink network comprises the following components:
 - User Terminals (UT)
@@ -4219,13 +5165,12 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
 """,
   """grpc.DishGetStatus.stow_requested""": """Stow requested""",
   """grpc.DishGetStatus.stow_requested__hint""": """Whether a stow command has been sent. When stowed, the dish folds flat for storage or transport.""",
-  """grpc.DishGetStatus.boresight_azimuth_deg""":
-      """Panel boresight Azimuth angle, deg""",
+  """grpc.DishGetStatus.boresight_azimuth_deg""": """Dish azimuth, deg""",
   """grpc.DishGetStatus.boresight_azimuth_deg__hint""": """The horizontal compass direction the dish antenna panel is currently pointing, in degrees.""",
-  """grpc.DishGetStatus.boresight_elevation_deg""":
-      """Panel boresight Elevation angle, deg""",
+  """grpc.DishGetStatus.boresight_elevation_deg""": """Dish elevation, deg""",
   """grpc.DishGetStatus.boresight_elevation_deg__hint""": """The vertical angle the dish antenna panel is currently pointing above the horizon, in degrees.""",
   """grpc.DishGetStatus.eth_speed_mbps""": """Ethernet speed, Mbps""",
+  """grpc.DishGetStatus.eth_speed_mbps__hint""": """Link speed between the dish and the router. 1000 Mbps is expected; a lower speed usually means a damaged cable or connector.""",
   """grpc.DishGetStatus.mobility_class""": """Mobility class""",
   """grpc.DishGetStatus.mobility_class__hint""": """The possible options are:
 
@@ -4287,7 +5232,8 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
 
 - **UNKNOWN_STATE**
 - **OKAY** - Service is operating normally.
-- **NO_ACTIVE_ACCOUNT** - No active Starlink account is associated with this dish.
+- **NO_ACTIVE_ACCOUNT** - No active Starlink account is associated with this dish. In Ukraine,
+  this may also mean the terminal is not registered with the government.
 - **TOO_FAR_FROM_SERVICE_ADDRESS** - The dish is too far from the registered service address.
 - **IN_OCEAN** - The dish location is detected as being in the ocean.
 - **BLOCKED_COUNTRY** - Starlink service is not available in this country.
@@ -4295,10 +5241,11 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
 - **CELL_IS_DISABLED** - The Starlink cell serving this area is disabled.
 - **ROAM_RESTRICTED** - Roaming is restricted for this plan or location.
 - **UNKNOWN_LOCATION** - The dish cannot determine its location.
-- **ACCOUNT_DISABLED** - The Starlink account has been disabled.
+- **ACCOUNT_DISABLED** - The Starlink account has been disabled. In Ukraine, this may also mean
+  the terminal is not registered with the government.
 - **UNSUPPORTED_VERSION** - The dish software version is no longer supported.
 - **MOVING_TOO_FAST_FOR_POLICY** - The dish is moving faster than allowed by the service plan.
-- **UNDER_AVIATION_FLYOVER_LIMITS** - Under aviation flyover altitude limits.
+- **UNDER_AVIATION_FLYOVER_LIMITS** - Below the minimum height or speed for aviation service.
 - **BLOCKED_AREA** - The dish is in a restricted or blocked area.
 - **OUTSIDE_HOME_REGION** - Service is restricted because the dish is outside its home region.
 """,
@@ -4333,10 +5280,8 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
   """grpc.AlignmentStats.has_actuators""": """has_actuators""",
   """grpc.AlignmentStats.actuator_state""": """actuator_state""",
   """grpc.AlignmentStats.tilt_angle_deg""": """tilt_angle_deg""",
-  """grpc.AlignmentStats.boresight_azimuth_deg""":
-      """Panel boresight Azimuth angle, deg""",
-  """grpc.AlignmentStats.boresight_elevation_deg""":
-      """Panel boresight Elevation angle, deg""",
+  """grpc.AlignmentStats.boresight_azimuth_deg""": """Dish azimuth, deg""",
+  """grpc.AlignmentStats.boresight_elevation_deg""": """Dish elevation, deg""",
   """grpc.AlignmentStats.attitude_estimation_state""":
       """Attitude estimation state""",
   """grpc.AlignmentStats.attitude_estimation_state__hint""":
@@ -4351,10 +5296,10 @@ Colors are the app's own estimate: green from 80 %, amber from 25 %, red below 2
   """grpc.AlignmentStats.attitude_uncertainty_deg""":
       """Attitude uncertainty, deg""",
   """grpc.AlignmentStats.desired_boresight_azimuth_deg""":
-      """Desired boresight Azimuth angle, deg""",
+      """Target azimuth, deg""",
   """grpc.AlignmentStats.desired_boresight_azimuth_deg__hint""": """The target horizontal direction the dish should point to for optimal satellite communication, in degrees.""",
   """grpc.AlignmentStats.desired_boresight_elevation_deg""":
-      """Desired boresight Elevation angle, deg""",
+      """Target elevation, deg""",
   """grpc.AlignmentStats.desired_boresight_elevation_deg__hint""": """The target vertical angle the dish should point to for optimal satellite communication, in degrees.""",
   """grpc.ClientName.mac_address""": """mac_address""",
   """grpc.ClientName.given_name""": """given_name""",
@@ -4490,12 +5435,14 @@ starting from approximately January 2023, Starlink routers are able to pick rand
   """grpc.WifiGetStatus.ipv4_wan_address""": """WAN IPv4""",
   """grpc.WifiGetStatus.public_ipv4""": """Public IPv4""",
   """grpc.WifiGetStatus.ping_drop_rate""": """Ping drop rate""",
-  """grpc.WifiGetStatus.ping_latency_ms""": """Ping latency, ms""",
+  """grpc.WifiGetStatus.ping_latency_ms""": """Internet ping latency, ms""",
+  """grpc.WifiGetStatus.ping__hint""": """The router pings the internet many times per minute. Some dropped pings are normal and do not affect the connection.""",
   """grpc.WifiGetStatus.is_aviation""": """Aviation""",
   """grpc.WifiGetStatus.dish_ping_drop_rate""": """Dish ping drop rate""",
   """grpc.WifiGetStatus.dish_ping_latency_ms""": """Dish ping latency, ms""",
+  """grpc.WifiGetStatus.dish_ping__hint""": """Pings between the router and the dish over the cable; in a Starlink Mini, between its built-in router and antenna. High values point to a cable or connection problem.""",
   """grpc.WifiGetStatus.pop_ping_drop_rate""": """PoP ping drop rate""",
-  """grpc.WifiGetStatus.pop_ping_latency_ms""": """PoP ping latency""",
+  """grpc.WifiGetStatus.pop_ping_latency_ms""": """PoP ping latency, ms""",
   """grpc.WifiGetStatus.is_aviation_conformed""": """Aviation conformed""",
   """grpc.WifiGetStatus.ipv6_wan_addresses""": """WAN IPv6""",
   """grpc.WifiGetStatus.dish_ping_drop_rate_5m""":
@@ -4520,10 +5467,10 @@ starting from approximately January 2023, Starlink routers are able to pick rand
   """obstructions.dish_frame_short""":
       """Dish-relative map · compass unavailable""",
   """obstructions.dish_frame_oriented""":
-      """Projected north up · dish-relative map · approximate compass""",
-  """obstructions.dish_frame_hint""": """Compass and sectors are approximate references based on the supplied dish orientation. They cannot recover past bearings if the dish moved.""",
+      """Approximate north up · dish-relative map""",
+  """obstructions.dish_frame_hint""": """Compass and sectors use the dish-reported boresight azimuth. If the dish moved, or is mounted unusually (for example, rotated in its own plane), these bearings can be inaccurate.""",
   """obstructions.dish_frame_oriented_short""":
-      """Projected north up · dish-relative map""",
+      """Approximate north up · dish-relative map""",
   """obstructions.arrow_guide""": """White: dish direction. Dashed gold: target direction. Shorter arrows point closer to vertical; a dot is near vertical. Unavailable directions are hidden. Arrows do not show satellite positions.""",
   """obstructions.looking_downward""": """The antenna is looking downward, below the horizon. Check its mounting and orientation.""",
   """obstructions.unknown_frame""": """Map reference frame unknown. Compass directions and arrows are unavailable.""",
@@ -4602,7 +5549,7 @@ starting from approximately January 2023, Starlink routers are able to pick rand
   """obstructions.reception_hint""": """Reception times date the map and status responses, not individual observations in the accumulated map.""",
   """obstructions.collection_hint""": """The map fills as the dish communicates with satellites and continues to update. Initial collection can take hours; gaps alone do not show an obstruction.""",
   """obstructions.dish_frame_image""":
-      """Projected north up · dish-relative map · approximate compass""",
+      """Approximate north up · dish-relative map""",
   """obstructions.arrow_legend""": """White: dish · dashed gold: target""",
   """obstructions.sector_legend""":
       """Sectors: blocked % · blocked / observed""",
@@ -4647,4 +5594,195 @@ starting from approximately January 2023, Starlink routers are able to pick rand
   """sharing.clients_label""": """Router clients""",
   """sharing.hidden""": """Hidden""",
   """sharing.included""": """Included""",
+  """dishAlerts.motors_stuck""": """Motors stuck""",
+  """dishAlerts.motors_stuck__hint""":
+      """Check for anything preventing the dish from moving.""",
+  """dishAlerts.thermal_shutdown""": """Starlink overheated""",
+  """dishAlerts.thermal_shutdown__hint""": """The dish shut down to cool off and will reconnect after cooling down.""",
+  """dishAlerts.thermal_throttle""": """High Starlink temperature""",
+  """dishAlerts.thermal_throttle__hint""":
+      """The dish is hot and reduces its performance.""",
+  """dishAlerts.unexpected_location""": """Unexpected location""",
+  """dishAlerts.unexpected_location__hint""":
+      """Use the dish at its registered location.""",
+  """dishAlerts.mast_not_near_vertical""": """Mast not vertical""",
+  """dishAlerts.mast_not_near_vertical__hint""":
+      """Make sure the mast is mounted properly.""",
+  """dishAlerts.slow_ethernet_speeds""": """Slow Ethernet link""",
+  """dishAlerts.slow_ethernet_speeds__hint""": """The dish Ethernet link is slower than 1 Gbps. The connection may be unstable or slow; check the cable and connectors.""",
+  """dishAlerts.slow_ethernet_speeds_100""":
+      """Slow Ethernet link (100 Mbps)""",
+  """dishAlerts.slow_ethernet_speeds_100__hint""": """The dish Ethernet link runs at 100 Mbps or less. The connection may be unstable or slow; check the cable and connectors.""",
+  """dishAlerts.install_pending""": """Update ready""",
+  """dishAlerts.install_pending__hint""":
+      """A software update is ready and will be installed after a reboot.""",
+  """dishAlerts.is_heating""": """Heating""",
+  """dishAlerts.is_heating__hint""": """The dish is heating to melt snow.""",
+  """dishAlerts.power_supply_thermal_throttle""": """Power supply overheated""",
+  """dishAlerts.is_power_save_idle""": """Starlink sleeping""",
+  """dishAlerts.is_power_save_idle__hint""": """The dish is sleeping on its sleep schedule. No internet or snow melt until it wakes up.""",
+  """dishAlerts.dbf_telem_stale""": """Beamformer telemetry stale""",
+  """dishAlerts.low_motor_current""": """Low motor current""",
+  """dishAlerts.lower_signal_than_predicted""":
+      """Lower signal than predicted""",
+  """dishAlerts.obstruction_map_reset""": """Obstruction map reset""",
+  """dishAlerts.dish_water_detected""": """Water detected (dish)""",
+  """dishAlerts.router_water_detected""": """Water detected (router)""",
+  """dishAlerts.upsu_router_port_slow""": """UPSU router port slow""",
+  """dishAlerts.no_ethernet_link""": """No Ethernet link""",
+  """dishAlerts.no_ethernet_link__hint""": """No signal on the cable to the dish. Check that the cable is seated, the devices are powered and the cable is undamaged.""",
+  """routerAlerts.thermal_throttle""": """Router overheated""",
+  """routerAlerts.thermal_throttle__hint""": """Speeds may be slower than expected. Keep the router out of direct sunlight.""",
+  """routerAlerts.install_pending""": """Update ready""",
+  """routerAlerts.install_pending__hint""":
+      """A software update is ready and will be installed after a reboot.""",
+  """routerAlerts.freshly_fused""": """Freshly fused""",
+  """routerAlerts.lan_eth_slow_link_10""": """Slow LAN link (10 Mbps)""",
+  """routerAlerts.lan_eth_slow_link_100""": """Slow LAN link (100 Mbps)""",
+  """routerAlerts.wan_eth_poor_connection""": """Poor cable connection""",
+  """routerAlerts.wan_eth_poor_connection__hint""": """The cable to the dish has a poor connection. Internet may be unstable or very slow.""",
+  """routerAlerts.mesh_topology_changing_often""": """Mesh changing often""",
+  """routerAlerts.mesh_unreliable_backhaul""": """Unreliable mesh link""",
+  """routerAlerts.mesh_unreliable_backhaul__hint""": """A mesh node's link to the main router is unreliable. Move the node closer to the main router.""",
+  """routerAlerts.radius_missing_process""": """RADIUS process missing""",
+  """routerAlerts.eth_switch_error""": """Router hardware issue""",
+  """routerAlerts.eth_switch_error__hint""":
+      """There appears to be a communication issue inside the router.""",
+  """routerAlerts.poe_on_dish_unreachable""": """Dish unreachable over PoE""",
+  """routerAlerts.poe_fuse_blown""": """PoE fuse blown""",
+  """routerAlerts.poe_router_overcurrent""": """PoE overcurrent""",
+  """routerAlerts.poe_off_current_nominal""": """PoE off, current nominal""",
+  """routerAlerts.poe_vin_overvoltage""": """PoE input overvoltage""",
+  """routerAlerts.poe_vin_undervoltage""": """PoE input undervoltage""",
+  """routerAlerts.high_cable_ping_drop_rate""": """High cable ping loss""",
+  """routerAlerts.high_cable_ping_drop_rate__hint""": """Many pings between the router and the dish are lost. Check the cable and connectors.""",
+  """routerAlerts.sandbox_disabled""": """Sandbox disabled""",
+  """routerAlerts.only_overflight_blocked""": """Disabled when not flying""",
+  """routerAlerts.only_overflight_blocked__hint""": """Starlink is disabled in this location unless the aircraft is flying.""",
+  """routerAlerts.offline_networks_disabled""": """Network disabled""",
+  """routerAlerts.offline_networks_disabled__hint""": """At least one Wi-Fi network is disabled because the router is offline.""",
+  """routerAlerts.wired_mesh_not_using_wan_iface""":
+      """Wired mesh not on WAN port""",
+  """events.unknown""": """Unknown""",
+  """events.unknown__hint""":
+      """The hardware reported an event that could not be classified.""",
+  """events.outage_unknown""": """Unknown outage""",
+  """events.outage_unknown__hint""": """An outage without a known reason.""",
+  """events.outage_booting""": """Starlink booting""",
+  """events.outage_booting__hint""":
+      """The dish powered on. No service until it connects to satellites.""",
+  """events.outage_stowed""": """Stowed""",
+  """events.outage_stowed__hint""": """The dish was stowed.""",
+  """events.outage_thermal_shutdown""": """Thermal shutdown""",
+  """events.outage_thermal_shutdown__hint""":
+      """The dish overheated and shut down to protect the hardware.""",
+  """events.outage_no_schedule""": """No schedule""",
+  """events.outage_no_schedule__hint""": """The dish took longer than expected to get its configuration from the Starlink network.""",
+  """events.outage_no_sats""": """No satellites available""",
+  """events.outage_no_sats__hint""":
+      """No satellites were available to communicate with.""",
+  """events.outage_obstructed""": """Obstructed""",
+  """events.outage_obstructed__hint""": """An object such as a tree, pole or roof blocked the view of the satellites. Starlink needs a clear view of the sky.""",
+  """events.outage_no_downlink""": """Unable to reach satellite""",
+  """events.outage_no_downlink__hint""": """The dish could not establish a link with the satellite overhead. Causes include transient obstructions, severe weather or a satellite issue.""",
+  """events.outage_no_pings""": """Network interruption""",
+  """events.outage_no_pings__hint""": """The connection to the internet gateway was lost. Short interruptions usually go unnoticed.""",
+  """events.outage_sleeping""": """Sleeping""",
+  """events.outage_sleeping__hint""":
+      """The dish was sleeping on its sleep schedule.""",
+  """events.outage_moving_while_not_allowed""": """Moving when not allowed""",
+  """events.outage_moving_while_not_allowed__hint""": """The dish moved faster than the service plan allows, so service was restricted.""",
+  """events.high_downlink_packet_loss""": """High downlink packet loss""",
+  """events.router_factory_reset""": """Router factory reset""",
+  """events.router_factory_reset__hint""": """The router was factory reset.""",
+  """events.router_reboot""": """Router rebooted""",
+  """events.router_reboot__hint""": """The router was rebooted.""",
+  """events.router_power_cycle""": """Router powered on""",
+  """events.router_power_cycle__hint""": """The router powered on.""",
+  """events.router_config_update""": """Router settings updated""",
+  """events.router_config_update__hint""": """The router settings were updated. Devices may have been briefly affected.""",
+  """events.router_software_update""": """Router software update""",
+  """events.router_software_update__hint""":
+      """The router applied a software update and rebooted.""",
+  """events.router_thermal_throttled""": """Router overheated""",
+  """events.router_thermal_throttled__hint""": """The router overheated and slowed down. Keep it out of direct sunlight.""",
+  """events.outage_sky_search""": """Sky search""",
+  """events.outage_sky_search__hint""":
+      """The dish was searching for satellites to connect to.""",
+  """events.router_reboot_config_update""": """Router rebooted for settings""",
+  """events.router_public_ipv4_change""": """Public IP changed""",
+  """events.router_public_ipv4_change__hint""": """The public IP address changed. Some apps may have been briefly interrupted.""",
+  """events.ut_alert_rain_snr_persistently_low""": """Weather interference""",
+  """events.ut_alert_rain_snr_persistently_low__hint""": """Bad weather reduced the signal quality. Speeds may drop and short interruptions may occur.""",
+  """events.ut_alert_eth_no_link""": """Cable disconnected""",
+  """events.ut_alert_eth_no_link__hint""": """No signal on the cable to the dish. Check that the cable is seated, the devices are powered and the cable is undamaged.""",
+  """events.ut_alert_eth_slow_link""": """Slow Ethernet link""",
+  """events.ut_alert_eth_slow_link__hint""": """The router-dish connection is degraded. Check that the cable is seated and undamaged.""",
+  """events.ut_alert_eth_slow_link_100""": """Slow Ethernet link (100 Mbps)""",
+  """events.ut_alert_eth_slow_link_100__hint""": """The router-dish connection is degraded. Check that the cable is seated and undamaged.""",
+  """events.router_pop_ipv4_ping_drop""": """PoP ping loss (IPv4)""",
+  """events.router_pop_ipv6_ping_drop""": """PoP ping loss (IPv6)""",
+  """events.router_lan_eth_high_packet_loss""": """High device packet loss""",
+  """events.router_lan_eth_high_packet_loss__hint""": """Wired devices on the network had high packet loss, possibly from a bad cable between the router and the device.""",
+  """events.router_wan_eth_high_packet_loss""": """High packet loss to dish""",
+  """events.router_wan_eth_high_packet_loss__hint""":
+      """High packet loss on the router's cable to the dish.""",
+  """events.router_dhcp_server_fail_to_start""": """DHCP server failed""",
+  """events.router_dhcp_server_fail_to_start__hint""": """The router could not give IP addresses to devices. Rebooting the router should fix it.""",
+  """events.router_dhcp_server_exhausted""": """DHCP addresses exhausted""",
+  """events.router_dhcp_server_exhausted__hint""": """The router ran out of IP addresses for new devices. Rebooting the router should fix it.""",
+  """events.router_dns_ipv4_server_fail_to_start""":
+      """DNS server failed (IPv4)""",
+  """events.router_dns_ipv4_server_fail_to_start__hint""": """Without it, devices cannot reach the internet. Rebooting the router should fix it.""",
+  """events.router_dns_ipv6_server_fail_to_start""":
+      """DNS server failed (IPv6)""",
+  """events.router_dns_ipv6_server_fail_to_start__hint""": """Without it, devices cannot reach the internet. Rebooting the router should fix it.""",
+  """events.router_set_custom_dns_disallowed""": """Custom DNS not allowed""",
+  """events.router_set_custom_dns_allowed""": """Custom DNS allowed""",
+  """events.router_max_wireless_clients""": """Wi-Fi device limit reached""",
+  """events.router_max_5ghigh_wireless_clients""":
+      """5 GHz-high device limit reached""",
+  """events.router_mesh_topology_changing_often""": """Mesh changing often""",
+  """events.router_conntrack_full""": """Too many connections""",
+  """events.router_conntrack_full__hint""": """The router reached its limit of tracked connections. Connections may drop or slow down until the number goes down.""",
+  """events.router_dish_ping_drop""": """Dish ping loss""",
+  """events.router_dish_ping_drop__hint""":
+      """Pings between the router and the dish were lost.""",
+  """events.router_ut_connected_to_lan""": """Dish on a LAN port""",
+  """events.client_reconnecting_often""": """Device reconnecting often""",
+  """events.client_reconnecting_often__hint""": """A device disconnected repeatedly, usually because of a weak signal. Move it closer to the router.""",
+  """events.client_switching_band""": """Device switched Wi-Fi band""",
+  """events.client_switching_band__hint""":
+      """Normal Wi-Fi optimization, but it may cause a brief interruption.""",
+  """events.client_switching_upstream_mac""":
+      """Device roaming between nodes""",
+  """events.client_switching_upstream_mac__hint""": """The device switched to another router or mesh node. Normal, but it may cause a brief interruption.""",
+  """events.router_mesh_connection_changing""": """Mesh connection changing""",
+  """events.mesh_backhaul_low_phy""": """Weak mesh connection""",
+  """events.mesh_backhaul_low_phy__hint""": """A mesh node has a weak link to the main router. Move it closer or reduce obstacles between them.""",
+  """events.router_high_overlapping_bss""": """Heavy Wi-Fi interference""",
+  """events.router_high_overlapping_bss__hint""": """Nearby Wi-Fi networks use the same channels. Moving the router may help.""",
+  """events.client_excessive_network_connections""":
+      """Device using too many connections""",
+  """events.client_excessive_network_connections__hint""": """A device opened an unusually high number of connections, for example peer-to-peer file sharing or malware. This can overload the router.""",
+  """events.router_lan_eth_low_speed""": """Slow wired device link""",
+  """events.outage_inhibit_rf""": """Radio disabled""",
+  """events.outage_inhibit_rf__hint""":
+      """The dish's phased array was disabled manually (Inhibit RF).""",
+  """events.router_mesh_backhaul_flapping""": """Unstable mesh connection""",
+  """events.router_mesh_backhaul_flapping__hint""": """A mesh node's link to the main router is unstable. Reboot the node or move it closer.""",
+  """events.ut_alert_user_reported_issue""": """Problem reported""",
+  """events.ut_alert_user_reported_issue__hint""":
+      """A problem was reported from the Starlink app.""",
+  """events.router_wan_eth_down_fdir""": """Router WAN port down""",
+  """events.ut_alert_battery_near_temp_shutdown""":
+      """Extreme battery temperature""",
+  """events.ut_alert_battery_near_temp_shutdown__hint""": """The battery neared its temperature limit; the dish may shut down to protect it. Keep it out of direct sun and extreme cold.""",
+  """events.ut_alert_battery_temp_charging_disabled""":
+      """Battery not charging""",
+  """events.ut_alert_battery_temp_charging_disabled__hint""": """The battery temperature is outside the charging range. Charging resumes when it returns to normal.""",
+  """events.ut_alert_battery_temp_charging_capped""":
+      """Battery charging slowly""",
+  """events.ut_alert_battery_temp_charging_capped__hint""":
+      """Charging slowed down to protect the battery from high temperature.""",
 };
