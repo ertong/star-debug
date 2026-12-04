@@ -101,7 +101,10 @@ StarDebug does not use the quaternion: it orients UT grids as the official tools
 
 ## Official rendering
 
-Two vendor renderers were read; neither uses tilt, roll, or the quaternion for a UT map.
+Two vendor renderers were read. Neither uses roll or the quaternion, and in both the bearing of
+a UT grid cell depends only on boresight azimuth. The Android app also uses elevation, but only
+to tip its 3D sphere toward the facing direction, which changes the viewing angle, not bearings.
+The web interface, like StarDebug, rotates a flat grid by azimuth and needs no elevation.
 
 **Starlink Android app 2026.29.0** (React Native; static analysis of decompiled Hermes bytecode,
 the app was not run). Function names are the bundle's own.
@@ -115,7 +118,8 @@ the app was not run). Function names are the bundle's own.
   turned by boresight azimuth about the vertical for EARTH and tipped by `90 − elevation` toward
   the facing direction for UT. Worked through: an EARTH grid has north at the top and east on
   the right; a UT grid has the facing direction at the bottom and facing + 90° (clockwise seen
-  from above) on the right.
+  from above) on the right. StarDebug reproduces these bearings on a flat grid rotated by
+  azimuth, as the web interface does, so it has no counterpart to the tip.
 - **Projection and colors**: azimuthal equidistant about the grid centre with the edge at
   `maxThetaDeg`, sampled bilinearly. Obstructed ratio is `1 − easeInOutQuart(snr)`; above 0.156
   (snr below about 0.626) is drawn obstructed, a smaller positive ratio only next to an

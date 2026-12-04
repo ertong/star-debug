@@ -653,7 +653,7 @@ void main() {
       for (final elevation in [0.0, 60.0, 90.0, -60.0, -90.0]) {
         final orientation = DishOrientation.fromStatus(_utStatus(elevation));
         final geometry = ObstructionMapGeometry(map.frame, orientation);
-        final projection = geometry.actualHeadingProjection(
+        final projection = geometry.headingProjection(
           orientation.azimuth,
           orientation.elevation,
         )!;
@@ -663,10 +663,7 @@ void main() {
         // North-up display turns the arrow toward its bearing (east).
         expect(geometry.rotate(projection).dx, closeTo(fraction, 1e-12));
         if (elevation.abs() == 90) {
-          expect(
-            geometry.actualHeadingProjection(null, elevation),
-            Offset.zero,
-          );
+          expect(geometry.headingProjection(null, elevation), Offset.zero);
         }
       }
     },
@@ -691,22 +688,19 @@ void main() {
             ObstructionMapGeometry(
               map.frame,
               valid,
-            ).actualHeadingProjection(90, elevation),
+            ).headingProjection(90, elevation),
             isNull,
           );
         }
         expect(
-          ObstructionMapGeometry(
-            map.frame,
-            valid,
-          ).actualHeadingProjection(null, 60),
+          ObstructionMapGeometry(map.frame, valid).headingProjection(null, 60),
           isNull,
         );
         expect(
           ObstructionMapGeometry(
             map.frame,
             valid,
-          ).actualHeadingProjection(double.nan, 60),
+          ).headingProjection(double.nan, 60),
           isNull,
         );
         if (frame != ObstructionMapReferenceFrame.FRAME_EARTH) {
@@ -714,23 +708,20 @@ void main() {
             ObstructionMapGeometry(
               map.frame,
               const DishOrientation(),
-            ).actualHeadingProjection(90, 60),
+            ).headingProjection(90, 60),
             isNull,
           );
         }
         if (frame == ObstructionMapReferenceFrame.FRAME_UNKNOWN) {
           expect(
-            ObstructionMapGeometry(
-              map.frame,
-              valid,
-            ).actualHeadingProjection(90, 60),
+            ObstructionMapGeometry(map.frame, valid).headingProjection(90, 60),
             isNull,
           );
           expect(
             ObstructionMapGeometry(
               map.frame,
               valid,
-            ).actualHeadingProjection(null, 90),
+            ).headingProjection(null, 90),
             isNull,
           );
         }
@@ -747,7 +738,7 @@ void main() {
         ObstructionMapGeometry(
           map.frame,
           orientation,
-        ).actualHeadingProjection(90, 60),
+        ).headingProjection(90, 60),
         isNull,
       );
     },
@@ -989,7 +980,14 @@ void main() {
       );
       await tester.tap(find.text(M.obstructions.title));
       await tester.pumpAndSettle();
-      expect(find.text(M.obstructions.dish_frame_oriented), findsOneWidget);
+      // The summary caption stays behind the dialog with the same text.
+      expect(
+        find.descendant(
+          of: find.byType(Dialog),
+          matching: find.text(M.obstructions.dish_frame_oriented),
+        ),
+        findsOneWidget,
+      );
       expect(find.text(M.obstructions.bottom), findsNothing);
       expect(find.text(M.obstructions.sectors), findsNothing);
       expect(find.byKey(const Key('dish-orientation-compass')), findsNothing);

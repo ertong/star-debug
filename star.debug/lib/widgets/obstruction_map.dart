@@ -1158,8 +1158,7 @@ class _ObstructionPainter extends CustomPainter {
         bounds: _text(canvas, label, position, measureOnly: true),
       ));
     }
-    // Near a vertical panel, different horizontal directions can project to
-    // the same edge. Group overlapping labels instead of painting over them.
+    // Group overlapping labels instead of painting over them.
     while (marks.isNotEmpty) {
       final group = [marks.removeAt(0)];
       var expanded = true;
@@ -1198,7 +1197,7 @@ class _ObstructionPainter extends CustomPainter {
         );
       }
     }
-    final target = geometry.targetHeadingProjection(
+    final target = geometry.headingProjection(
       orientation.desiredAzimuth,
       orientation.desiredElevation,
     );
@@ -1212,7 +1211,7 @@ class _ObstructionPainter extends CustomPainter {
         dashed: true,
       );
     }
-    final actual = geometry.actualHeadingProjection(
+    final actual = geometry.headingProjection(
       orientation.azimuth,
       orientation.elevation,
     );
@@ -1339,7 +1338,6 @@ class _ObstructionPainter extends CustomPainter {
           orientation.headingUncertain ||
       oldDelegate.orientation.attitude?.north != orientation.attitude?.north ||
       oldDelegate.orientation.attitude?.east != orientation.attitude?.east ||
-      oldDelegate.orientation.attitude?.down != orientation.attitude?.down ||
       oldDelegate.foreground != foreground ||
       oldDelegate.surface != surface ||
       oldDelegate.fontFamily != fontFamily ||

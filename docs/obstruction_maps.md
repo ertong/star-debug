@@ -81,8 +81,10 @@ Reception age does not establish device ownership or date individual accumulated
 EARTH grids have north at the top and east on the right. UT (dish-relative) grids are oriented
 the way the official Starlink app and the dish's own web interface orient them
 ([evidence](obstruction_map_sources.md#official-rendering)): the source grid's bottom faces the
-reported boresight azimuth and its right column faces azimuth + 90°. Tilt, roll, and
-`ned2dishQuaternion` are not used. That is the opposite handedness to an EARTH grid, so
+reported boresight azimuth and its right column faces azimuth + 90°. Like the web interface,
+StarDebug rotates the flat grid by azimuth; roll and `ned2dishQuaternion` are not used. The
+app's elevation-based tip of its 3D sphere changes the view, not bearings, so StarDebug has no
+counterpart. That is the opposite handedness to an EARTH grid, so
 `ObstructionMapData.mirrored` reverses UT columns in the displayed bitmap and in sector counts.
 The displayed grid is then a map view with the azimuth at the bottom, and it is rotated so north
 points up; compass marks, cuts, and arrows rotate with it. Raw PNG export remains unrotated and
@@ -117,8 +119,9 @@ center dot, horizontal full length. Actual is solid white; desired is dashed gol
 Absolute elevation above 75 degrees retains an uncertainty note; negative elevation shows a
 downward-facing warning. These are stylized pointing indicators, not satellite positions.
 
-On a UT grid the actual arrow points at the grid bottom before rotation, whatever the sign of the
-elevation. Exactly vertical targets retain the center-dot convention.
+Both arrows use one projection (`ObstructionMapGeometry.headingProjection()`): the bearing's
+direction on the map, whatever the sign of the elevation, so on a UT grid the actual arrow points
+at the grid bottom before rotation. Exactly vertical headings are center dots.
 
 ## Import, export, and storage
 

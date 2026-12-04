@@ -24,7 +24,7 @@ ObstructionMapGeometry _utGeometry(double azimuth) => ObstructionMapGeometry(
 );
 
 void main() {
-  group('actual and target heading policies', () {
+  group('heading projections', () {
     test('vertical targets are dots without a required bearing', () {
       for (final geometry in [
         _utGeometry(90),
@@ -34,16 +34,13 @@ void main() {
         ),
       ]) {
         for (final elevation in [-90.0, 90.0]) {
-          expect(
-            geometry.targetHeadingProjection(null, elevation),
-            Offset.zero,
-          );
-          expect(geometry.targetHeadingProjection(270, elevation), Offset.zero);
+          expect(geometry.headingProjection(null, elevation), Offset.zero);
+          expect(geometry.headingProjection(270, elevation), Offset.zero);
         }
       }
     });
 
-    test('targets require valid angles, a known frame and UT attitude', () {
+    test('headings require valid angles, a known frame and UT attitude', () {
       for (final frame in ObstructionMapReferenceFrame.values) {
         final geometry = ObstructionMapGeometry(
           frame,
@@ -56,14 +53,14 @@ void main() {
           -91.0,
           91.0,
         ]) {
-          expect(geometry.targetHeadingProjection(90, elevation), isNull);
+          expect(geometry.headingProjection(90, elevation), isNull);
         }
-        expect(geometry.targetHeadingProjection(null, 60), isNull);
-        expect(geometry.targetHeadingProjection(double.nan, 60), isNull);
-        expect(geometry.targetHeadingProjection(double.infinity, 60), isNull);
+        expect(geometry.headingProjection(null, 60), isNull);
+        expect(geometry.headingProjection(double.nan, 60), isNull);
+        expect(geometry.headingProjection(double.infinity, 60), isNull);
         if (frame == ObstructionMapReferenceFrame.FRAME_UNKNOWN) {
-          expect(geometry.targetHeadingProjection(90, 60), isNull);
-          expect(geometry.targetHeadingProjection(null, 90), isNull);
+          expect(geometry.headingProjection(90, 60), isNull);
+          expect(geometry.headingProjection(null, 90), isNull);
         }
       }
       for (final frame in [
@@ -71,17 +68,14 @@ void main() {
         ObstructionMapReferenceFrame.FRAME_UT,
       ]) {
         final geometry = ObstructionMapGeometry(frame, const DishOrientation());
-        expect(geometry.targetHeadingProjection(90, 60), isNull);
-        expect(geometry.targetHeadingProjection(null, 90), isNull);
+        expect(geometry.headingProjection(90, 60), isNull);
+        expect(geometry.headingProjection(null, 90), isNull);
       }
       final earth = ObstructionMapGeometry(
         ObstructionMapReferenceFrame.FRAME_EARTH,
         const DishOrientation(),
       );
-      _expectOffset(
-        earth.targetHeadingProjection(90, 60),
-        const Offset(0.5, 0),
-      );
+      _expectOffset(earth.headingProjection(90, 60), const Offset(0.5, 0));
     });
   });
 

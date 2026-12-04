@@ -3205,22 +3205,22 @@ class ObstructionsMessages {
   String get dish_frame_short => """Dish-relative map · compass unavailable""";
 
   /// ```dart
-  /// "Projected north up · dish-relative map · approximate compass"
+  /// "Approximate north up · dish-relative map"
   /// ```
   String get dish_frame_oriented =>
-      """Projected north up · dish-relative map · approximate compass""";
+      """Approximate north up · dish-relative map""";
 
   /// ```dart
-  /// "Compass and sectors are approximate references based on the supplied dish orientation. They cannot recover past bearings if the dish moved."
+  /// "Compass and sectors use the dish-reported boresight azimuth. If the dish moved, or is mounted unusually (for example, rotated in its own plane), these bearings can be inaccurate."
   /// ```
   String get dish_frame_hint =>
-      """Compass and sectors are approximate references based on the supplied dish orientation. They cannot recover past bearings if the dish moved.""";
+      """Compass and sectors use the dish-reported boresight azimuth. If the dish moved, or is mounted unusually (for example, rotated in its own plane), these bearings can be inaccurate.""";
 
   /// ```dart
-  /// "Projected north up · dish-relative map"
+  /// "Approximate north up · dish-relative map"
   /// ```
   String get dish_frame_oriented_short =>
-      """Projected north up · dish-relative map""";
+      """Approximate north up · dish-relative map""";
 
   /// ```dart
   /// "White: dish direction. Dashed gold: target direction. Shorter arrows point closer to vertical; a dot is near vertical. Unavailable directions are hidden. Arrows do not show satellite positions."
@@ -3626,10 +3626,9 @@ class ObstructionsMessages {
       """The map fills as the dish communicates with satellites and continues to update. Initial collection can take hours; gaps alone do not show an obstruction.""";
 
   /// ```dart
-  /// "Projected north up · dish-relative map · approximate compass"
+  /// "Approximate north up · dish-relative map"
   /// ```
-  String get dish_frame_image =>
-      """Projected north up · dish-relative map · approximate compass""";
+  String get dish_frame_image => """Approximate north up · dish-relative map""";
 
   /// ```dart
   /// "White: dish · dashed gold: target"
@@ -5468,10 +5467,10 @@ starting from approximately January 2023, Starlink routers are able to pick rand
   """obstructions.dish_frame_short""":
       """Dish-relative map · compass unavailable""",
   """obstructions.dish_frame_oriented""":
-      """Projected north up · dish-relative map · approximate compass""",
-  """obstructions.dish_frame_hint""": """Compass and sectors are approximate references based on the supplied dish orientation. They cannot recover past bearings if the dish moved.""",
+      """Approximate north up · dish-relative map""",
+  """obstructions.dish_frame_hint""": """Compass and sectors use the dish-reported boresight azimuth. If the dish moved, or is mounted unusually (for example, rotated in its own plane), these bearings can be inaccurate.""",
   """obstructions.dish_frame_oriented_short""":
-      """Projected north up · dish-relative map""",
+      """Approximate north up · dish-relative map""",
   """obstructions.arrow_guide""": """White: dish direction. Dashed gold: target direction. Shorter arrows point closer to vertical; a dot is near vertical. Unavailable directions are hidden. Arrows do not show satellite positions.""",
   """obstructions.looking_downward""": """The antenna is looking downward, below the horizon. Check its mounting and orientation.""",
   """obstructions.unknown_frame""": """Map reference frame unknown. Compass directions and arrows are unavailable.""",
@@ -5550,7 +5549,7 @@ starting from approximately January 2023, Starlink routers are able to pick rand
   """obstructions.reception_hint""": """Reception times date the map and status responses, not individual observations in the accumulated map.""",
   """obstructions.collection_hint""": """The map fills as the dish communicates with satellites and continues to update. Initial collection can take hours; gaps alone do not show an obstruction.""",
   """obstructions.dish_frame_image""":
-      """Projected north up · dish-relative map · approximate compass""",
+      """Approximate north up · dish-relative map""",
   """obstructions.arrow_legend""": """White: dish · dashed gold: target""",
   """obstructions.sector_legend""":
       """Sectors: blocked % · blocked / observed""",
